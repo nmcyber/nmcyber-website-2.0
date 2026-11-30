@@ -14,6 +14,90 @@ export const COMPANY_INFO = {
     'We turn SMB employees into cyber-aware defenders, replacing check-the-box courses with interactive, role-based training that reduces risk at its human source.',
   website: 'https://nmcyber.com.au',
   phone: '+61 421 212 628',
+  address: {
+    street: 'Level 28/140 St Georges Terrace',
+    city: 'Perth, WA 6000, Australia',
+  },
+};
+
+export const DEFENSE_QUOTE = {
+  quote: 'It takes 20 years to build a reputation and a few minutes of cyber-incident to ruin it.',
+  author: 'Stéphane Nappo',
+  role: 'Global CISO, Société Générale',
+  sourceUrl: 'https://www.linkedin.com/in/stephane-nappo/',
+};
+
+export const WEBSITE_TERMS = {
+  title: 'Website Terms',
+  intro:
+    'These terms govern your use of the NMCYBER website and its public resources. By accessing or using this website, you agree to do so lawfully and in accordance with these terms.',
+  lastUpdated: '26 November 2026',
+  contactEmail: 'info@nmcyber.com.au',
+  sections: [
+    {
+      heading: 'Information on this website',
+      paragraphs: [
+        'We provide general information about cybersecurity, our services, and learning opportunities. Public articles, checklists, and examples are intended to support learning and preparation, and do not replace professional advice or an assessment tailored to your specific circumstances.',
+        'While we take care to keep our content accurate, information can change and may not cover every situation. You should verify current details relevant to your decision before relying on them.',
+      ],
+    },
+    {
+      heading: 'Enquiries and paid services',
+      paragraphs: [
+        'Submitting an enquiry does not create a client engagement, reserve a place, or require payment. Consulting, training, investigations, and other paid services only begin under separately agreed scope and terms.',
+        'Before any learning booking is confirmed, we will provide the delivery details, inclusions, pricing, and booking terms. Payment arrangements are confirmed directly under the relevant booking or engagement terms.',
+      ],
+    },
+    {
+      heading: 'Incident enquiries',
+      paragraphs: [
+        'This website is not an emergency incident response service. Do not rely on a web form submission to obtain urgent assistance. Availability and the scope of any incident response engagement must be confirmed separately.',
+      ],
+    },
+    {
+      heading: 'Learning and career outcomes',
+      paragraphs: [
+        'Our learning activities are designed to build the capabilities described for each session or program. Individual progress depends on your preparation, participation, and ongoing practice. Completing a session or program does not guarantee a qualification, placement, interview, or employment.',
+      ],
+    },
+    {
+      heading: 'Using free resources',
+      paragraphs: [
+        'Unless a resource states otherwise, you may download, print, and adapt blank worksheets for your own learning or internal business use. Please retain the NMCYBER or CyberSec LaunchPad attribution and any accompanying notices on copies shared internally.',
+        'You must contact us before reselling a resource, publishing it as your own, distributing it publicly, or using it to deliver paid training. Any third-party material remains subject to its own rights and terms.',
+      ],
+    },
+    {
+      heading: 'Authorised practice',
+      paragraphs: [
+        "Use technical exercises only on systems and data that you own or have explicit authorisation to test. Always follow applicable workplace procedures and stay within the scope of any approved testing. Public learning material does not grant permission to test another organisation's systems.",
+      ],
+    },
+    {
+      heading: 'Respectful and lawful use',
+      paragraphs: [
+        'You must not misuse this website, interfere with its operation, attempt unauthorised access, or submit material you do not have the right to share. We may restrict or suspend access to protect the website and its users.',
+      ],
+    },
+    {
+      heading: 'Links and external services',
+      paragraphs: [
+        'This website may link to external services and information operated by third parties. You should review their own terms and privacy policies, as a link does not imply that we control or endorse their content or services.',
+      ],
+    },
+    {
+      heading: 'Your rights',
+      paragraphs: [
+        'Nothing in these terms excludes, restricts, or modifies any rights or remedies that cannot lawfully be excluded, including applicable rights under the Australian Consumer Law. Separate engagement terms apply to paid services, subject to those statutory rights.',
+      ],
+    },
+    {
+      heading: 'Changes and contact',
+      paragraphs: [
+        'We may update this website and these terms from time to time. The "Last updated" date above reflects the current published version. If you have questions about these terms or want permission to use a resource, contact us at info@nmcyber.com.au.',
+      ],
+    },
+  ],
 };
 
 // Working copy for the Services redesign, pending service details from Nick.
@@ -176,6 +260,33 @@ export const SOCIAL_LINKS = [
     label: 'Visit our LinkedIn page',
   },
 ];
+
+// Why Human-Centric Cybersecurity content
+export const WHY_HUMAN_CENTRIC = {
+  title: 'Why Human-Centric Cybersecurity?',
+  description:
+    'Your People Are the First Line of Defence. You can make them your strongest (or weakest) link. Your cybersecurity is only as strong as your least aware employee.',
+  explanation:
+    'Traditional tech-focused approaches miss the human element. We at NMCYBER help your team stay alert, aware, and cyber-resilient. We help your team think like cyber defenders, not just employees.',
+  intro:
+    "At NMCYBER, we pride ourselves on turning your workforce into cyber defenders. Our innovative approach to cybersecurity awareness and training doesn't just protect your data, it transforms your entire organisation to thrive through:",
+  benefits: [
+    'Reduced Risk of Data Breaches',
+    'Confident, Security-Conscious Employees',
+    'Training that is Aligned with Your Business and Culture',
+    'Empowering your team with real-world knowledge',
+    'Reduced human error-based cyber incidents',
+    'Build a lasting security culture that scales with your business',
+  ],
+  human_head: {
+    image: '/images/cybersecurity-concept-illustration.svg',
+    title: 'Human Head',
+  },
+  video: {
+    url: 'https://www.youtube-nocookie.com/embed/6oqU4zANZf8?rel=0&playsinline=1&vq=hd480',
+    title: 'Watch Our Team in Action',
+  },
+};
 
 // Service packages
 export const SERVICE_PACKAGES = [
