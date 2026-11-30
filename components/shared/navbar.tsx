@@ -106,7 +106,7 @@ export default function NavBar() {
 
                   {/* Desktop Dropdown */}
                   {hasSubmenus && (
-                    <div className="absolute top-full left-0 mt-2 min-w-48 bg-background/95 backdrop-blur-md border border-gray-200/30 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-focus-within:visible group-focus-within:opacity-100 transition-[opacity,visibility] duration-200 z-50">
+                    <div className="absolute top-full left-0 mt-2 min-w-48 bg-background/95 backdrop-blur-md border border-gray-200/30 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 transition-[opacity,visibility] duration-200 z-50">
                       <div className="py-2">
                         {item.submenus.map((submenu) => (
                           <Link
