@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
@@ -23,7 +24,12 @@ type ContactFormProps = {
   sendEnquiryAction?: (values: Enquiry) => Promise<void>;
 };
 
-function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
+type EnquiryHeadingProps = { heading: 'h2' | 'h3' };
+
+function EnquiryForm({
+  sendEnquiryAction,
+  heading: Heading,
+}: ContactFormProps & EnquiryHeadingProps) {
   const [feedback, setFeedback] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
   const pending = useRef(false);
   const submitButton = useRef<HTMLButtonElement>(null);
@@ -57,7 +63,7 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
     }
   }
 
-  if (feedback === 'sent') return <EnquiryConfirmation />;
+  if (feedback === 'sent') return <EnquiryConfirmation heading={Heading} />;
   const isSending = feedback === 'sending';
   const submitLabel = sendEnquiryAction
     ? isSending
@@ -78,12 +84,12 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
       }}
       className="grid gap-5 sm:grid-cols-2"
     >
-      <h3
+      <Heading
         id="enquiry-heading"
         className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white sm:col-span-2"
       >
         {CONTACT_FORM.heading}
-      </h3>
+      </Heading>
       {CONTACT_FORM.fields.map((field) => (
         <EnquiryField
           key={field.name}
@@ -116,7 +122,8 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
   );
 }
 
-function EnquiryConfirmation() {
+function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
+  const NextHeading = Heading === 'h2' ? 'h3' : 'h4';
   const successHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -126,37 +133,39 @@ function EnquiryConfirmation() {
   return (
     <div className="space-y-5 text-base leading-relaxed text-slate-300">
       <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
-      <h3
+      <Heading
         ref={successHeading}
         tabIndex={-1}
         className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white"
       >
         {CONTACT_FORM.success.heading}
-      </h3>
-      <h4 className="text-lg font-semibold text-white">{CONTACT_FORM.success.nextHeading}</h4>
+      </Heading>
+      <NextHeading className="text-lg font-semibold text-white">
+        {CONTACT_FORM.success.nextHeading}
+      </NextHeading>
       <p>{CONTACT_FORM.success.review}</p>
       <p>{CONTACT_FORM.success.proposal}</p>
     </div>
   );
 }
 
-function ContactDetails() {
+function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
   return (
     <div className="relative isolate overflow-hidden px-1 lg:self-stretch lg:pt-10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[42%] bg-[url('/images/Looper2.svg')] bg-cover bg-center opacity-60 lg:block"
       />
-      <h2
+      <Heading
         id="contact-heading"
         className="text-balance font-plus-jakarta-sans text-[clamp(2.5rem,4.6vw,3.625rem)] leading-[1.04] font-bold tracking-[-0.055em] text-white"
       >
-        {CONTACT_FORM.title}
-      </h2>
+        {Heading === 'h1' ? 'Contact NMCyber' : CONTACT_FORM.title}
+      </Heading>
       <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300 sm:text-lg">
         {CONTACT_FORM.description}
       </p>
-      <div className="mt-5 grid max-w-sm divide-y divide-white/10 border-y border-white/10 lg:mt-9">
+      <address className="mt-5 grid max-w-sm divide-y divide-white/10 border-y border-white/10 not-italic lg:mt-9">
         {CONTACT_LINKS.map(({ Icon, text, href }) => (
           <a
             key={href}
@@ -174,12 +183,13 @@ function ContactDetails() {
             />
           </a>
         ))}
-      </div>
+      </address>
     </div>
   );
 }
 
 export default function ContactForm({ sendEnquiryAction }: ContactFormProps) {
+  const isContactPage = usePathname() === '/contact-us';
   return (
     <section
       id="contact"
@@ -187,9 +197,12 @@ export default function ContactForm({ sendEnquiryAction }: ContactFormProps) {
       className="scroll-mt-20 [&_:focus]:scroll-mt-20"
     >
       <div className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-start lg:gap-14 xl:gap-20">
-        <ContactDetails />
+        <ContactDetails heading={isContactPage ? 'h1' : 'h2'} />
         <div className="min-w-0 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8 lg:p-9">
-          <EnquiryForm sendEnquiryAction={sendEnquiryAction} />
+          <EnquiryForm
+            heading={isContactPage ? 'h2' : 'h3'}
+            sendEnquiryAction={sendEnquiryAction}
+          />
         </div>
       </div>
     </section>
