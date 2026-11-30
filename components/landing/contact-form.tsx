@@ -159,7 +159,7 @@ function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
 
 function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
   return (
-    <div className="flex flex-col items-stretch lg:items-start overflow-hidden px-1 lg:self-stretch lg:pt-10">
+    <div className="flex flex-col items-stretch lg:items-start lg:relative lg:isolate overflow-hidden px-1 lg:self-stretch lg:pt-10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[42%] bg-[url('/images/Looper2.svg')] bg-cover bg-center opacity-60 lg:block"
