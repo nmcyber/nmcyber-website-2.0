@@ -151,35 +151,35 @@ function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
 
 function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
   return (
-    <div className="relative isolate overflow-hidden px-1 lg:self-stretch lg:pt-10">
+    <div className="flex flex-col items-stretch lg:items-start overflow-hidden px-1 lg:self-stretch lg:pt-10">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[42%] bg-[url('/images/Looper2.svg')] bg-cover bg-center opacity-60 lg:block"
       />
       <Heading
         id="contact-heading"
-        className="text-balance font-plus-jakarta-sans text-[clamp(2.5rem,4.6vw,3.625rem)] leading-[1.04] font-bold tracking-[-0.055em] text-white"
+        className="text-balance text-center lg:text-start font-plus-jakarta-sans text-[clamp(2.5rem,4.6vw,3.625rem)] leading-[1.04] font-bold tracking-[-0.055em] text-white"
       >
         {Heading === 'h1' ? 'Contact NMCyber' : CONTACT_FORM.title}
       </Heading>
-      <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300 sm:text-lg">
+      <p className="text-balance lg:text-start text-center mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
         {CONTACT_FORM.description}
       </p>
-      <address className="mt-5 grid max-w-sm divide-y divide-white/10 border-y border-white/10 not-italic lg:mt-9">
+      <address className="mt-5 grid sm:w-sm sm:self-center lg:min-w-auto lg:self-stretch divide-y divide-white/10 border-y border-white/10 not-italic lg:mt-9">
         {CONTACT_LINKS.map(({ Icon, text, href }) => (
           <a
             key={href}
             href={href}
-            className="group flex min-h-14 items-center gap-3 rounded-sm py-2 font-medium text-slate-100 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-accent"
+            className="group flex min-h-14 items-center gap-3 rounded-sm py-2 font-medium text-slate-100 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-accent motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-in-out"
           >
-            <span className="grid size-9 shrink-0 place-items-center rounded-full border border-accent/30 bg-accent/10 text-sky-300">
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-sky-300 group-hover:shadow-[0_0_14px_var(--tw-shadow-color)] group-hover:shadow-accent/30 motion-safe:transition-shadow motion-safe:duration-300 motion-safe:ease-in-out">
               <Icon aria-hidden="true" size={17} />
             </span>
             {text}
             <ArrowUpRight
               aria-hidden="true"
               size={15}
-              className="ml-auto mr-2 text-slate-400 group-hover:text-sky-200"
+              className="ml-auto mr-2 text-slate-400 group-hover:text-sky-200 motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-in-out"
             />
           </a>
         ))}
