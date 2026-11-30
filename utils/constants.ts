@@ -177,6 +177,79 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+export const WEBSITE_TERMS = {
+  title: 'Website Terms',
+  lastUpdated: '26 November 2026',
+  intro:
+    'These terms govern your use of the NMCYBER website and its public resources. By accessing or using this site, you agree to use it lawfully and in accordance with these terms.',
+  contactEmail: 'info@nmcyber.com.au',
+  sections: [
+    {
+      heading: 'Information on this website',
+      paragraphs: [
+        'We provide general information about cybersecurity, our services, and learning opportunities. Public articles, checklists, and examples are designed to support learning and preparation—they do not replace tailored advice or an assessment specific to your environment.',
+        'While we take care to keep our content accurate, cybersecurity guidance evolves quickly and may not address every circumstance. Always verify current information before relying on it for a decision.',
+      ],
+    },
+    {
+      heading: 'Enquiries and paid work',
+      paragraphs: [
+        'Submitting an enquiry does not establish a client engagement, reserve a place, or create any payment obligation. Consulting, training, investigations, and other paid services only commence under a separately agreed scope and terms.',
+        'Before any learning booking is confirmed, we will provide the relevant delivery details, inclusions, pricing, and booking terms. All payment arrangements are confirmed directly under the applicable booking or engagement agreement.',
+      ],
+    },
+    {
+      heading: 'Incident enquiries',
+      paragraphs: [
+        'This website is not an emergency incident response service. Do not rely on a website form submission to secure urgent assistance. Availability and the scope of any incident response engagement must be confirmed separately.',
+      ],
+    },
+    {
+      heading: 'Learning and career outcomes',
+      paragraphs: [
+        'Our learning activities are designed to build the capabilities outlined for each session or program. Individual progress depends on your preparation, participation, and ongoing practice—participation does not guarantee a qualification, placement, interview, or employment.',
+      ],
+    },
+    {
+      heading: 'Using free resources',
+      paragraphs: [
+        'Unless a resource states otherwise, you may download, print, and adapt our blank worksheets for personal learning or internal business use. Please retain NMCYBER or CyberSec LaunchPad attribution and any included notices on copies shared internally.',
+        'Contact us for written permission before reselling a resource, publishing it as your own, distributing it publicly, or using it to deliver paid training. Any third-party material remains subject to its own rights and terms.',
+      ],
+    },
+    {
+      heading: 'Authorised practice',
+      paragraphs: [
+        'Apply technical exercises strictly to systems and data you own or have explicit authorisation to test. Always follow workplace procedures and the defined scope of any approved engagement—public learning material is never permission to test another organisation’s systems.',
+      ],
+    },
+    {
+      heading: 'Respectful and lawful use',
+      paragraphs: [
+        'You must not misuse this website, interfere with its operation, attempt unauthorised access, or submit material you do not have the right to share. We reserve the right to restrict access to protect the website and its users.',
+      ],
+    },
+    {
+      heading: 'Links and external services',
+      paragraphs: [
+        'This website may link to external services and resources operated by third parties. A link does not imply that we control or endorse everything on that service—please review their own terms and privacy policies.',
+      ],
+    },
+    {
+      heading: 'Your rights',
+      paragraphs: [
+        'Nothing in these terms excludes, restricts, or modifies any rights or remedies that cannot lawfully be excluded, including applicable guarantees under the Australian Consumer Law. Separate engagement terms apply to paid services, subject to those statutory rights.',
+      ],
+    },
+    {
+      heading: 'Changes and contact',
+      paragraphs: [
+        'We may update this website and these terms from time to time; the “Last updated” date reflects the current published version. If you have questions or would like permission to use a resource, contact us at info@nmcyber.com.au.',
+      ],
+    },
+  ],
+};
+
 // Service packages
 export const SERVICE_PACKAGES = [
   {
