@@ -39,6 +39,7 @@ export const SERVICE_DIRECTORY = {
   services: [
     {
       id: 'vulnerability-assessments',
+      enquiryOption: 'Vulnerability assessment',
       name: 'Vulnerability Assessments',
       cta: 'vulnerability assessments',
       icon: 'scan',
@@ -48,6 +49,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'penetration-testing',
+      enquiryOption: 'Penetration testing',
       name: 'Penetration Testing',
       cta: 'pen testing',
       icon: 'shield',
@@ -57,6 +59,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'threat-and-risk-assessment',
+      enquiryOption: 'Threat and risk assessment',
       name: 'Threats and Risk Assessment',
       cta: 'risk assessments',
       icon: 'radar',
@@ -66,6 +69,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'education-and-training',
+      enquiryOption: 'Team education and training',
       name: 'Tailored Education and Training',
       cta: 'team training',
       icon: 'education',
@@ -75,6 +79,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'independent-research',
+      enquiryOption: 'Independent research',
       name: 'Independent Research Services',
       cta: 'independent research',
       icon: 'research',
@@ -84,6 +89,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'screening-and-onboarding',
+      enquiryOption: 'Candidate screening and onboarding',
       name: 'Candidate screening and onboarding new hires',
       cta: 'candidate screening',
       icon: 'people',
@@ -718,13 +724,8 @@ export const CONTACT_FORM = {
   ],
   services: [
     'Help choosing a service',
-    'Vulnerability assessment',
-    'Penetration testing',
-    'Threat and risk assessment',
+    ...SERVICE_DIRECTORY.services.map(({ enquiryOption }) => enquiryOption),
     'Governance and policy support',
-    'Team education and training',
-    'Independent research',
-    'Candidate screening and onboarding',
     'AI risk and governance',
     'Incident readiness exercise',
     'Digital forensics and investigation',

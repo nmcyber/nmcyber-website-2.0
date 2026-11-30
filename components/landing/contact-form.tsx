@@ -20,6 +20,7 @@ function openEmailDraft(values: Enquiry) {
 }
 
 type ContactFormProps = {
+  initialService?: string;
   // Resolve only after the provider accepts the enquiry. Reject on failure.
   sendEnquiryAction?: (values: Enquiry) => Promise<void>;
 };
@@ -27,6 +28,7 @@ type ContactFormProps = {
 type EnquiryHeadingProps = { heading: 'h2' | 'h3' };
 
 function EnquiryForm({
+  initialService = '',
   sendEnquiryAction,
   heading: Heading,
 }: ContactFormProps & EnquiryHeadingProps) {
@@ -35,9 +37,14 @@ function EnquiryForm({
   const submitButton = useRef<HTMLButtonElement>(null);
   const {
     register,
+    resetField,
     handleSubmit,
     formState: { errors },
-  } = useForm<Enquiry>();
+  } = useForm<Enquiry>({ defaultValues: { service: initialService } });
+
+  useEffect(() => {
+    resetField('service', { defaultValue: initialService });
+  }, [initialService, resetField]);
 
   async function submitEnquiry(values: Enquiry) {
     if (pending.current) return;
@@ -94,6 +101,7 @@ function EnquiryForm({
         <EnquiryField
           key={field.name}
           field={field}
+          initialService={field.type === 'select' ? initialService : undefined}
           register={register}
           disabled={isSending}
           error={errors[field.name]?.message}
@@ -188,7 +196,7 @@ function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
   );
 }
 
-export default function ContactForm({ sendEnquiryAction }: ContactFormProps) {
+export default function ContactForm({ initialService, sendEnquiryAction }: ContactFormProps) {
   const isContactPage = usePathname() === '/contact-us';
   return (
     <section
@@ -200,6 +208,7 @@ export default function ContactForm({ sendEnquiryAction }: ContactFormProps) {
         <ContactDetails heading={isContactPage ? 'h1' : 'h2'} />
         <div className="min-w-0 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8 lg:p-9">
           <EnquiryForm
+            initialService={initialService}
             heading={isContactPage ? 'h2' : 'h3'}
             sendEnquiryAction={sendEnquiryAction}
           />

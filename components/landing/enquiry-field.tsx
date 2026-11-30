@@ -20,12 +20,19 @@ function validateField(field: Field, value: string) {
 
 type EnquiryFieldProps = {
   field: Field;
+  initialService?: string;
   register: UseFormRegister<Enquiry>;
   disabled: boolean;
   error?: string;
 };
 
-export function EnquiryField({ field, register, disabled, error }: EnquiryFieldProps) {
+export function EnquiryField({
+  field,
+  initialService,
+  register,
+  disabled,
+  error,
+}: EnquiryFieldProps) {
   const { name, label, placeholder } = field;
   const required = 'error' in field;
   const id = `contact-${name}`;
@@ -60,7 +67,7 @@ export function EnquiryField({ field, register, disabled, error }: EnquiryFieldP
         <div className="relative">
           <select
             {...props}
-            defaultValue=""
+            defaultValue={initialService ?? ''}
             className={`${controlStyle} appearance-none truncate pr-10 invalid:text-slate-400`}
           >
             <option value="" disabled>
