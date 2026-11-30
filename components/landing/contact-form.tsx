@@ -24,12 +24,13 @@ type ContactFormProps = {
 };
 
 function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
-  const [feedback, setFeedback] = useState<'idle' | 'draft' | 'sent' | 'error'>('idle');
+  const [feedback, setFeedback] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
   const pending = useRef(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting },
+    formState: { errors },
   } = useForm<Enquiry>();
 
   async function submitEnquiry(values: Enquiry) {
@@ -41,7 +42,11 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
     }
 
     pending.current = true;
-    setFeedback('idle');
+    // Keep keyboard focus in the form when Enter submits from a field about to be disabled.
+    if (submitButton.current?.form?.contains(document.activeElement)) {
+      submitButton.current.focus();
+    }
+    setFeedback('sending');
     try {
       await sendEnquiryAction(values);
       setFeedback('sent');
@@ -53,8 +58,9 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
   }
 
   if (feedback === 'sent') return <EnquiryConfirmation />;
+  const isSending = feedback === 'sending';
   const submitLabel = sendEnquiryAction
-    ? isSubmitting
+    ? isSending
       ? CONTACT_FORM.sending
       : CONTACT_FORM.sendCta
     : CONTACT_FORM.formCta;
@@ -63,8 +69,13 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
     <form
       noValidate
       aria-labelledby="enquiry-heading"
-      aria-busy={isSubmitting}
-      onSubmit={handleSubmit(submitEnquiry)}
+      onSubmit={(event) => {
+        if (pending.current) {
+          event.preventDefault();
+          return;
+        }
+        return handleSubmit(submitEnquiry)(event);
+      }}
       className="grid gap-5 sm:grid-cols-2"
     >
       <h3
@@ -78,22 +89,25 @@ function EnquiryForm({ sendEnquiryAction }: ContactFormProps) {
           key={field.name}
           field={field}
           register={register}
-          disabled={isSubmitting}
+          disabled={isSending}
           error={errors[field.name]?.message}
         />
       ))}
-      {feedback === 'error' && (
-        <p role="alert" className="text-sm text-red-300 sm:col-span-2">
-          {CONTACT_FORM.sendError}
-        </p>
-      )}
-      {feedback === 'draft' && (
-        <output className="text-sm text-slate-300 sm:col-span-2">{CONTACT_FORM.draftHint}</output>
-      )}
+      <p
+        role="alert"
+        className={feedback === 'error' ? 'text-sm text-red-300 sm:col-span-2' : 'sr-only'}
+      >
+        {feedback === 'error' && CONTACT_FORM.sendError}
+      </p>
+      <output className={feedback === 'draft' ? 'text-sm text-slate-300 sm:col-span-2' : 'sr-only'}>
+        {isSending && CONTACT_FORM.sending}
+        {feedback === 'draft' && CONTACT_FORM.draftHint}
+      </output>
       <Button
-        disabled={isSubmitting}
+        ref={submitButton}
+        aria-disabled={isSending}
         type="submit"
-        className="mt-1 min-h-12 rounded-full bg-accent hover:bg-accent hover:opacity-90 transition-opacity duration-200 ease-in-out motion-reduce:transition-none font-semibold text-white has-[>svg]:px-6 sm:col-span-2 sm:justify-self-end"
+        className="mt-1 min-h-12 rounded-full bg-accent hover:bg-accent hover:opacity-90 transition-opacity duration-200 ease-in-out motion-reduce:transition-none font-semibold text-[#101e30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-disabled:cursor-wait has-[>svg]:px-6 sm:col-span-2 sm:justify-self-end"
       >
         {submitLabel}
         <ArrowUpRight aria-hidden="true" size={16} />
@@ -167,7 +181,11 @@ function ContactDetails() {
 
 export default function ContactForm({ sendEnquiryAction }: ContactFormProps) {
   return (
-    <section id="contact" aria-labelledby="contact-heading">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 [&_:focus]:scroll-mt-20"
+    >
       <div className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-start lg:gap-14 xl:gap-20">
         <ContactDetails />
         <div className="min-w-0 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8 lg:p-9">

@@ -8,7 +8,7 @@ type Field = (typeof CONTACT_FORM.fields)[number];
 export type Enquiry = Record<Field['name'], string>;
 
 const controlStyle =
-  'min-h-12 w-full rounded-lg border border-slate-500/80 bg-[#101e30] px-3.5 py-3 text-base text-white placeholder:text-slate-400 hover:border-accent/70 hover:shadow-[0_0_12px_rgba(70,190,230,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent aria-invalid:border-red-400 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-in-out';
+  'min-h-12 w-full rounded-lg border border-slate-400/80 bg-[#101e30] px-3.5 py-3 text-base text-white placeholder:text-slate-400 hover:border-accent/70 hover:shadow-[0_0_12px_rgba(70,190,230,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-invalid:border-red-400 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-in-out';
 
 function validateField(field: Field, value: string) {
   if (!('error' in field)) return true;
@@ -30,13 +30,16 @@ export function EnquiryField({ field, register, disabled, error }: EnquiryFieldP
   const required = 'error' in field;
   const id = `contact-${name}`;
   const errorId = `${id}-error`;
+  const hasHint = name === 'phone' || name === 'message' || name === 'timing';
+  const hintId = `${id}-hint`;
+  const describedBy = [hasHint && hintId, error && errorId].filter(Boolean).join(' ');
   const props = {
     id,
-    placeholder,
+    placeholder: hasHint ? undefined : placeholder,
     required,
     disabled,
     'aria-invalid': Boolean(error),
-    'aria-describedby': error ? errorId : undefined,
+    'aria-describedby': describedBy || undefined,
     className: controlStyle,
     ...register(name, { validate: (value) => validateField(field, value) }),
   };
@@ -48,6 +51,11 @@ export function EnquiryField({ field, register, disabled, error }: EnquiryFieldP
           <span className="ml-2 text-xs font-normal text-slate-400">{CONTACT_FORM.optional}</span>
         )}
       </label>
+      {hasHint && (
+        <p id={hintId} className="text-sm text-slate-300">
+          {placeholder}
+        </p>
+      )}
       {field.type === 'select' ? (
         <div className="relative">
           <select
