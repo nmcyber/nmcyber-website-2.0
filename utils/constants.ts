@@ -1,4 +1,4 @@
-import { Linkedin, Youtube } from 'lucide-react';
+import { Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { NavigationItem } from '@/types/navigation';
 
@@ -16,6 +16,15 @@ export const COMPANY_INFO = {
   phone: '+61 421 212 628',
 };
 
+export const CONTACT_LINKS = [
+  { Icon: Mail, text: COMPANY_INFO.email, href: `mailto:${COMPANY_INFO.email}` },
+  {
+    Icon: Phone,
+    text: COMPANY_INFO.phone,
+    href: `tel:${COMPANY_INFO.phone.replace(/\s/g, '')}`,
+  },
+] as const;
+
 // Working copy for the Services redesign, pending service details from Nick.
 export const SERVICE_DIRECTORY = {
   id: 'our-services',
@@ -30,6 +39,7 @@ export const SERVICE_DIRECTORY = {
   services: [
     {
       id: 'vulnerability-assessments',
+      enquiryOption: 'Vulnerability assessment',
       name: 'Vulnerability Assessments',
       cta: 'vulnerability assessments',
       icon: 'scan',
@@ -39,6 +49,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'penetration-testing',
+      enquiryOption: 'Penetration testing',
       name: 'Penetration Testing',
       cta: 'pen testing',
       icon: 'shield',
@@ -48,6 +59,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'threat-and-risk-assessment',
+      enquiryOption: 'Threat and risk assessment',
       name: 'Threats and Risk Assessment',
       cta: 'risk assessments',
       icon: 'radar',
@@ -57,6 +69,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'education-and-training',
+      enquiryOption: 'Team education and training',
       name: 'Tailored Education and Training',
       cta: 'team training',
       icon: 'education',
@@ -66,6 +79,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'independent-research',
+      enquiryOption: 'Independent research',
       name: 'Independent Research Services',
       cta: 'independent research',
       icon: 'research',
@@ -75,6 +89,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'screening-and-onboarding',
+      enquiryOption: 'Candidate screening and onboarding',
       name: 'Candidate screening and onboarding new hires',
       cta: 'candidate screening',
       icon: 'people',
@@ -710,19 +725,94 @@ export const TESTIMONIALS = {
 
 // Contact form content
 export const CONTACT_FORM = {
-  title: 'Ready to Build Your Human Firewall?',
-  description: 'Book a Free Strategy Call Today',
-  email: 'info@nmcyber.com.au',
-  // website: 'https://nmcyber.com.au',
-  cta: 'Book A Call With Us',
-  formaName: 'Name',
-  formEmail: 'Email Address',
-  formCompany: 'Company',
-  numberOfEmployees: 'Number of Employees',
-  formMessage: 'Enter Your Message',
-  formCta: 'Get A Free Support',
-  chatbot: '/images/chatbot.svg',
-};
+  heading: 'Your enquiry',
+  title: 'What’s your next security challenge?',
+  description: 'Tell us what you need help with, or contact our team directly.',
+  optional: 'Optional',
+  formCta: 'Continue via email',
+  draftHint:
+    'Send your enquiry from your email app. If it didn’t open, use the email address on this page.',
+  sendCta: 'Send enquiry',
+  sending: 'Sending…',
+  sendError: 'We couldn’t send your enquiry. Please try again or email us directly.',
+  success: {
+    heading: 'Thanks for getting in touch. Your enquiry has been sent.',
+    nextHeading: 'What happens next',
+    review:
+      'We’ll review your enquiry and get back to you to discuss how we can help. If we need more details, we’ll ask when we reply.',
+    proposal:
+      'If a paid service is a good fit, we’ll confirm the scope, timing and price before you decide whether to go ahead.',
+  },
+  fields: [
+    {
+      name: 'name',
+      label: 'Name',
+      placeholder: 'Your name',
+      type: 'text',
+      autoComplete: 'name',
+      error: 'Please enter your name.',
+    },
+    {
+      name: 'email',
+      label: 'Email address',
+      placeholder: 'you@example.com',
+      type: 'email',
+      autoComplete: 'email',
+      error: 'Please enter a valid email address.',
+    },
+    {
+      name: 'organisation',
+      label: 'Organisation',
+      placeholder: 'Your organisation',
+      type: 'text',
+      autoComplete: 'organization',
+    },
+    {
+      name: 'service',
+      label: 'I would like help with',
+      placeholder: 'Choose an option',
+      type: 'select',
+      error: 'Please choose what you need help with.',
+    },
+    {
+      name: 'message',
+      label: 'What would you like to achieve',
+      placeholder: 'Tell us what is happening, what you need and any deadline.',
+      type: 'textarea',
+      error: 'Please add a short description of what you need.',
+    },
+    {
+      name: 'phone',
+      label: 'Phone number',
+      placeholder: 'Include your country code',
+      type: 'tel',
+      autoComplete: 'tel',
+    },
+    {
+      name: 'timing',
+      label: 'Preferred timing',
+      placeholder: 'Let us know if a date matters',
+      type: 'text',
+    },
+  ],
+  services: [
+    'Help choosing a service',
+    ...SERVICE_DIRECTORY.services.map(({ enquiryOption }) => enquiryOption),
+    'Governance and policy support',
+    'AI risk and governance',
+    'Incident readiness exercise',
+    'Digital forensics and investigation',
+    'Ongoing advisory',
+    'Education partnership',
+    'READYScore review',
+    'Products and tools',
+    'CyberSec LaunchPad live missions',
+    'Learning programs and pathways',
+    'Career readiness support',
+    'Executive publication',
+    'Something else',
+  ],
+} as const;
 
 // SEO keywords by page
 export const SEO_KEYWORDS = {
