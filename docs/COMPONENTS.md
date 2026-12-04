@@ -8,7 +8,7 @@
 
 ```
 components/
-├── ui/            # shadcn primitives - button, card, dialog, accordion, form, input, etc.
+├── ui/            # shadcn primitives - button, card, dialog, form, input, etc.
 │                   # Don't hand edit these, regenerate through the shadcn CLI instead.
 ├── shared/        # Used site-wide: navbar.tsx, footer.tsx, blur-element.tsx, not-found.tsx
 ├── wrapper/       # page-wrapper.tsx - the page shell/layout wrapper
@@ -55,7 +55,7 @@ Most landing and page-specific components use a default export (`export default 
 
 1. Check the folder above - does something close already exist?
 2. Pick the right location from the table above.
-3. Pull any copy it needs into `utils/constants.ts` first, as its own exported object. Don't hardcode strings in the component if there's any chance it'll need to change later - follow the pattern of `HERO_CONTENT`, `WHY_NMCYBER`, etc.
+3. Pull any copy it needs into `utils/constants.ts` first, as its own exported object. Don't hardcode strings in the component if there's any chance it'll need to change later - follow the pattern of `HERO_CONTENT`, `HOME_WHY_NMCYBER`, etc.
 4. Write the component, import copy from `utils/constants.ts`.
 5. Import it directly where it's used - no barrel to update.
 6. If it's a new shared or landing component, add a short entry below so the next person doesn't duplicate it.
@@ -97,8 +97,8 @@ Renders an absolutely positioned, blurred, rounded div with a gradient backgroun
 
 ### `components/landing/`
 - `hero.tsx` - homepage hero, star rating, CTA
-- `products.tsx` - product lineup section
-- `why-human-centric.tsx`, `why-nmcyber.tsx` - value prop sections
+- `products-alt.tsx` - product lineup section
+- `why-human-centric.tsx` - value prop section
 - `price-plans.tsx` - pricing section, pulls from `PRICING_PLANS`
 - `testimonials.tsx` - pulls from `TESTIMONIALS`
 - `free-resources.tsx` - pulls from `FREE_RESOURCES`
@@ -108,4 +108,4 @@ Renders an absolutely positioned, blurred, rounded div with a gradient backgroun
 - `page-wrapper.tsx` - shared page shell, used by most top-level pages
 
 ### `components/ui/`
-Standard shadcn set: `accordion`, `badge`, `button`, `card`, `dialog`, `form`, `input`, `label`, `sonner` (toast), `table`, `textarea`, `toast`, `toggle`. Plus a couple of one-off pieces (`SpotlightCard.jsx` and its CSS) that predate the shadcn setup - leave those as they are unless you're specifically replacing them.
+Standard shadcn set: `badge`, `button`, `card`, `dialog`, `form`, `input`, `label`, `sonner` (toast), `table`, `textarea`, `toast`, `toggle`. Plus a couple of one-off pieces (`SpotlightCard.jsx` and its CSS) that predate the shadcn setup - leave those as they are unless you're specifically replacing them.

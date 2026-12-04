@@ -24,7 +24,6 @@ nmcyber-website-2.0/
 │   ├── (home)/              # Homepage route group
 │   ├── about-us/
 │   ├── academy/
-│   ├── company/
 │   ├── contact-us/
 │   ├── products/
 │   │   └── _components/     # Only used on the products page
@@ -87,8 +86,8 @@ There isn't a CMS, so "content" means an exported object or array in `utils/cons
 
 - `HERO_CONTENT`
 - `WHY_HUMAN_CENTRIC`
-- `PRODUCTS`
-- `WHY_NMCYBER`
+- `PRODUCTS_ALT_CONTENT`
+- `HOME_WHY_NMCYBER`
 - `PRICING_PLANS`
 - `FREE_RESOURCES`
 - `TESTIMONIALS`

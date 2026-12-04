@@ -456,60 +456,6 @@ export const WHY_US_CONTENT = {
   ],
 };
 
-// Core Services content
-export const PRODUCTS = {
-  title: 'Core Cybersecurity Awareness Training Services',
-  description:
-    'Empower your team with engaging, real-world cybersecurity training tailored to roles and risk levels. We make awareness interactive, relatable, and memorable, far beyond boring slide shows. Engaging, industry-tailored sessions designed to make  security a part of your team’s daily mindset. Delivered live or on-demand.',
-  services: [
-    {
-      id: 'cybersecurity-awareness-training',
-      name: 'Cybersecurity Awareness Training',
-      description: 'Engaging, micro-learning content for all roles',
-      icon: '/images/shield_icon.svg',
-      features: [
-        'Engaging, scenario-based sessions to make security second nature for your team.',
-        'Tailored content designed for your industry and specific team roles.',
-        'Easy-to-understand, non-technical approach with real-world examples.',
-      ],
-    },
-    {
-      id: 'phishing-simulation-campaigns',
-      name: 'Phishing Simulation Campaigns',
-      description: 'Realistic phishing tests to gauge vulnerability',
-      icon: '/images/hacker_icon.svg',
-      features: [
-        "Realistic mock emails to test and strengthen your team's ability to spot threats.",
-        'Immediate, practical micro-training to boost defence after each simulation.',
-        "Track and measure improvements in your team's awareness over time.",
-      ],
-    },
-    {
-      id: 'cybersecurity-culture-development',
-      name: 'Cybersecurity Culture & Behavioural Change',
-      description: 'Instill a security-first mindset in your organization',
-      icon: '/images/security_icon.svg',
-      features: [
-        'Shift from awareness to action by shaping secure habits across your organization.',
-        'Build a security-first mindset with long-term strategies and champion programs.',
-        'Embed security into your workplace DNA for lasting cultural transformation.',
-      ],
-    },
-    {
-      id: 'strategic-consulting',
-      name: 'Strategic Consulting & Advisory',
-      description: 'Develop a comprehensive human risk program',
-      icon: '/images/consulting_icon.svg',
-      features: [
-        'Expert guidance for building people-first security policies and programs.',
-        'Align cybersecurity strategy with your business goals, compliance, and culture.',
-        'Develop future-proof security roadmaps and crisis preparedness plans.',
-      ],
-    },
-  ],
-  background: '/images/Looper2.svg',
-};
-
 export const HOME_WHY_NMCYBER = {
   label: 'Why NMCyber',
   title: 'Cyber security awareness training for everyday decisions',
@@ -557,38 +503,6 @@ export const HOME_WHY_NMCYBER = {
     ],
   },
 } as const;
-
-// Why NMCYber content
-export const WHY_NMCYBER = {
-  title: ' Core  Cybersecurity  Awareness  Training  Services',
-  subtitle: 'Why NMCYber',
-  description:
-    'Empower your team with engaging, real-world cybersecurity training tailored to roles and risk levels. We make awareness interactive, relatable, and memorable.',
-  accordionItems: [
-    {
-      id: 'discover',
-      title: 'Discover',
-      content:
-        "Uncover hidden vulnerabilities in your organization's security posture through comprehensive assessments and gap analysis.",
-    },
-    {
-      id: 'transform',
-      title: 'Transform',
-      content:
-        'Transform your workforce into cyber-aware defenders through engaging, role-based training programs that build lasting behavioral change.',
-    },
-    {
-      id: 'thrive',
-      title: 'Thrive',
-      content:
-        'Thrive in a security-first culture where your team becomes your strongest line of defense against cyber threats.',
-    },
-  ],
-  graphics: {
-    drone: '/images/drone.png',
-    looper: '/images/looper.svg',
-  },
-};
 
 // Pricing plans content
 export const PRICING_PLANS = {
