@@ -1,4 +1,5 @@
 import {
+  ArrowRight,
   ArrowUpRight,
   BookOpen,
   ClipboardCheck,
@@ -21,6 +22,9 @@ const iconMap: Record<string, LucideIcon> = {
   research: FileSearch,
   people: Users,
 };
+
+const actionStyle =
+  'inline-flex min-h-11 items-center gap-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent';
 
 type Service = (typeof SERVICE_DIRECTORY.services)[number];
 
@@ -46,13 +50,7 @@ export default function ServiceCard({ service }: { service: Service }) {
           id={`${service.id}-title`}
           className="font-[family-name:var(--font-poppins)] text-base font-bold tracking-tight text-cyan-100 sm:text-lg"
         >
-          <Link
-            href={`/services/${service.slug}`}
-            className="inline-flex items-center gap-2 rounded-sm underline decoration-accent/50 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
-          >
-            {service.name}
-            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-accent" />
-          </Link>
+          {service.name}
         </h3>
       </div>
       <div className="mt-6">
@@ -63,15 +61,23 @@ export default function ServiceCard({ service }: { service: Service }) {
           {service.description}
         </p>
       </div>
-      <Link
-        href={{ ...SERVICE_DIRECTORY.enquiryDestination, query: { service: service.id } }}
-        className="mt-3 inline-flex min-h-11 items-center gap-1.5 justify-self-start self-end rounded-sm font-[family-name:var(--font-poppins)] text-sm font-semibold text-accent underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-      >
-        <span>
+      <footer className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1 self-end font-[family-name:var(--font-poppins)] text-sm">
+        <Link
+          href={`/services/${service.slug}`}
+          aria-label={`Explore service: ${service.name}`}
+          className={`${actionStyle} rounded-full border border-accent/40 bg-accent/10 px-4 font-semibold text-cyan-100 hover:border-accent/70 hover:bg-accent/20 hover:shadow-[0_0_14px_-4px_var(--color-accent)] motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out`}
+        >
+          Explore service
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </Link>
+        <Link
+          href={{ ...SERVICE_DIRECTORY.enquiryDestination, query: { service: service.id } }}
+          className={`${actionStyle} rounded-sm font-medium text-accent underline-offset-4 hover:underline`}
+        >
           {SERVICE_DIRECTORY.enquiryLabel} {service.cta}
-        </span>
-        <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
-      </Link>
+          <ArrowUpRight aria-hidden="true" className="size-4 shrink-0" />
+        </Link>
+      </footer>
     </article>
   );
 }
