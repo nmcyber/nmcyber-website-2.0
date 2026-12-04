@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import ServiceArticle from '@/components/service-details/service-article';
+import { serviceDetails } from '@/components/service-details/service-details';
 import { SERVICE_DIRECTORY } from '@/utils/constants';
-import ServiceArticle from '../_components/service-article';
-import { serviceDetails } from '../_data/service-details';
 
 type PageProps = { params: Promise<{ slug: string }> };
 
