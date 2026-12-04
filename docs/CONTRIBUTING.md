@@ -2,7 +2,7 @@
 
 ## Never edit files in `components/ui/` directly
 
-`components/ui/` is the shadcn/ui primitive set (button, card, dialog, accordion, form, input, etc.). These are generated files, not hand-authored ones. **Do not open one of these files and change it.** If you need different behaviour or styling:
+`components/ui/` is the shadcn/ui primitive set (button, card, dialog, form, input, etc.). These are generated files, not hand-authored ones. **Do not open one of these files and change it.** If you need different behaviour or styling:
 
 - Wrap it instead - build your own component in `components/shared/`, `components/landing/`, or wherever it belongs, that imports and composes the `ui/` primitive.
 - If you genuinely need to change the primitive itself (a new variant, a prop shadcn doesn't give you), regenerate it through the shadcn CLI (`npx shadcn@latest add <component>`) rather than hand-editing the file, so it stays consistent with how the rest of the design system is maintained.

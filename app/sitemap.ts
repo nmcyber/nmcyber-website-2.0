@@ -19,12 +19,6 @@ export default async function sitemap(): Promise<SitemapEntry[]> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/company`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.9,
-    },
-    {
       url: `${baseUrl}/about-us`,
       lastModified: currentDate,
       changeFrequency: 'monthly',
