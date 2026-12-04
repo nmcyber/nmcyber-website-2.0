@@ -31,7 +31,7 @@ export const SERVICE_DIRECTORY = {
   seo: {
     title: 'Human-Centric Cyber Security Services',
     description:
-      'Explore NMCyber’s vulnerability assessments, penetration testing, risk assessments, governance and compliance, tailored training, independent research and candidate screening.',
+      'Explore NMCyber’s vulnerability assessments, penetration testing, risk assessments, tailored training, independent research and candidate screening.',
   },
   enquiryLabel: 'Ask about',
   enquiryDestination: { pathname: '/contact-us', hash: 'contact' },
@@ -66,6 +66,7 @@ export const SERVICE_DIRECTORY = {
       description:
         'We identify risks to your operations and provide a prioritised improvement plan with proposed owners and review dates.',
     },
+    // Disabled until the Governance, Risk and Compliance card is approved.
     // {
     //   id: 'governance-risk-and-compliance',
     //   enquiryOption: 'Governance and policy support',
