@@ -46,7 +46,13 @@ export default function ServiceCard({ service }: { service: Service }) {
           id={`${service.id}-title`}
           className="font-[family-name:var(--font-poppins)] text-base font-bold tracking-tight text-cyan-100 sm:text-lg"
         >
-          {service.name}
+          <Link
+            href={`/services/${service.slug}`}
+            className="inline-flex items-center gap-2 rounded-sm underline decoration-accent/50 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          >
+            {service.name}
+            <ArrowUpRight aria-hidden="true" className="size-4 shrink-0 text-accent" />
+          </Link>
         </h3>
       </div>
       <div className="mt-6">

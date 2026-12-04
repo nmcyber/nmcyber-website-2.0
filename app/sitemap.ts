@@ -1,3 +1,5 @@
+import { SERVICE_DIRECTORY } from '@/utils/constants';
+
 type SitemapEntry = {
   url: string;
   lastModified: string;
@@ -54,6 +56,13 @@ export default async function sitemap(): Promise<SitemapEntry[]> {
       changeFrequency: 'monthly',
       priority: 0.8,
     },
+
+    ...SERVICE_DIRECTORY.services.map(({ slug }) => ({
+      url: `${baseUrl}/services/${slug}`,
+      lastModified: currentDate,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    })),
 
     // Product-specific pages
     {
