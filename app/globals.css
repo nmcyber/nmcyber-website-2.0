@@ -80,8 +80,13 @@
     max-width: 100%;
   }
 
+  /* Clip horizontal overflow without making body a scroll container for the sticky sidebar. */
+  body:has([data-service-detail]) {
+    overflow-x: clip;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    html:has(#our-services) {
+    html:has(#our-services, [data-service-detail]) {
       scroll-behavior: smooth;
     }
   }

@@ -15,7 +15,7 @@ export default function ServiceArticle({
 }) {
   const { sections, closing, related } = detail;
   return (
-    <article className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-8 sm:pb-24">
+    <article data-service-detail className="mx-auto w-full max-w-7xl px-4 pb-16 sm:px-8 sm:pb-24">
       <ServiceHeader serviceId={serviceId} detail={detail} />
       <div className="grid gap-x-14 lg:grid-cols-[minmax(14rem,1fr)_minmax(0,2.6fr)]">
         <SectionNavigation sections={sections} related={related} />

@@ -12,10 +12,10 @@ export default function ServiceHeader({
   detail: ServiceDetail;
 }) {
   return (
-    <header className="relative isolate border-b border-accent/25 py-9 sm:py-14">
+    <header className="relative isolate flex flex-col items-center border-b border-accent/25 py-9 text-center sm:py-14">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_65%,rgba(18,167,204,0.12),transparent_64%)]"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_65%,rgba(18,167,204,0.12),transparent_64%)]"
       />
       <Link
         href={`/services#${serviceId}`}
@@ -24,9 +24,16 @@ export default function ServiceHeader({
         <ArrowLeft className="size-4" aria-hidden="true" />
         All services
       </Link>
-      <div className="mb-7 mt-7 flex items-center gap-3">
-        <span aria-hidden="true" className="h-px w-9 shrink-0 bg-accent" />
+      <div className="my-6 flex items-center justify-center gap-3">
+        <span
+          aria-hidden="true"
+          className="h-px w-8 shrink-0 bg-gradient-to-r from-transparent to-accent"
+        />
         <span className="text-xs font-bold tracking-[0.16em] text-cyan-200">{detail.eyebrow}</span>
+        <span
+          aria-hidden="true"
+          className="h-px w-8 shrink-0 bg-gradient-to-l from-transparent to-accent"
+        />
       </div>
       <h1 className="gradient-heading1 services-heading max-w-[23ch] text-balance text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
         {detail.title}

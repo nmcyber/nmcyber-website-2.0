@@ -14,12 +14,12 @@ export default function ServiceFaq({ faqs }: Pick<ServiceDetail, 'faqs'>) {
         {faqs.map(({ question, answer }) => (
           <details key={question} className="group">
             <summary
-              className={`flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-cyan-100 [&::-webkit-details-marker]:hidden ${focusStyle}`}
+              className={`flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-cyan-100 hover:text-white group-open:text-white motion-safe:transition-colors [&::-webkit-details-marker]:hidden ${focusStyle}`}
             >
               {question}
               <ChevronDown
                 aria-hidden="true"
-                className="size-4 shrink-0 text-accent group-open:rotate-180"
+                className="size-4 shrink-0 text-accent group-open:rotate-180 motion-safe:transition-transform motion-safe:duration-200"
               />
             </summary>
             <p className={`pb-5 ${paragraphStyle}`}>{answer}</p>

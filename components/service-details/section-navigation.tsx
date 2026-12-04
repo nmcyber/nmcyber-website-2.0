@@ -12,7 +12,7 @@ export default function SectionNavigation({
   return (
     <nav
       aria-label="On this page"
-      className="mt-8 self-start rounded-2xl border border-accent/20 bg-accent/[0.04] p-5 lg:sticky lg:top-24 lg:mt-10"
+      className="my-8 self-start rounded-2xl border border-accent/20 bg-gradient-to-br from-accent/[0.075] to-accent/[0.025] p-5 lg:sticky lg:top-24 lg:mt-10 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto"
     >
       <h2 className="font-plus-jakarta-sans font-semibold text-cyan-50">On this page</h2>
       <ul className="mt-2 space-y-1">
@@ -20,7 +20,7 @@ export default function SectionNavigation({
           <li key={title}>
             <a
               href={`#${sectionId(title)}`}
-              className={`block py-1.5 text-sm leading-relaxed text-cyan-100/85 hover:text-white hover:underline ${focusStyle}`}
+              className={`block border-l-2 border-accent/20 px-3 py-2 text-sm leading-relaxed text-cyan-100/85 hover:border-accent hover:bg-accent/10 hover:text-white focus-visible:border-accent focus-visible:bg-accent/10 motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-in-out ${focusStyle}`}
             >
               {title}
             </a>
