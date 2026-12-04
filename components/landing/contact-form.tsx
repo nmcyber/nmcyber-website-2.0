@@ -1,201 +1,219 @@
-import { Mail, Phone, Search } from 'lucide-react';
-import Image from 'next/image';
+'use client';
+
+import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { CONTACT_FORM } from '@/utils/constants';
-import BlurElement from '../shared/blur-element';
+import { COMPANY_INFO, CONTACT_FORM, CONTACT_LINKS } from '@/utils/constants';
 
-export default function ContactForm() {
-  // TODO: Create a form, recommend using shadcn forms
-  // TODO: Validate the form inputs using zod and full typescript types
-  // TODO: Create submit function that sends the email address only --> Console.log to see the output
-  // https://ui.shadcn.com/docs/components/field#form
+import { type Enquiry, EnquiryField } from './enquiry-field';
 
-  // TODO: Write a Server Actions - Nextjs15 --> Docs -->
-  // https://nextjs.org/docs/14/app/building-your-application/data-fetching/server-actions-and-mutations
+export type { Enquiry } from './enquiry-field';
 
-  // FOR LATER AFTER FORM IS BUILT
-  // TODO: Recieve a reponse from the the Backend service and implement success and error handling
-  // TODO: Postgress + Drizzle ORM to store the contact requests
+function openEmailDraft(values: Enquiry) {
+  const body = CONTACT_FORM.fields
+    .filter(({ name }) => values[name].trim())
+    .map(({ name, label }) => `${label}: ${values[name].trim()}`)
+    .join('\r\n\r\n');
+  window.location.href = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(values.service)}&body=${encodeURIComponent(body)}`;
+}
+
+type ContactFormProps = {
+  initialService?: string;
+  // Resolve only after the provider accepts the enquiry. Reject on failure.
+  sendEnquiryAction?: (values: Enquiry) => Promise<void>;
+};
+
+type EnquiryHeadingProps = { heading: 'h2' | 'h3' };
+
+function EnquiryForm({
+  initialService = '',
+  sendEnquiryAction,
+  heading: Heading,
+}: ContactFormProps & EnquiryHeadingProps) {
+  const [feedback, setFeedback] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
+  const pending = useRef(false);
+  const submitButton = useRef<HTMLButtonElement>(null);
+  const {
+    register,
+    resetField,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<Enquiry>({ defaultValues: { service: initialService } });
+
+  useEffect(() => {
+    resetField('service', { defaultValue: initialService });
+  }, [initialService, resetField]);
+
+  async function submitEnquiry(values: Enquiry) {
+    if (pending.current) return;
+    if (!sendEnquiryAction) {
+      openEmailDraft(values);
+      setFeedback('draft');
+      return;
+    }
+
+    pending.current = true;
+    // Keep keyboard focus in the form when Enter submits from a field about to be disabled.
+    if (submitButton.current?.form?.contains(document.activeElement)) {
+      submitButton.current.focus();
+    }
+    setFeedback('sending');
+    try {
+      await sendEnquiryAction(values);
+      setFeedback('sent');
+    } catch {
+      setFeedback('error');
+    } finally {
+      pending.current = false;
+    }
+  }
+
+  if (feedback === 'sent') return <EnquiryConfirmation heading={Heading} />;
+  const isSending = feedback === 'sending';
+  const submitLabel = sendEnquiryAction
+    ? isSending
+      ? CONTACT_FORM.sending
+      : CONTACT_FORM.sendCta
+    : CONTACT_FORM.formCta;
 
   return (
-    <section id="contact">
-      <div className="max-w-7xl mx-auto">
-        {/* Main Card Container */}
-        <Card className="gradient-bg1 backdrop-blur-[108.8px] hover:border-t-accent/50 hover:border-r-accent/50 hover:border-l-accent/50 transition-all duration-300">
-          <CardContent className="p-0 relative z-10">
-            <div className="grid lg:grid-cols-2 min-h-[600px]">
-              {/* Left Section - Contact Info & CTA */}
-              <div className="bg-gradient-to-br from-slate-900/50 to-slate-800/30 p-12 flex flex-col justify-center">
-                <div className="space-y-8">
-                  {/* Header */}
-                  <div className="space-y-6">
-                    <div className="flex items-center gap-3">
-                      <div className="h-px bg-accent w-12"></div>
-                      <span className="text-accent/80 text-sm font-bold font-plus-jakarta-sans leading-[14px] uppercase">
-                        CONTACT US
-                      </span>
-                    </div>
-                    <span className="text-4xl font-bold text-white mb-4 sm:text-6xl leading-tight font-plus-jakarta-sans">
-                      {CONTACT_FORM.title}
-                    </span>
-                  </div>
+    <form
+      noValidate
+      aria-labelledby="enquiry-heading"
+      onSubmit={(event) => {
+        if (pending.current) {
+          event.preventDefault();
+          return;
+        }
+        return handleSubmit(submitEnquiry)(event);
+      }}
+      className="grid gap-5 sm:grid-cols-2"
+    >
+      <Heading
+        id="enquiry-heading"
+        className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white sm:col-span-2"
+      >
+        {CONTACT_FORM.heading}
+      </Heading>
+      {CONTACT_FORM.fields.map((field) => (
+        <EnquiryField
+          key={field.name}
+          field={field}
+          initialService={field.type === 'select' ? initialService : undefined}
+          register={register}
+          disabled={isSending}
+          error={errors[field.name]?.message}
+        />
+      ))}
+      <p
+        role="alert"
+        className={feedback === 'error' ? 'text-sm text-red-300 sm:col-span-2' : 'sr-only'}
+      >
+        {feedback === 'error' && CONTACT_FORM.sendError}
+      </p>
+      <output className={feedback === 'draft' ? 'text-sm text-slate-300 sm:col-span-2' : 'sr-only'}>
+        {isSending && CONTACT_FORM.sending}
+        {feedback === 'draft' && CONTACT_FORM.draftHint}
+      </output>
+      <Button
+        ref={submitButton}
+        aria-disabled={isSending}
+        type="submit"
+        className="mt-1 min-h-12 rounded-full bg-accent hover:bg-accent hover:opacity-90 transition-opacity duration-200 ease-in-out motion-reduce:transition-none font-semibold text-[#101e30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-disabled:cursor-wait has-[>svg]:px-6 sm:col-span-2 sm:justify-self-end"
+      >
+        {submitLabel}
+        <ArrowUpRight aria-hidden="true" size={16} />
+      </Button>
+    </form>
+  );
+}
 
-                  {/* CTA Button with Phone Icon */}
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-white text-sm">
-                      <Phone className="w-5 h-5 text-accent" />
-                      <p className="font-semibold text-white text-base">
-                        {CONTACT_FORM.description}
-                      </p>
-                    </div>
-                    <Button
-                      size="sm"
-                      className="h-9 rounded-5xl bg-transparent outline outline-accent"
-                    >
-                      <p className="px-5 text-base leading-tight text-accent">
-                        {CONTACT_FORM.cta} →
-                      </p>
-                    </Button>
-                  </div>
-                  {/* {Separator} */}
-                  <div className="h-px w-7/9 bg-gray-500/30"></div>
-                  {/* Contact Details */}
-                  <div className="space-y-4">
-                    <div className="flex items-center gap-3 text-white">
-                      <Mail className="w-5 h-5 text-accent" />
-                      <Button className="text-sm bg-transparent font-medium text-white">
-                        {CONTACT_FORM.email}
-                      </Button>
-                    </div>
-                    {/* <div className="flex items-center gap-3 text-white">
-                      <Globe className="w-5 h-5 text-accent" />
-                      <p className="text-sm font-medium text-white">{CONTACT_FORM.website}</p>
-                    </div> */}
-                  </div>
-                </div>
-              </div>
+function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
+  const NextHeading = Heading === 'h2' ? 'h3' : 'h4';
+  const successHeading = useRef<HTMLHeadingElement>(null);
 
-              {/* Right Section - Contact Form */}
-              <div className="bg-slate-800/30 p-12 flex flex-col justify-center ">
-                <form className="space-y-6 outline outline-gray-400/30 rounded-5xl p-6">
-                  {/* Name Field */}
-                  <div className="space-y-2">
-                    <Input
-                      id="name"
-                      type="text"
-                      placeholder="Name"
-                      className="font-[Poppins] bg-slate-700/50 border-slate-600 text-white placeholder:text-white/50 focus:ring-accent/20 rounded-5xl h-12"
-                      required
-                    />
-                  </div>
+  useEffect(() => {
+    successHeading.current?.focus();
+  }, []);
 
-                  {/* Email Field */}
-                  <div className="space-y-2">
-                    <Input
-                      id="email"
-                      type="email"
-                      placeholder="Email address"
-                      className="font-[Poppins] bg-slate-700/50 border-slate-600 text-white placeholder:text-white/50 focus:ring-accent/20 rounded-5xl h-12"
-                      required
-                    />
-                  </div>
+  return (
+    <div className="space-y-5 text-base leading-relaxed text-slate-300">
+      <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
+      <Heading
+        ref={successHeading}
+        tabIndex={-1}
+        className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white"
+      >
+        {CONTACT_FORM.success.heading}
+      </Heading>
+      <NextHeading className="text-lg font-semibold text-white">
+        {CONTACT_FORM.success.nextHeading}
+      </NextHeading>
+      <p>{CONTACT_FORM.success.review}</p>
+      <p>{CONTACT_FORM.success.proposal}</p>
+    </div>
+  );
+}
 
-                  {/* Company Field with Search Icon */}
-                  <div className="space-y-2">
-                    <div className="relative">
-                      <Input
-                        id="company"
-                        type="text"
-                        placeholder="Company"
-                        className="font-[Poppins] bg-slate-700/50 border-slate-600 text-white placeholder:text-white/50 focus:ring-accent/20 rounded-5xl h-12 pr-12"
-                        required
-                      />
-                      <Search className="absolute right-4 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/50" />
-                    </div>
-                  </div>
+function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
+  return (
+    <div className="flex flex-col items-stretch lg:items-start lg:relative lg:isolate overflow-hidden px-1 lg:self-stretch lg:pt-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden h-[42%] bg-[url('/images/Looper2.svg')] bg-cover bg-center opacity-60 lg:block"
+      />
+      <Heading
+        id="contact-heading"
+        className="text-balance text-center lg:text-start font-plus-jakarta-sans text-[clamp(2.5rem,4.6vw,3.625rem)] leading-[1.04] font-bold tracking-[-0.055em] text-white"
+      >
+        {Heading === 'h1' ? 'Contact NMCyber' : CONTACT_FORM.title}
+      </Heading>
+      <p className="text-balance lg:text-start text-center mt-6 text-base leading-relaxed text-slate-300 sm:text-lg">
+        {CONTACT_FORM.description}
+      </p>
+      <address className="mt-5 grid sm:w-sm sm:self-center lg:min-w-auto lg:self-stretch divide-y divide-white/10 border-y border-white/10 not-italic lg:mt-9">
+        {CONTACT_LINKS.map(({ Icon, text, href }) => (
+          <a
+            key={href}
+            href={href}
+            className="group flex min-h-14 items-center gap-3 rounded-sm py-2 font-medium text-slate-100 hover:text-sky-200 focus-visible:outline-2 focus-visible:outline-accent motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-in-out"
+          >
+            <span className="grid size-9 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/10 text-sky-300 group-hover:shadow-[0_0_14px_var(--tw-shadow-color)] group-hover:shadow-accent/30 motion-safe:transition-shadow motion-safe:duration-300 motion-safe:ease-in-out">
+              <Icon aria-hidden="true" size={17} />
+            </span>
+            {text}
+            <ArrowUpRight
+              aria-hidden="true"
+              size={15}
+              className="ml-auto mr-2 text-slate-400 group-hover:text-sky-200 motion-safe:transition-colors motion-safe:duration-300 motion-safe:ease-in-out"
+            />
+          </a>
+        ))}
+      </address>
+    </div>
+  );
+}
 
-                  {/* Number of Employees */}
-                  <div className="space-y-2">
-                    <Input
-                      id="employees"
-                      type="text"
-                      placeholder="Number of Employees"
-                      className="font-[Poppins] bg-slate-700/50 border-slate-600 text-white placeholder:text-white/50 focus:ring-accent/20 rounded-5xl h-12"
-                    />
-                  </div>
-
-                  {/* Message Field */}
-                  <div className="space-y-2">
-                    <Textarea
-                      id="message"
-                      placeholder="Enter your message"
-                      rows={4}
-                      className="font-[Poppins] bg-slate-700/50 border-slate-600 text-white placeholder:text-white/50 focus:ring-accent/20 resize-none rounded-lg"
-                    />
-                  </div>
-
-                  {/* Submit Button using hero style */}
-                  <Button
-                    type="submit"
-                    className="h-auto w-full rounded-5xl px-6 py-5 bg-gradient-to-r from-[var(--button-gradient-start)] to-[var(--button-gradient-end)] sm:px-10"
-                  >
-                    <span className="font-[Poppins] text-lg font- leading-tight text-white transition-all duration-300 hover:opacity-95 hover:shadow-xl sm:text-xl sm:leading-[14px]">
-                      {CONTACT_FORM.formCta}
-                    </span>
-                  </Button>
-                </form>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-      {/* Background Elements using CSS variables */}
-      <div className="absolute inset-0 -z-10 hidden md:block">
-        {/* Wavy Pattern */}
-        <div className="absolute z-5 bottom-4 right-[-10%] w-64 h-32 pointer-events-none">
-          <Image
-            src={'/images/looper.svg'}
-            alt="Background Pattern"
-            width={1600}
-            height={800}
-            loading="lazy"
-            className="w-full h-auto object-right"
+export default function ContactForm({ initialService, sendEnquiryAction }: ContactFormProps) {
+  const isContactPage = usePathname() === '/contact-us';
+  return (
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="scroll-mt-20 [&_:focus]:scroll-mt-20"
+    >
+      <div className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-start lg:gap-14 xl:gap-20">
+        <ContactDetails heading={isContactPage ? 'h1' : 'h2'} />
+        <div className="min-w-0 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8 lg:p-9">
+          <EnquiryForm
+            initialService={initialService}
+            heading={isContactPage ? 'h2' : 'h3'}
+            sendEnquiryAction={sendEnquiryAction}
           />
         </div>
       </div>
-
-      {/* Chatbot Icon using CSS variables */}
-      <div className="absolute bottom-0 right-0 z-50">
-        <Image
-          src={CONTACT_FORM.chatbot}
-          alt="Chatbot"
-          width={60}
-          height={60}
-          className="w-full h-full object-contain"
-        />
-      </div>
-      {/* Blur Elements for specific cards */}
-      <BlurElement
-        position="top"
-        positionValue="10%"
-        zIndex={-5}
-        opacity={0.8}
-        size="300px"
-        blur="80px"
-        className="right-[5%] top-[20%]"
-      />
-      <BlurElement
-        position="top"
-        positionValue="10%"
-        zIndex={-5}
-        opacity={0.8}
-        size="300px"
-        blur="80px"
-        className="left-[5%] top-[20%]"
-      />
     </section>
   );
 }

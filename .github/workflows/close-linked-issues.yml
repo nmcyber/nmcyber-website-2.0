@@ -1,0 +1,85 @@
+name: Close Linked Issues
+
+# GitHub only acts on "Closes #123" when a PR merges into the default branch (main).
+# Our PRs merge into dev, so this closes those issues instead.
+
+on:
+  pull_request:
+    types: [closed]
+    branches: [dev]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  close-linked-issues:
+    name: Close issues linked in the PR description
+    runs-on: ubuntu-latest
+    # Fork PRs get a read-only token, so they have to be closed by hand.
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.head.repo.full_name == github.repository
+
+    steps:
+      - name: Close linked issues
+        uses: actions/github-script@v8
+        with:
+          # The PR body is read from the event payload. Never interpolate it into this script.
+          script: |
+            const pr = context.payload.pull_request;
+
+            // Ignore keywords in HTML comments (the PR template has one), code and quotes.
+            const text = (pr.body || '')
+              .replace(/<!--[\s\S]*?(-->|$)/g, ' ')
+              .replace(/```[\s\S]*?(```|$)/g, ' ')
+              .replace(/`[^`\n]*`/g, ' ')
+              .replace(/^\s*>.*$/gm, ' ');
+
+            // Same keywords as GitHub. Each issue needs its own keyword: "Closes #1, closes #2".
+            const pattern = /\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?):?[ \t]+#(\d+)\b/gi;
+            const numbers = [...new Set([...text.matchAll(pattern)].map((m) => Number(m[1])))];
+
+            if (numbers.length === 0) {
+              core.info('No closing keywords found in the PR description.');
+              return;
+            }
+
+            const failed = [];
+            for (const issue_number of numbers) {
+              try {
+                const { data: issue } = await github.rest.issues.get({
+                  ...context.repo,
+                  issue_number,
+                });
+
+                if (issue.pull_request) {
+                  core.info(`#${issue_number} is a pull request, skipping.`);
+                  continue;
+                }
+                if (issue.state !== 'open') {
+                  core.info(`#${issue_number} is already closed, skipping.`);
+                  continue;
+                }
+
+                await github.rest.issues.update({
+                  ...context.repo,
+                  issue_number,
+                  state: 'closed',
+                  state_reason: 'completed',
+                });
+                await github.rest.issues.createComment({
+                  ...context.repo,
+                  issue_number,
+                  body: `Closed by #${pr.number}, merged into \`${pr.base.ref}\`. It isn't in production until \`dev\` is released to \`main\`.`,
+                });
+                core.info(`Closed #${issue_number}.`);
+              } catch (error) {
+                core.warning(`Could not close #${issue_number}: ${error.message}`);
+                failed.push(issue_number);
+              }
+            }
+
+            if (failed.length > 0) {
+              core.setFailed(`Could not close: ${failed.map((n) => `#${n}`).join(', ')}`);
+            }

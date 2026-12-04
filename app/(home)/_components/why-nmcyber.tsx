@@ -14,7 +14,7 @@ export default function WhyNMCyber() {
           <SectionLabel className="justify-center text-sky-300">{label}</SectionLabel>
           <h2
             id="why-nmcyber-title"
-            className="font-plus-jakarta-sans my-8 max-w-[19ch] text-center text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
+            className="font-plus-jakarta-sans my-8 text-center text-balance text-3xl font-semibold leading-[1.1] tracking-tight sm:text-5xl"
           >
             {title}
           </h2>

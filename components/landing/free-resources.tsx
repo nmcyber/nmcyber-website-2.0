@@ -1,5 +1,3 @@
-// website/components/company/free-resources.tsx
-
 import { Download } from 'lucide-react';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
