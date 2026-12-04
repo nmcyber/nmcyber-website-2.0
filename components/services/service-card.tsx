@@ -1,6 +1,7 @@
 import {
   ArrowUpRight,
   BookOpen,
+  ClipboardCheck,
   FileSearch,
   type LucideIcon,
   Radar,
@@ -15,6 +16,7 @@ const iconMap: Record<string, LucideIcon> = {
   scan: ScanLine,
   shield: ShieldCheck,
   radar: Radar,
+  governance: ClipboardCheck,
   education: BookOpen,
   research: FileSearch,
   people: Users,

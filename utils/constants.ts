@@ -25,14 +25,13 @@ export const CONTACT_LINKS = [
   },
 ] as const;
 
-// Working copy for the Services redesign, pending service details from Nick.
 export const SERVICE_DIRECTORY = {
   id: 'our-services',
   title: 'How we can help',
   seo: {
     title: 'Human-Centric Cyber Security Services',
     description:
-      'Explore NMCyber’s vulnerability assessments, penetration testing, risk assessments, tailored training, independent research and candidate screening.',
+      'Explore NMCyber’s vulnerability assessments, penetration testing, risk assessments, governance and compliance, tailored training, independent research and candidate screening.',
   },
   enquiryLabel: 'Ask about',
   enquiryDestination: { pathname: '/contact-us', hash: 'contact' },
@@ -43,9 +42,9 @@ export const SERVICE_DIRECTORY = {
       name: 'Vulnerability Assessments',
       cta: 'vulnerability assessments',
       icon: 'scan',
-      question: 'Where are our systems exposed?',
+      question: 'Where are our systems exposed, and what should we fix first?',
       description:
-        'Identify weaknesses in the systems your team relies on and decide which fixes deserve attention first.',
+        'We identify weaknesses in your systems and provide evidence and practical recommendations to help you prioritise fixes.',
     },
     {
       id: 'penetration-testing',
@@ -53,19 +52,30 @@ export const SERVICE_DIRECTORY = {
       name: 'Penetration Testing',
       cta: 'pen testing',
       icon: 'shield',
-      question: 'How would our defences hold up?',
+      question: 'If someone exploited a weakness, what could they access?',
       description:
-        'Explore how a realistic security scenario could affect a system, within an agreed testing scope.',
+        'We test within an agreed scope and explain any demonstrated weaknesses, their business impact and recommended fixes.',
     },
     {
       id: 'threat-and-risk-assessment',
       enquiryOption: 'Threat and risk assessment',
-      name: 'Threats and Risk Assessment',
+      name: 'Threat and Risk Assessments',
       cta: 'risk assessments',
       icon: 'radar',
-      question: 'Which threats could disrupt our business?',
+      question: 'What could disrupt our business, and which risks should we address first?',
       description:
-        'Consider what an interruption would mean for your people, customers and day-to-day operations.',
+        'We identify risks to your operations and provide a prioritised improvement plan with proposed owners and review dates.',
+    },
+    {
+      id: 'governance-risk-and-compliance',
+      enquiryOption: 'Governance and policy support',
+      name: 'Governance, Risk and Compliance',
+      cta: 'governance and compliance',
+      icon: 'governance',
+      question:
+        'Are our security responsibilities clear, and can we show how we meet our obligations?',
+      description:
+        'We review your policies and supporting evidence, then provide an action plan to close gaps against agreed requirements.',
     },
     {
       id: 'education-and-training',
@@ -73,9 +83,9 @@ export const SERVICE_DIRECTORY = {
       name: 'Tailored Education and Training',
       cta: 'team training',
       icon: 'education',
-      question: 'Would our team know when to question a request?',
+      question: 'Would our people know what to do when a security issue comes up in their role?',
       description:
-        'Bring security into everyday decisions, from verifying a change in bank details to reporting a suspicious message.',
+        'We design workshops and practical exercises around decisions your people face, from checking payment details to investigating alerts.',
     },
     {
       id: 'independent-research',
@@ -83,19 +93,19 @@ export const SERVICE_DIRECTORY = {
       name: 'Independent Research Services',
       cta: 'independent research',
       icon: 'research',
-      question: 'What evidence would help us make this decision?',
+      question: 'What evidence do we need before we choose a security product or approach?',
       description:
-        'Bring a specific cyber security question and explore what independent research could clarify for your organisation.',
+        'We investigate your question and explain the findings, their limitations and what they mean for your decision.',
     },
     {
       id: 'screening-and-onboarding',
       enquiryOption: 'Candidate screening and onboarding',
-      name: 'Candidate screening and onboarding new hires',
+      name: 'Candidate Screening and New Hire Onboarding',
       cta: 'candidate screening',
       icon: 'people',
-      question: 'How do we set new starters up for success?',
+      question: 'How can we tell what a candidate can do and what support they’ll need once hired?',
       description:
-        'Consider the security expectations of a role, from the candidate conversation through the first days on the job.',
+        'We assess candidates against role requirements and can develop an onboarding plan around each new hire’s needs.',
     },
   ],
   contact: {
@@ -798,7 +808,6 @@ export const CONTACT_FORM = {
   services: [
     'Help choosing a service',
     ...SERVICE_DIRECTORY.services.map(({ enquiryOption }) => enquiryOption),
-    'Governance and policy support',
     'AI risk and governance',
     'Incident readiness exercise',
     'Digital forensics and investigation',
