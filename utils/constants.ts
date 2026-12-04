@@ -66,17 +66,17 @@ export const SERVICE_DIRECTORY = {
       description:
         'We identify risks to your operations and provide a prioritised improvement plan with proposed owners and review dates.',
     },
-    {
-      id: 'governance-risk-and-compliance',
-      enquiryOption: 'Governance and policy support',
-      name: 'Governance, Risk and Compliance',
-      cta: 'governance and compliance',
-      icon: 'governance',
-      question:
-        'Are our security responsibilities clear, and can we show how we meet our obligations?',
-      description:
-        'We review your policies and supporting evidence, then provide an action plan to close gaps against agreed requirements.',
-    },
+    // {
+    //   id: 'governance-risk-and-compliance',
+    //   enquiryOption: 'Governance and policy support',
+    //   name: 'Governance, Risk and Compliance',
+    //   cta: 'governance and compliance',
+    //   icon: 'governance',
+    //   question:
+    //     'Are our security responsibilities clear, and can we show how we meet our obligations?',
+    //   description:
+    //     'We review your policies and supporting evidence, then provide an action plan to close gaps against agreed requirements.',
+    // },
     {
       id: 'education-and-training',
       enquiryOption: 'Team education and training',
