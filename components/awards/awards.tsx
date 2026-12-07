@@ -5,8 +5,7 @@ import { AWARD_PROGRAMME, AWARD_WINNERS } from './awards-data';
 
 const awardTransition = 'motion-safe:duration-250 motion-safe:ease-in-out';
 
-const awardHover =
-  `[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] ${awardTransition}`;
+const awardHover = `[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] ${awardTransition}`;
 
 const finalistSeals = [
   { year: 2026, file: 'belmont-sba-2026-finalist.webp' },
