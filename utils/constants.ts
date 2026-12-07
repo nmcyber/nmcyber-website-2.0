@@ -504,41 +504,6 @@ export const HOME_WHY_NMCYBER = {
   },
 } as const;
 
-// Pricing plans content
-export const PRICING_PLANS = {
-  title: 'Packages for Everyone',
-  plans: [
-    {
-      name: 'CYBERSPARK (STARTER)',
-      bestFor: 'Small teams starting out',
-      price: '$9',
-      frequency: '/mo',
-      features: ['Awareness training', 'Hygiene', '1 phishing test'],
-      cta: 'Get Started',
-      popular: false,
-    },
-    {
-      name: 'CULTURELOCK (PREMIUM)',
-      bestFor: 'Culture-first or compliance-driven',
-      price: '$29',
-      frequency: '/mo',
-      features: ['Custom content', 'Policy support', 'Analytics', 'Consulting'],
-      cta: 'Get Started',
-      popular: true,
-    },
-    {
-      name: 'HUMANSHIELD (PRO)',
-      bestFor: 'Growing businesses',
-      price: '$19',
-      frequency: '/mo',
-      features: ['Role-based training', 'Champions', 'Microlearning'],
-      cta: 'Get Started',
-      popular: false,
-    },
-  ],
-  compareText: 'Contact us to get a Custom Quote',
-};
-
 // Free resources content
 export const FREE_RESOURCES = {
   title: 'Free Resources',

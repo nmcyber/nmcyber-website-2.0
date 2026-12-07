@@ -1,4 +1,4 @@
-import { ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
 
@@ -100,7 +100,7 @@ function WinningAward({ award }: { award: Winner }) {
   return (
     <a
       href={source}
-      className={`group/winner bg-[linear-gradient(145deg,rgb(250_220_158/8%),rgb(255_255_255/3%))] ${awardHover} focus-visible:border-amber-200 focus-visible:shadow-(--award-halo) grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-3xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-6`}
+      className={`bg-[linear-gradient(145deg,rgb(250_220_158/8%),rgb(255_255_255/3%))] ${awardHover} focus-visible:border-amber-200 focus-visible:shadow-(--award-halo) grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-3xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-6`}
     >
       <AwardSeal
         src={`/images/awards/belmont-sba-${year}-winner.webp`}
@@ -118,7 +118,7 @@ function WinningAward({ award }: { award: Winner }) {
       </span>
       <ExternalLink
         aria-hidden="true"
-        className="motion-safe:ease-in-out size-4 text-amber-200 sm:size-6"
+        className="size-4 text-amber-200 sm:size-6"
       />
     </a>
   );
