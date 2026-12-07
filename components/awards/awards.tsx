@@ -3,8 +3,10 @@ import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
 import { AWARD_PROGRAMME, AWARD_WINNERS } from './awards-data';
 
+const awardTransition = 'motion-safe:duration-250 motion-safe:ease-in-out';
+
 const awardHover =
-  '[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] motion-safe:duration-250 motion-safe:ease-in-out';
+  `[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] ${awardTransition}`;
 
 const finalistSeals = [
   { year: 2026, file: 'belmont-sba-2026-finalist.webp' },
@@ -90,7 +92,7 @@ function WinningAward({ award }: { award: Winner }) {
   return (
     <a
       href={source}
-      className={`bg-[linear-gradient(145deg,rgb(250_220_158/8%),rgb(255_255_255/3%))] ${awardHover} focus-visible:border-amber-200 focus-visible:shadow-(--award-halo) grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-3xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-6`}
+      className={`group/winner bg-[linear-gradient(145deg,rgb(250_220_158/8%),rgb(255_255_255/3%))] ${awardHover} focus-visible:border-amber-200 focus-visible:shadow-(--award-halo) grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-3xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-6`}
     >
       <AwardSeal
         src={`/images/awards/belmont-sba-${year}-winner.webp`}
@@ -107,7 +109,10 @@ function WinningAward({ award }: { award: Winner }) {
           {isPdf && <span className="ml-2 text-xs font-medium text-amber-200">(PDF)</span>}
         </span>
       </span>
-      <SourceIcon aria-hidden="true" className="size-4 text-amber-200 sm:size-6" />
+      <SourceIcon
+        aria-hidden="true"
+        className={`size-4 text-amber-100 pointer-fine:group-hover/winner:text-[rgb(250_213_137)] motion-safe:transition-colors sm:size-6 ${awardTransition}`}
+      />
     </a>
   );
 }
@@ -129,7 +134,7 @@ function AwardFinalists() {
               src={`/images/awards/${file}`}
               alt=""
               sizes="(min-width: 480px) 142px, 29vw"
-              className="h-auto w-full rounded-xl bg-white ring-1 ring-amber-200/15"
+              className={`h-auto w-full rounded-xl border border-amber-200/25 bg-white bg-clip-padding ${awardHover}`}
             />
             <span className="text-xs font-medium tracking-wide tabular-nums text-amber-100/80">
               {year}
