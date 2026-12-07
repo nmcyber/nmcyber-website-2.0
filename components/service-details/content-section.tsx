@@ -1,7 +1,7 @@
 import { Check } from 'lucide-react';
 import { sectionId } from './section-anchor';
 import type { ServiceSection } from './service-details';
-import { headingStyle, paragraphStyle } from './styles';
+import { focusStyle, headingStyle, paragraphStyle } from './styles';
 
 function SectionCards({
   cards,
@@ -38,7 +38,7 @@ export default function ContentSection({ section }: { section: ServiceSection })
       aria-labelledby={id}
       className="block border-b border-accent/15 px-0 py-8 sm:px-0 sm:py-10"
     >
-      <h2 id={id} className={`${headingStyle} scroll-mt-28`}>
+      <h2 id={id} tabIndex={-1} className={`${headingStyle} scroll-mt-28 ${focusStyle}`}>
         {title}
       </h2>
       {items && (

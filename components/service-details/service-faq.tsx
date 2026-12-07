@@ -7,12 +7,12 @@ export default function ServiceFaq({ faqs }: Pick<ServiceDetail, 'faqs'>) {
   const id = sectionId(faqTitle);
   return (
     <section className="block px-0 py-8 sm:px-0 sm:py-10" aria-labelledby={id}>
-      <h2 id={id} className={`${headingStyle} scroll-mt-28`}>
+      <h2 id={id} tabIndex={-1} className={`${headingStyle} scroll-mt-28 ${focusStyle}`}>
         {faqTitle}
       </h2>
       <div className="mt-5 divide-y divide-accent/20">
         {faqs.map(({ question, answer }) => (
-          <details key={question} className="group">
+          <details key={question} className="group service-faq-item">
             <summary
               className={`flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold text-cyan-100 hover:text-white group-open:text-white motion-safe:transition-colors [&::-webkit-details-marker]:hidden ${focusStyle}`}
             >
