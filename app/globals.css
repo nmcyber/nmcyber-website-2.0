@@ -85,9 +85,31 @@
     overflow-x: clip;
   }
 
+  #main-content:has(#our-services, [data-service-detail]) :is(a, summary) {
+    scroll-margin-top: 6rem;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     html:has(#our-services, [data-service-detail]) {
       scroll-behavior: smooth;
+    }
+
+    @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+      .service-faq-item::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          block-size 220ms ease-in-out,
+          opacity 180ms ease-in-out,
+          content-visibility 220ms allow-discrete;
+      }
+
+      .service-faq-item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
     }
   }
   
