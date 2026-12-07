@@ -116,10 +116,7 @@ function WinningAward({ award }: { award: Winner }) {
           {title}
         </span>
       </span>
-      <ExternalLink
-        aria-hidden="true"
-        className="size-4 text-amber-200 sm:size-6"
-      />
+      <ExternalLink aria-hidden="true" className="size-4 text-amber-200 sm:size-6" />
     </a>
   );
 }
