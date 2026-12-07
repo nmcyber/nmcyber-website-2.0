@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
 
@@ -82,7 +82,7 @@ function AwardPortrait() {
           className="h-auto w-full rounded-xl motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-in-out motion-safe:pointer-fine:group-hover/portrait:scale-[1.02]"
         />
       </div>
-      <figcaption className="border-t border-amber-200/30 pt-2.5 px-4 text-xs leading-relaxed text-slate-300 sm:text-sm md:mt-3 md:border-0 md:pt-0">
+      <figcaption className="border-t border-amber-200/30 pt-2.5 lg:px-4 text-xs leading-relaxed text-slate-300 sm:text-sm md:mt-3 md:border-0 md:pt-0">
         <strong className="block font-semibold text-foreground md:inline">
           Dr Nickson M. Karie
         </strong>{' '}
@@ -112,13 +112,13 @@ function WinningAward({ award }: { award: Winner }) {
         <span className="block text-xs font-semibold uppercase tracking-wider text-amber-200">
           Winner · {year}
         </span>
-        <span className="font-plus-jakarta-sans mt-1 block text-base font-semibold leading-tight tracking-tight text-foreground sm:text-xl lg:text-2xl">
+        <span className="font-plus-jakarta-sans mt-1 block text-balance text-base font-semibold leading-tight tracking-tight text-foreground sm:text-xl lg:text-2xl">
           {title}
         </span>
       </span>
-      <ArrowUpRight
+      <ExternalLink
         aria-hidden="true"
-        className="motion-safe:ease-in-out size-4 text-amber-200 sm:size-5"
+        className="motion-safe:ease-in-out size-4 text-amber-200 sm:size-6"
       />
     </a>
   );
@@ -140,7 +140,7 @@ function AwardFinalists() {
               src={`/images/awards/${file}`}
               alt={`Belmont & Western Australian Small Business Awards finalist, ${year}`}
               sizes="(min-width: 480px) 142px, 29vw"
-              className="h-auto w-full max-w-[142px] rounded-xl bg-white ring-1 ring-amber-200/15"
+              className="h-auto w-full rounded-xl bg-white ring-1 ring-amber-200/15"
             />
             <span
               aria-hidden="true"
