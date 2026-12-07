@@ -1,7 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
-import styles from './awards.module.css';
+
+const awardHover =
+  '[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] motion-safe:duration-250 motion-safe:ease-in-out';
 
 const winners = [
   {
@@ -26,22 +28,20 @@ export default function Awards() {
   return (
     <section id="awards" aria-labelledby="awards-title" className="scroll-mt-8 px-4">
       <div className="mx-auto w-full max-w-[64rem]">
-        <header className="mb-7 border-b border-amber-200/20 pb-6 sm:mb-9 sm:pb-8">
-          <SectionLabel className="justify-center text-amber-200 before:w-9 before:bg-amber-200/50 after:w-9 after:bg-amber-200/50 md:justify-start">
+        <header className="mb-7 border-b border-amber-200/20 pb-7 text-center sm:mb-9 sm:pb-9">
+          <SectionLabel centered tone="gold" className="before:w-9 after:w-9 sm:mb-5">
             Awards &amp; Recognition
           </SectionLabel>
-          <div className="grid items-end gap-3 text-center md:grid-cols-[1.55fr_1fr] md:gap-12 md:text-left">
-            <h2
-              id="awards-title"
-              className="font-plus-jakarta-sans text-balance text-[2rem] font-semibold leading-[1.07] tracking-tight text-foreground sm:text-5xl"
-            >
-              Recognised for our work in Western Australia
-            </h2>
-            <p className="mx-auto max-w-lg text-pretty text-sm leading-relaxed text-slate-300 sm:text-base">
-              NMCYBER received honours at the Belmont &amp; Western Australian Small Business Awards
-              in 2024 and 2026.
-            </p>
-          </div>
+          <h2
+            id="awards-title"
+            className="mx-auto max-w-[26ch] text-balance font-plus-jakarta-sans text-[2rem] font-semibold leading-[1.07] tracking-tight text-foreground sm:text-5xl"
+          >
+            Recognised for our work in Western Australia
+          </h2>
+          <p className="mx-auto mt-3 max-w-lg text-balance text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
+            We received honours at the Belmont &amp; Western Australian Small Business Awards in
+            2024 and 2026.
+          </p>
         </header>
         <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] md:gap-9 lg:gap-14">
           <AwardPortrait />
@@ -49,7 +49,10 @@ export default function Awards() {
           <div className="min-w-0 space-y-6 lg:space-y-10">
             <ul aria-label="Award wins" className="grid gap-3 lg:gap-4">
               {winners.map((award) => (
-                <li key={award.year} className={styles.reveal}>
+                <li
+                  key={award.year}
+                  className="motion-safe:supports-[animation-timeline:view()]:award-reveal"
+                >
                   <WinningAward award={award} />
                 </li>
               ))}
@@ -65,11 +68,9 @@ export default function Awards() {
 
 function AwardPortrait() {
   return (
-    <figure
-      className={`${styles.reveal} grid grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] items-center gap-4 md:block`}
-    >
+    <figure className="motion-safe:supports-[animation-timeline:view()]:award-reveal grid grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] items-center gap-4 md:block">
       <div
-        className={`${styles.portrait} rounded-2xl border border-amber-200/30 bg-slate-950/50 p-1.5`}
+        className={`group/portrait rounded-3xl border border-amber-200/30 bg-slate-950/50 overflow-hidden ${awardHover}`}
       >
         <Image
           src="/images/awards/technology-and-cyber-security-award.webp"
@@ -78,10 +79,10 @@ function AwardPortrait() {
           height={1350}
           quality={90}
           sizes="(min-width: 1024px) 390px, (min-width: 768px) 38vw, 60vw"
-          className="h-auto w-full rounded-xl"
+          className="h-auto w-full rounded-xl motion-safe:transition-transform motion-safe:duration-250 motion-safe:ease-in-out motion-safe:pointer-fine:group-hover/portrait:scale-[1.02]"
         />
       </div>
-      <figcaption className="border-t border-amber-200/30 pt-2.5 text-xs leading-relaxed text-slate-300 sm:text-sm md:mt-3 md:border-0 md:pt-0">
+      <figcaption className="border-t border-amber-200/30 pt-2.5 px-4 text-xs leading-relaxed text-slate-300 sm:text-sm md:mt-3 md:border-0 md:pt-0">
         <strong className="block font-semibold text-foreground md:inline">
           Dr Nickson M. Karie
         </strong>{' '}
@@ -99,7 +100,7 @@ function WinningAward({ award }: { award: Winner }) {
   return (
     <a
       href={source}
-      className={`${styles.winner} grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-2xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-4`}
+      className={`group/winner bg-[linear-gradient(145deg,rgb(250_220_158/8%),rgb(255_255_255/3%))] ${awardHover} focus-visible:border-amber-200 focus-visible:shadow-(--award-halo) grid grid-cols-[28%_1fr_auto] items-center gap-3 sm:gap-5 rounded-3xl border border-amber-200/25 p-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-200 sm:p-6`}
     >
       <AwardSeal
         src={`/images/awards/belmont-sba-${year}-winner.webp`}
@@ -117,7 +118,7 @@ function WinningAward({ award }: { award: Winner }) {
       </span>
       <ArrowUpRight
         aria-hidden="true"
-        className={`${styles.arrow} size-4 text-amber-200 sm:size-5`}
+        className="motion-safe:ease-in-out size-4 text-amber-200 sm:size-5"
       />
     </a>
   );
@@ -125,22 +126,25 @@ function WinningAward({ award }: { award: Winner }) {
 
 function AwardFinalists() {
   return (
-    <div>
-      <h3 className="font-plus-jakarta-sans flex items-center gap-3 text-sm font-semibold text-slate-200 after:h-px after:grow after:bg-gradient-to-r after:from-amber-200/35 after:to-transparent">
+    <div className="border-t border-amber-200/20 pt-4 sm:pt-5">
+      <h3 className="text-center font-plus-jakarta-sans text-sm font-semibold text-slate-200">
         Belmont award finalists
       </h3>
-      <ul className="mt-4 grid max-w-[29rem] grid-cols-3 gap-3 sm:gap-5">
+      <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-5">
         {finalistSeals.map(({ year, file }) => (
-          <li key={year} className={styles.reveal}>
+          <li
+            key={year}
+            className="flex min-w-0 flex-col items-center gap-2 motion-safe:supports-[animation-timeline:view()]:award-reveal"
+          >
             <AwardSeal
               src={`/images/awards/${file}`}
               alt={`Belmont & Western Australian Small Business Awards finalist, ${year}`}
               sizes="(min-width: 480px) 142px, 29vw"
-              className="h-auto w-full rounded-md bg-white"
+              className="h-auto w-full max-w-[142px] rounded-xl bg-white ring-1 ring-amber-200/15"
             />
             <span
               aria-hidden="true"
-              className="mt-1.5 block text-center text-xs tabular-nums text-slate-300"
+              className="text-xs font-medium tracking-wide tabular-nums text-amber-100/80"
             >
               {year}
             </span>

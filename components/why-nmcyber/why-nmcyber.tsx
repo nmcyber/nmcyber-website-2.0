@@ -1,7 +1,6 @@
 import { Compass, MessagesSquare, Repeat2, TrophyIcon } from 'lucide-react';
 import { SectionLabel } from '@/components/shared/section-label';
 import { HOME_WHY_NMCYBER } from '@/utils/constants';
-import styles from './why-nmcyber.module.css';
 
 const pillarIcons = { discover: Compass, transform: MessagesSquare, thrive: Repeat2 };
 
@@ -55,9 +54,9 @@ function IllustrativeScenario({ scenario }: { scenario: typeof HOME_WHY_NMCYBER.
   return (
     <div
       data-nosnippet=""
-      className={`${styles.panel} ${styles.reveal} overflow-hidden rounded-3xl border border-accent/30 shadow-xl`}
+      className="bg-[#111e2b] motion-safe:supports-[animation-timeline:view()]:scenario-reveal overflow-hidden rounded-3xl border border-accent/30 shadow-xl"
     >
-      <div className={`${styles.cover} relative isolate overflow-hidden px-6 pb-6 pt-7 sm:px-9`}>
+      <div className="border-b border-[rgb(100_205_246/22%)] bg-[linear-gradient(110deg,#18394a,#102936)] before:absolute before:inset-0 before:-z-10 before:bg-[repeating-radial-gradient(circle_at_95%_0%,transparent_0_22px,rgb(100_205_246/18%)_23px,transparent_24px_36px)] before:[mask-image:linear-gradient(to_right,transparent_35%,black)] relative isolate overflow-hidden px-6 pb-6 pt-7 sm:px-9">
         <p className="flex items-center gap-2 text-sm font-semibold text-sky-200">
           <TrophyIcon aria-hidden="true" className="size-4 shrink-0" />
           <span>
