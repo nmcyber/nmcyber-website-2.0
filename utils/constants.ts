@@ -21,11 +21,10 @@ export const COMPANY_INFO = {
 };
 
 export const DEFENSE_QUOTE = {
-  quote: 'It takes 20 years to build a reputation and a few minutes of cyber-incident to ruin it.',
-  author: 'Stéphane Nappo',
-  role: 'Global CISO, Société Générale',
-  sourceUrl: 'https://www.linkedin.com/in/stephane-nappo/',
-};
+  quote: "The human factor is truly security's weakest link.",
+  author: 'Kevin Mitnick',
+  source: 'The Art of Deception (2002), Ch. 1',
+} as const;
 
 export const CONTACT_LINKS = [
   { Icon: Mail, text: COMPANY_INFO.email, href: `mailto:${COMPANY_INFO.email}` },

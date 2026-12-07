@@ -1,7 +1,14 @@
-export function getNewsletterWelcomeEmail() {
+const DEFAULT_UNSUBSCRIBE_HREF =
+  'mailto:info@nmcyber.com.au?subject=Unsubscribe%20from%20NMCYBER%20Newsletter';
+
+export function getNewsletterWelcomeEmail(unsubscribeHref = DEFAULT_UNSUBSCRIBE_HREF) {
   const year = new Date().getFullYear();
 
   const subject = 'Welcome to the NMCYBER Newsletter';
+
+  const headers = {
+    'List-Unsubscribe': `<${unsubscribeHref}>`,
+  };
 
   const text = [
     'You are subscribed to NMCYBER updates.',
@@ -11,6 +18,7 @@ export function getNewsletterWelcomeEmail() {
     'Explore CyberSec Launchpad: https://cyberseclaunchpad.com/programmes',
     '',
     'Questions? Reach us at info@nmcyber.com.au',
+    `To unsubscribe, reply with "Unsubscribe" or use: ${unsubscribeHref}`,
   ].join('\n');
 
   const html = `
@@ -82,11 +90,15 @@ export function getNewsletterWelcomeEmail() {
             <tr>
               <td style="padding:20px 32px 28px 32px;font-size:12px;line-height:1.6;color:#64748b;">
                 <p style="margin:0 0 6px 0;">
-                  © ${year} NMCYBER. All Rights Reserved.
+                  © ${year} NMCYBER (nmcyber.com.au). All Rights Reserved.
                 </p>
-                <p style="margin:0;">
+                <p style="margin:0 0 10px 0;">
                   Questions? Reach us at
                   <a href="mailto:info@nmcyber.com.au" style="color:#22d3ee;text-decoration:none;">info@nmcyber.com.au</a>
+                </p>
+                <p style="margin:0;color:#94a3b8;">
+                  No longer want to receive these emails?
+                  <a href="${unsubscribeHref}" style="color:#22d3ee;text-decoration:underline;">Unsubscribe</a>
                 </p>
               </td>
             </tr>
@@ -98,5 +110,5 @@ export function getNewsletterWelcomeEmail() {
 </html>
   `.trim();
 
-  return { subject, text, html };
+  return { subject, text, html, headers };
 }

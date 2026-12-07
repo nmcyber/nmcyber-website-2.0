@@ -72,20 +72,28 @@ export async function POST(request: Request) {
     }
 
     // 2. Send welcome email (logged on failure without failing the signup)
-    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim() || 'NMCYBER <onboarding@resend.dev>';
-    const welcomeEmail = getNewsletterWelcomeEmail();
+    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
 
-    const { error: emailError } = await resend.emails.send({
-      from: fromEmail,
-      to: email,
-      replyTo: 'info@nmcyber.com.au',
-      subject: welcomeEmail.subject,
-      text: welcomeEmail.text,
-      html: welcomeEmail.html,
-    });
+    if (!fromEmail) {
+      console.warn(
+        'Missing RESEND_FROM_EMAIL (a verified domain sender is required for public recipients). Skipping welcome email.'
+      );
+    } else {
+      const welcomeEmail = getNewsletterWelcomeEmail();
 
-    if (emailError) {
-      console.error('Welcome email failed (contact was still saved):', emailError);
+      const { error: emailError } = await resend.emails.send({
+        from: fromEmail,
+        to: email,
+        replyTo: 'info@nmcyber.com.au',
+        subject: welcomeEmail.subject,
+        text: welcomeEmail.text,
+        html: welcomeEmail.html,
+        headers: welcomeEmail.headers,
+      });
+
+      if (emailError) {
+        console.error('Welcome email failed (contact was still saved):', emailError);
+      }
     }
 
     return NextResponse.json({ success: true, message: 'You are subscribed!' }, { status: 200 });

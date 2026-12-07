@@ -19,10 +19,10 @@ export function generateCompanyStructuredData() {
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'AU',
-      addressLocality: 'Sydney', // Update with actual location
-      addressRegion: 'NSW', // Update with actual region
+      addressLocality: 'Perth',
+      addressRegion: 'WA',
     },
-    telephone: '+61-XXX-XXX-XXX', // Update with actual phone number
+    telephone: '+61-421-212-628',
     areaServed: 'Australia',
     // Highlight the organization's specific services
     services: [

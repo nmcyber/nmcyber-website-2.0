@@ -1,7 +1,7 @@
 import { ArrowUpRight, GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { NewsLetterForm } from '@/components/shared/newsletter-form';
+// import { NewsLetterForm } from '@/components/shared/newsletter-form';
 import { cn } from '@/lib/utils';
 import { COMPANY_INFO, DEFENSE_QUOTE, QUICK_LINKS, SOCIAL_LINKS } from '@/utils/constants';
 
@@ -25,9 +25,9 @@ function NavigationLinks({ title, links }: NavigationLinksProps) {
           <li key={link.label}>
             <Link
               href={link.href}
-              className="group inline-flex items-center gap-1.5 font-[poppins] text-sm font-medium text-cyan-200/75 transition-colors duration-200 hover:text-cyan-100"
+              className="group inline-flex items-center gap-0 font-[poppins] text-sm font-medium text-cyan-200/75 transition-all duration-200 hover:gap-1.5 hover:text-cyan-100"
             >
-              <span className="h-1 w-1 rounded-full bg-accent/0 transition-colors duration-200 group-hover:bg-accent" />
+              <span className="h-1 w-0 rounded-full bg-accent opacity-0 transition-all duration-200 group-hover:w-1 group-hover:opacity-100" />
               {link.label}
             </Link>
           </li>
@@ -60,24 +60,13 @@ function FooterLogo() {
 
 function DefenseQuote() {
   return (
-    <figure className="max-w-md border-l-2 border-accent/60 pl-3.5">
-      <blockquote
-        cite={DEFENSE_QUOTE.sourceUrl}
-        className="font-[poppins] text-sm italic leading-relaxed text-cyan-100/90"
-      >
-        &ldquo;{DEFENSE_QUOTE.quote}&rdquo;
+    <figure className="w-full min-w-0 max-w-md border-l-2 border-accent/60 pl-3.5">
+      <blockquote className="font-[poppins] text-sm italic leading-relaxed text-cyan-100/90 text-pretty">
+        “{DEFENSE_QUOTE.quote}”
       </blockquote>
-      <figcaption className="mt-1 font-[poppins] text-xs font-medium text-cyan-200/60">
-        -{' '}
-        <a
-          href={DEFENSE_QUOTE.sourceUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-cyan-200/30 underline-offset-2 transition-colors hover:text-cyan-100"
-        >
-          {DEFENSE_QUOTE.author}
-        </a>
-        , {DEFENSE_QUOTE.role}
+      <figcaption className="mt-1.5 flex flex-col gap-0.5 font-[poppins] text-xs">
+        <span className="font-medium text-cyan-100/80">— {DEFENSE_QUOTE.author}</span>
+        <cite className="text-[11px] italic text-cyan-200/55">{DEFENSE_QUOTE.source}</cite>
       </figcaption>
     </figure>
   );
@@ -234,14 +223,14 @@ export default function Footer({ className = '' }: { className?: string }) {
             </div>
 
             {/* Mobile: directly under quote | Desktop Row 2 Right: top-aligned with NewsletterForm */}
-            <div className="sm:col-span-2 lg:col-start-6 lg:col-end-13 lg:row-start-2 lg:self-start">
+            <div className="sm:col-span-2 lg:col-start-1 lg:col-end-13 lg:row-start-2 lg:self-start">
               <LaunchpadBanner />
             </div>
 
-            {/* Mobile: under Launchpad | Desktop Row 2 Left: top-aligned with Launchpad */}
+            {/* Mobile: under Launchpad | Desktop Row 2 Left: top-aligned with Launchpad
             <div className="sm:col-span-2 lg:col-start-1 lg:col-end-6 lg:row-start-2 lg:self-start">
               <NewsLetterForm />
-            </div>
+            </div> */}
 
             {/* Row 1 Middle: Quick Links */}
             <div className="lg:col-start-6 lg:col-end-9 lg:row-start-1">

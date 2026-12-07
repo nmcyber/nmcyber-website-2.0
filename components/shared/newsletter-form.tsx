@@ -2,6 +2,7 @@
 
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { ArrowRight, CheckCircle2, Loader2, Mail } from 'lucide-react';
+import Link from 'next/link';
 import { type FormEvent, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -110,6 +111,18 @@ export function NewsLetterForm() {
           )}
         </Button>
       </form>
+
+      <p className="pl-4 font-[poppins] text-xs leading-relaxed text-cyan-200/60">
+        By subscribing, you agree to receive cybersecurity updates and training news from NMCYBER.
+        You can unsubscribe at any time. <br></br>See our{' '}
+        <Link
+          href="/terms-and-policies"
+          className="underline decoration-cyan-200/40 underline-offset-2 transition-colors hover:text-cyan-100 text-white"
+        >
+          Website Terms
+        </Link>
+        .
+      </p>
 
       {siteKey && (
         <Turnstile
