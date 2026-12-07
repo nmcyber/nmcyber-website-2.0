@@ -1,4 +1,4 @@
-import { ExternalLink } from 'lucide-react';
+import { ExternalLink, FileText } from 'lucide-react';
 import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
 import { AWARD_PROGRAMME, AWARD_WINNERS } from './awards-data';
@@ -34,11 +34,12 @@ export default function Awards() {
           <AwardPortrait />
 
           <div className="min-w-0 space-y-6 lg:space-y-10">
-            <ul aria-label="Award wins" className="grid gap-3 lg:gap-4">
+            {/* biome-ignore lint/a11y/noRedundantRoles lint/a11y/useSemanticElements: Safari can drop list semantics when Tailwind resets list markers. */}
+            <ul role="list" aria-label="Award wins" className="grid gap-3 lg:gap-4">
               {AWARD_WINNERS.map((award) => (
                 <li
                   key={award.year}
-                  className="motion-safe:supports-[animation-timeline:view()]:award-reveal"
+                  className="motion-safe:supports-[animation-timeline:view()]:award-reveal focus-within:animate-none!"
                 >
                   <WinningAward award={award} />
                 </li>
@@ -83,6 +84,8 @@ type Winner = (typeof AWARD_WINNERS)[number];
 
 function WinningAward({ award }: { award: Winner }) {
   const { year, title, source } = award;
+  const isPdf = source.endsWith('.pdf');
+  const SourceIcon = isPdf ? FileText : ExternalLink;
 
   return (
     <a
@@ -101,9 +104,10 @@ function WinningAward({ award }: { award: Winner }) {
         </span>
         <span className="font-plus-jakarta-sans mt-1 block text-balance text-base font-semibold leading-tight tracking-tight text-foreground sm:text-xl lg:text-2xl">
           {title}
+          {isPdf && <span className="ml-2 text-xs font-medium text-amber-200">(PDF)</span>}
         </span>
       </span>
-      <ExternalLink aria-hidden="true" className="size-4 text-amber-200 sm:size-6" />
+      <SourceIcon aria-hidden="true" className="size-4 text-amber-200 sm:size-6" />
     </a>
   );
 }
@@ -114,7 +118,8 @@ function AwardFinalists() {
       <h3 className="font-plus-jakarta-sans flex items-center gap-3 text-sm font-semibold text-slate-200 after:h-px after:grow after:bg-gradient-to-r after:from-amber-200/35 after:to-transparent">
         Belmont award finalists
       </h3>
-      <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-5">
+      {/* biome-ignore lint/a11y/noRedundantRoles lint/a11y/useSemanticElements: Safari can drop list semantics when Tailwind resets list markers. */}
+      <ul role="list" className="mt-4 grid grid-cols-3 gap-3 sm:gap-5">
         {finalistSeals.map(({ year, file }) => (
           <li
             key={year}
@@ -122,14 +127,11 @@ function AwardFinalists() {
           >
             <AwardSeal
               src={`/images/awards/${file}`}
-              alt={`${AWARD_PROGRAMME} finalist, ${year}`}
+              alt=""
               sizes="(min-width: 480px) 142px, 29vw"
               className="h-auto w-full rounded-xl bg-white ring-1 ring-amber-200/15"
             />
-            <span
-              aria-hidden="true"
-              className="text-xs font-medium tracking-wide tabular-nums text-amber-100/80"
-            >
+            <span className="text-xs font-medium tracking-wide tabular-nums text-amber-100/80">
               {year}
             </span>
           </li>
