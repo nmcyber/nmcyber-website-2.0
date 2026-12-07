@@ -1,22 +1,10 @@
 import { ExternalLink } from 'lucide-react';
 import Image from 'next/image';
 import { SectionLabel } from '@/components/shared/section-label';
+import { AWARD_PROGRAMME, AWARD_WINNERS } from './awards-data';
 
 const awardHover =
   '[--award-halo:0_0_22px_-6px_rgb(247_195_95/45%)] pointer-fine:hover:border-[rgb(250_213_137/75%)] pointer-fine:hover:shadow-(--award-halo) motion-safe:transition-[border-color,box-shadow] motion-safe:duration-250 motion-safe:ease-in-out';
-
-const winners = [
-  {
-    year: 2026,
-    title: 'Technology & Cyber Security Award',
-    source: 'https://belmontbec.com/awards/',
-  },
-  {
-    year: 2024,
-    title: 'Home Based Business Award',
-    source: 'https://tcfwa.com/awards-2024/',
-  },
-];
 
 const finalistSeals = [
   { year: 2026, file: 'belmont-sba-2026-finalist.webp' },
@@ -39,8 +27,7 @@ export default function Awards() {
             Recognised for our work in Western Australia
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-balance text-sm leading-relaxed text-slate-300 sm:mt-4 sm:text-base">
-            We received honours at the Belmont &amp; Western Australian Small Business Awards in
-            2024 and 2026.
+            NMCYBER won awards at the {AWARD_PROGRAMME} in 2024 and 2026.
           </p>
         </header>
         <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.68fr)_minmax(0,1fr)] md:gap-9 lg:gap-14">
@@ -48,7 +35,7 @@ export default function Awards() {
 
           <div className="min-w-0 space-y-6 lg:space-y-10">
             <ul aria-label="Award wins" className="grid gap-3 lg:gap-4">
-              {winners.map((award) => (
+              {AWARD_WINNERS.map((award) => (
                 <li
                   key={award.year}
                   className="motion-safe:supports-[animation-timeline:view()]:award-reveal"
@@ -86,13 +73,13 @@ function AwardPortrait() {
         <strong className="block font-semibold text-foreground md:inline">
           Dr Nickson M. Karie
         </strong>{' '}
-        accepting the 2026 award on behalf of NMCYBER.
+        accepting the 2026 Technology &amp; Cyber Security Award on behalf of NMCYBER.
       </figcaption>
     </figure>
   );
 }
 
-type Winner = (typeof winners)[number];
+type Winner = (typeof AWARD_WINNERS)[number];
 
 function WinningAward({ award }: { award: Winner }) {
   const { year, title, source } = award;
@@ -135,7 +122,7 @@ function AwardFinalists() {
           >
             <AwardSeal
               src={`/images/awards/${file}`}
-              alt={`Belmont & Western Australian Small Business Awards finalist, ${year}`}
+              alt={`${AWARD_PROGRAMME} finalist, ${year}`}
               sizes="(min-width: 480px) 142px, 29vw"
               className="h-auto w-full rounded-xl bg-white ring-1 ring-amber-200/15"
             />

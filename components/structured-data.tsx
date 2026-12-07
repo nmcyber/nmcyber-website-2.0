@@ -1,30 +1,15 @@
-// This component renders structured data in the head of the document
-'use client';
-
-import { useEffect } from 'react';
-
 interface StructuredDataProps {
   data: Record<string, unknown>;
 }
 
 export default function StructuredData({ data }: StructuredDataProps) {
-  useEffect(() => {
-    // Create a script element
-    const script = document.createElement('script');
-    script.type = 'application/ld+json';
-    script.text = JSON.stringify(data);
+  const json = JSON.stringify(data).replace(/</g, '\\u003c');
 
-    // Add the script to the head
-    document.head.appendChild(script);
-
-    // Clean up
-    return () => {
-      if (script.parentNode === document.head) {
-        document.head.removeChild(script);
-      }
-    };
-  }, [data]);
-
-  // This component doesn't render anything
-  return null;
+  return (
+    <script
+      type="application/ld+json"
+      // biome-ignore lint/security/noDangerouslySetInnerHtml: Escaped JSON-LD must be emitted as script text.
+      dangerouslySetInnerHTML={{ __html: json }}
+    />
+  );
 }
