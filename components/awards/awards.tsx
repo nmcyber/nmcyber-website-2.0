@@ -126,8 +126,8 @@ function WinningAward({ award }: { award: Winner }) {
 
 function AwardFinalists() {
   return (
-    <div className="border-t border-amber-200/20 pt-4 sm:pt-5">
-      <h3 className="text-center font-plus-jakarta-sans text-sm font-semibold text-slate-200">
+    <div>
+      <h3 className="font-plus-jakarta-sans flex items-center gap-3 text-sm font-semibold text-slate-200 after:h-px after:grow after:bg-gradient-to-r after:from-amber-200/35 after:to-transparent">
         Belmont award finalists
       </h3>
       <ul className="mt-4 grid grid-cols-3 gap-3 sm:gap-5">
