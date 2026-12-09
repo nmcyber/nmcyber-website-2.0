@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+@utility award-reveal {
+  animation: award-rise ease-out both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 45%;
+
+  &:is(li):nth-child(2) {
+    animation-range: entry 8% entry 55%;
+  }
+
+  &:is(li):nth-child(3) {
+    animation-range: entry 16% entry 65%;
+  }
+}
+
+@utility scenario-reveal {
+  animation: scenario-arrive linear both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 48%;
+}
+
+@keyframes award-rise {
+  from { opacity: 0.65; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scenario-arrive {
+  from { transform: translateY(12px); }
+  to { transform: translateY(0); }
+}
+
 @theme {
   --animate-mobile-menu-in: mobile-menu-in 240ms ease-in-out;
 
@@ -80,9 +110,36 @@
     max-width: 100%;
   }
 
+  /* Clip horizontal overflow without making body a scroll container for the sticky sidebar. */
+  body:has([data-service-detail]) {
+    overflow-x: clip;
+  }
+
+  #main-content:has(#our-services, [data-service-detail]) :is(a, summary) {
+    scroll-margin-top: 6rem;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
-    html:has(#our-services) {
+    html:has(#our-services, [data-service-detail]) {
       scroll-behavior: smooth;
+    }
+
+    @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+      .service-faq-item::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition:
+          block-size 220ms ease-in-out,
+          opacity 180ms ease-in-out,
+          content-visibility 220ms allow-discrete;
+      }
+
+      .service-faq-item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
     }
   }
   

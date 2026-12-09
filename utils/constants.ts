@@ -25,6 +25,7 @@ export const DEFENSE_QUOTE = {
   author: 'Kevin Mitnick',
   source: 'The Art of Deception (2002), Ch. 1',
 } as const;
+export const LAUNCHPAD_URL = 'https://cyberseclaunchpad.com/';
 
 export const CONTACT_LINKS = [
   { Icon: Mail, text: COMPANY_INFO.email, href: `mailto:${COMPANY_INFO.email}` },
@@ -48,6 +49,7 @@ export const SERVICE_DIRECTORY = {
   services: [
     {
       id: 'vulnerability-assessments',
+      slug: 'vulnerability-assessments' as const,
       enquiryOption: 'Vulnerability assessment',
       name: 'Vulnerability Assessments',
       cta: 'vulnerability assessments',
@@ -58,6 +60,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'penetration-testing',
+      slug: 'penetration-testing' as const,
       enquiryOption: 'Penetration testing',
       name: 'Penetration Testing',
       cta: 'pen testing',
@@ -68,6 +71,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'threat-and-risk-assessment',
+      slug: 'threat-and-risk-assessments' as const,
       enquiryOption: 'Threat and risk assessment',
       name: 'Threat and Risk Assessments',
       cta: 'risk assessments',
@@ -90,6 +94,7 @@ export const SERVICE_DIRECTORY = {
     // },
     {
       id: 'education-and-training',
+      slug: 'education-and-training' as const,
       enquiryOption: 'Team education and training',
       name: 'Tailored Education and Training',
       cta: 'team training',
@@ -100,6 +105,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'independent-research',
+      slug: 'independent-research' as const,
       enquiryOption: 'Independent research',
       name: 'Independent Research Services',
       cta: 'independent research',
@@ -110,6 +116,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'screening-and-onboarding',
+      slug: 'candidate-screening-onboarding' as const,
       enquiryOption: 'Candidate screening and onboarding',
       name: 'Candidate Screening and New Hire Onboarding',
       cta: 'candidate screening',
@@ -143,9 +150,9 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
     name: 'Services',
     href: '/services',
     mobileOverviewLabel: 'View all services',
-    submenus: SERVICE_DIRECTORY.services.map(({ id, name }) => ({
+    submenus: SERVICE_DIRECTORY.services.map(({ slug, name }) => ({
       name,
-      href: `/services#${id}`,
+      href: `/services/${slug}`,
     })),
   },
   {
@@ -514,41 +521,6 @@ export const HOME_WHY_NMCYBER = {
   },
 } as const;
 
-// Pricing plans content
-export const PRICING_PLANS = {
-  title: 'Packages for Everyone',
-  plans: [
-    {
-      name: 'CYBERSPARK (STARTER)',
-      bestFor: 'Small teams starting out',
-      price: '$9',
-      frequency: '/mo',
-      features: ['Awareness training', 'Hygiene', '1 phishing test'],
-      cta: 'Get Started',
-      popular: false,
-    },
-    {
-      name: 'CULTURELOCK (PREMIUM)',
-      bestFor: 'Culture-first or compliance-driven',
-      price: '$29',
-      frequency: '/mo',
-      features: ['Custom content', 'Policy support', 'Analytics', 'Consulting'],
-      cta: 'Get Started',
-      popular: true,
-    },
-    {
-      name: 'HUMANSHIELD (PRO)',
-      bestFor: 'Growing businesses',
-      price: '$19',
-      frequency: '/mo',
-      features: ['Role-based training', 'Champions', 'Microlearning'],
-      cta: 'Get Started',
-      popular: false,
-    },
-  ],
-  compareText: 'Contact us to get a Custom Quote',
-};
-
 // Free resources content
 export const FREE_RESOURCES = {
   title: 'Free Resources',
@@ -727,20 +699,84 @@ export const SEO_KEYWORDS = {
 
 // About Us Page content
 export const ABOUT_US = {
-  title: 'About Us',
   subtitle: 'WHO WE ARE',
-  description: {
-    paragraph1:
-      "At NMCYBER, we believe cybersecurity starts with people, not technology. Founded by a seasoned Human-Centric Cybersecurity Consultant with experience delivering security training for Australia's largest companies, NMCYBER was created to bring world-class, customised, and engaging cybersecurity awareness programs to Small and Medium Businesses (SMBs).",
-    paragraph2:
-      "We don't just teach teams how to avoid cyber threats, we train them to think, act, and respond like true cyber defenders. From phishing simulations and executive coaching to full culture transformation strategies, we help your business build security from the inside out. With NMCYBER, cybersecurity becomes part of your company culture, not just a once-a-year training. We focus on behaviour change, continuous learning, and practical application that fits your business, your people, and your goals.",
-  },
-  tagline: "Empowering Humans. Protecting Businesses. That's the NMCYBER way.",
+  title: 'Good advice should make the next decision easier.',
+  intro:
+    'NMCYBER is a Western Australian cybersecurity business. We help organisations understand their exposure, improve everyday security and prepare for incidents.',
   video: {
     title: 'Watch Our Team in Action',
     url: 'https://www.youtube-nocookie.com/embed/6oqU4zANZf8?rel=0&playsinline=1&vq=hd480',
   },
-};
+  leadership: {
+    heading: 'Led by Dr Nickson M. Karie',
+    paragraph1:
+      'Our work draws on more than 20 years across cybersecurity practice, research and teaching. That experience connects technical investigation with the ability to explain findings and help people apply them.',
+    paragraph2:
+      'We work with business owners, leaders and teams who need a clearer answer to a practical problem. That might mean assessing a system, reviewing a policy, investigating evidence or designing training around the decisions staff face.',
+    pillars: [
+      {
+        title: 'System Assessment',
+        detail: 'Understanding exposure across your environment',
+      },
+      {
+        title: 'Policy Review',
+        detail: 'Clearer instructions aligned with how teams work',
+      },
+      {
+        title: 'Evidence Investigation',
+        detail: 'Technical investigation with plain language findings',
+      },
+      {
+        title: 'Practical Training',
+        detail: 'Built around the real decisions staff face',
+      },
+    ],
+  },
+  connections: {
+    heading: 'Why the work connects',
+    closing:
+      'We look for those connections so the agreed work remains useful after the engagement.',
+    items: [
+      {
+        id: 'policy',
+        label: 'Policy Review',
+        finding: 'A policy review may reveal that staff need clearer instructions.',
+      },
+      {
+        id: 'workshop',
+        label: 'Workshop',
+        finding: 'A workshop may show that the reporting process is difficult to use.',
+      },
+      {
+        id: 'investigation',
+        label: 'Investigation',
+        finding:
+          'An investigation may identify a change that should become part of the next exercise.',
+      },
+    ],
+  },
+  peopleApproach: {
+    heading: 'Our approach to people',
+    description:
+      'We ask how the work happens, where decisions become difficult and what support people need. Training and procedures should help staff act and report concerns with a clear understanding of their responsibilities.',
+  },
+  launchpad: {
+    heading: 'CyberSec LaunchPad',
+    description:
+      'CyberSec LaunchPad brings guided technical practice, mentorship and career support into the business. It helps learners connect the task in the lab to the explanation a workplace needs.',
+    ctaLabel: 'Explore CyberSec LaunchPad',
+    ctaHref: LAUNCHPAD_URL,
+  },
+  audience: {
+    heading: 'Who we work with',
+    description:
+      'Our audience includes small and medium businesses, professional service firms, community organisations, education providers and leadership teams. We also support students, graduates, career switchers and early career professionals through LaunchPad.',
+  },
+  closingBanner: {
+    heading: 'Tell us the decision you need help making',
+    description: 'We will discuss the problem first, then the work that could help.',
+  },
+} as const;
 
 // Products Page content
 export const PRODUCTS_PAGE = {

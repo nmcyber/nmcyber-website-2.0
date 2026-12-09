@@ -72,9 +72,9 @@ Every page here is plain static Next.js - no `dynamic` export games, no deploy h
 <WhyHumanCentric />
 <Products />
 <WhyNMCyber />
-<Testimonials />
-<PricePlans />
+<Awards />
 <FreeResources />
+<Testimonials />
 <ContactForm />
 ```
 
@@ -88,7 +88,6 @@ There isn't a CMS, so "content" means an exported object or array in `utils/cons
 - `WHY_HUMAN_CENTRIC`
 - `PRODUCTS_ALT_CONTENT`
 - `HOME_WHY_NMCYBER`
-- `PRICING_PLANS`
 - `FREE_RESOURCES`
 - `TESTIMONIALS`
 - `SERVICE_PACKAGES`, `SERVICES`

@@ -1,4 +1,6 @@
 import type { Metadata } from 'next';
+import { AWARD_PROGRAMME, AWARD_WINNERS } from '@/components/awards/awards-data';
+import { COMPANY_INFO } from '@/utils/constants';
 
 // This function generates JSON-LD structured data for the company
 export function generateCompanyStructuredData() {
@@ -9,7 +11,6 @@ export function generateCompanyStructuredData() {
     description:
       'NMCYBER helps Small and Medium Businesses transform their employees into cyber-aware defenders through custom, human-centric cybersecurity training.',
     url: 'https://nmcyber.com.au',
-    logo: 'https://nmcyber.com.au/logo.png',
     email: 'info@nmcyber.com.au',
     sameAs: [
       'https://www.linkedin.com/company/nmcyber',
@@ -22,44 +23,9 @@ export function generateCompanyStructuredData() {
       addressLocality: 'Perth',
       addressRegion: 'WA',
     },
-    telephone: '+61-421-212-628',
+    telephone: COMPANY_INFO.phone,
+    award: AWARD_WINNERS.map(({ title, year }) => `${title} (${AWARD_PROGRAMME}, ${year})`),
     areaServed: 'Australia',
-    // Highlight the organization's specific services
-    services: [
-      {
-        '@type': 'Service',
-        name: 'Cybersecurity Awareness Training',
-        description:
-          'Custom cybersecurity awareness training tailored for small and medium businesses.',
-        offers: {
-          '@type': 'Offer',
-          price: '499',
-          priceCurrency: 'AUD',
-          availability: 'https://schema.org/InStock',
-        },
-      },
-      {
-        '@type': 'Service',
-        name: 'Phishing Simulation Campaigns',
-        description:
-          'Realistic phishing tests followed by practical micro-training to boost defense.',
-        offers: {
-          '@type': 'Offer',
-          price: '250',
-          priceCurrency: 'AUD',
-          availability: 'https://schema.org/InStock',
-        },
-      },
-      {
-        '@type': 'Service',
-        name: 'Cybersecurity Culture Development',
-        description: 'Long-term programs to shift the mindset and build a security-first culture.',
-        offers: {
-          '@type': 'Offer',
-          availability: 'https://schema.org/InStock',
-        },
-      },
-    ],
   };
 }
 
