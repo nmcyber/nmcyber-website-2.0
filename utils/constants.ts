@@ -40,6 +40,7 @@ export const SERVICE_DIRECTORY = {
   services: [
     {
       id: 'vulnerability-assessments',
+      slug: 'vulnerability-assessments' as const,
       enquiryOption: 'Vulnerability assessment',
       name: 'Vulnerability Assessments',
       cta: 'vulnerability assessments',
@@ -50,6 +51,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'penetration-testing',
+      slug: 'penetration-testing' as const,
       enquiryOption: 'Penetration testing',
       name: 'Penetration Testing',
       cta: 'pen testing',
@@ -60,6 +62,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'threat-and-risk-assessment',
+      slug: 'threat-and-risk-assessments' as const,
       enquiryOption: 'Threat and risk assessment',
       name: 'Threat and Risk Assessments',
       cta: 'risk assessments',
@@ -82,6 +85,7 @@ export const SERVICE_DIRECTORY = {
     // },
     {
       id: 'education-and-training',
+      slug: 'education-and-training' as const,
       enquiryOption: 'Team education and training',
       name: 'Tailored Education and Training',
       cta: 'team training',
@@ -92,6 +96,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'independent-research',
+      slug: 'independent-research' as const,
       enquiryOption: 'Independent research',
       name: 'Independent Research Services',
       cta: 'independent research',
@@ -102,6 +107,7 @@ export const SERVICE_DIRECTORY = {
     },
     {
       id: 'screening-and-onboarding',
+      slug: 'candidate-screening-onboarding' as const,
       enquiryOption: 'Candidate screening and onboarding',
       name: 'Candidate Screening and New Hire Onboarding',
       cta: 'candidate screening',
@@ -135,9 +141,9 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
     name: 'Services',
     href: '/services',
     mobileOverviewLabel: 'View all services',
-    submenus: SERVICE_DIRECTORY.services.map(({ id, name }) => ({
+    submenus: SERVICE_DIRECTORY.services.map(({ slug, name }) => ({
       name,
-      href: `/services#${id}`,
+      href: `/services/${slug}`,
     })),
   },
   {
