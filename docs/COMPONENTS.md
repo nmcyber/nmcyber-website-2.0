@@ -12,7 +12,7 @@ components/
 │                   # Don't hand edit these, regenerate through the shadcn CLI instead.
 ├── shared/        # Used site-wide: navbar.tsx, footer.tsx, blur-element.tsx, not-found.tsx
 ├── wrapper/       # page-wrapper.tsx - the page shell/layout wrapper
-├── landing/       # Homepage-only sections: hero, products, price-plans, testimonials,
+├── landing/       # Homepage-only sections: hero, products, testimonials,
 │                   # why-nmcyber, why-human-centric, free-resources, contact-form
 ├── about-us/      # About page specific
 ├── academy/       # Academy page specific
@@ -99,7 +99,6 @@ Renders an absolutely positioned, blurred, rounded div with a gradient backgroun
 - `hero.tsx` - homepage hero, star rating, CTA
 - `products-alt.tsx` - product lineup section
 - `why-human-centric.tsx` - value prop section
-- `price-plans.tsx` - pricing section, pulls from `PRICING_PLANS`
 - `testimonials.tsx` - pulls from `TESTIMONIALS`
 - `free-resources.tsx` - pulls from `FREE_RESOURCES`
 - `contact-form.tsx` - shared by Home, About Us, Company, Academy and Contact Us. Validates the seven fields with react-hook-form and opens a prefilled email draft. Fields and service options come from `CONTACT_FORM`, contact links from `COMPANY_INFO`.
