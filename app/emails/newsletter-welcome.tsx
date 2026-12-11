@@ -1,3 +1,11 @@
+/**
+ * Builds the NMCYBER newsletter welcome email payload (`subject`, `text`, `html`, `headers`).
+ *
+ * @param unsubscribeHref - Signed HTTP(S) unsubscribe URL; falls back to a `mailto:` link.
+ *   When an HTTP(S) URL is provided, includes the `List-Unsubscribe-Post` header
+ *   for RFC 8058 one-click unsubscribe support in Gmail/Yahoo.
+ */
+
 const DEFAULT_UNSUBSCRIBE_HREF =
   'mailto:info@nmcyber.com.au?subject=Unsubscribe%20from%20NMCYBER%20Newsletter';
 
@@ -6,8 +14,11 @@ export function getNewsletterWelcomeEmail(unsubscribeHref = DEFAULT_UNSUBSCRIBE_
 
   const subject = 'Welcome to the NMCYBER Newsletter';
 
-  const headers = {
+  const headers: Record<string, string> = {
     'List-Unsubscribe': `<${unsubscribeHref}>`,
+    ...(unsubscribeHref.startsWith('http')
+      ? { 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' }
+      : {}),
   };
 
   const text = [

@@ -1,6 +1,25 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { buildUnsubscribeUrl } from '@/app/emails/newsletter-unsubscribe';
 import { getNewsletterWelcomeEmail } from '@/app/emails/newsletter-welcome';
+
+/**
+ * POST /api/newsletter
+ *
+ * Subscribes a user to the NMCYBER newsletter via Resend Contacts and sends
+ * a welcome email with a signed RFC 8058 one-click unsubscribe link.
+ *
+ * Request body: `{ email: string, token: string }` (Cloudflare Turnstile token)
+ *
+ * Required env vars:
+ * - `TURNSTILE_SECRET_KEY` — Verifies the Turnstile bot-protection token.
+ * - `RESEND_API_KEY` — Authenticates with Resend Contacts & Emails API.
+ * - `RESEND_FROM_EMAIL` — Verified sender address for the welcome email.
+ *
+ * Security note: Already-subscribed emails intentionally receive the same
+ * 200 success response (without re-sending the welcome email) to prevent
+ * email enumeration and inbox spam.
+ */
 
 export async function POST(request: Request) {
   try {
@@ -57,42 +76,50 @@ export async function POST(request: Request) {
 
     const resend = new Resend(apiKey);
 
-    // 1. Save subscriber to Resend Contacts
-    const { error: contactError } = await resend.contacts.create({
-      email,
-      unsubscribed: false,
-    });
+    // 1. Check if already subscribed to avoid sending duplicate welcome emails
+    const { data: existing } = await resend.contacts.get({ email });
+    const alreadySubscribed = Boolean(existing && !existing.unsubscribed);
 
-    if (contactError) {
-      console.error('Resend contact creation failed:', contactError);
-      return NextResponse.json(
-        { error: 'Could not subscribe right now. Please try again.' },
-        { status: 502 }
-      );
-    }
-
-    // 2. Send welcome email (logged on failure without failing the signup)
-    const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-
-    if (!fromEmail) {
-      console.warn(
-        'Missing RESEND_FROM_EMAIL (a verified domain sender is required for public recipients). Skipping welcome email.'
-      );
-    } else {
-      const welcomeEmail = getNewsletterWelcomeEmail();
-
-      const { error: emailError } = await resend.emails.send({
-        from: fromEmail,
-        to: email,
-        replyTo: 'info@nmcyber.com.au',
-        subject: welcomeEmail.subject,
-        text: welcomeEmail.text,
-        html: welcomeEmail.html,
-        headers: welcomeEmail.headers,
+    if (!alreadySubscribed) {
+      // 2. Save or re-subscribe contact in Resend
+      const { error: contactError } = await resend.contacts.create({
+        email,
+        unsubscribed: false,
       });
 
-      if (emailError) {
-        console.error('Welcome email failed (contact was still saved):', emailError);
+      if (contactError) {
+        console.error('Resend contact creation failed:', contactError);
+        return NextResponse.json(
+          { error: 'Could not subscribe right now. Please try again.' },
+          { status: 502 }
+        );
+      }
+
+      // 3. Send welcome email (logged on failure without failing the signup)
+      const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
+
+      if (!fromEmail) {
+        console.warn(
+          'Missing RESEND_FROM_EMAIL (a verified domain sender is required for public recipients). Skipping welcome email.'
+        );
+      } else {
+        const origin = new URL(request.url).origin;
+        const unsubscribeUrl = buildUnsubscribeUrl(email, origin);
+        const welcomeEmail = getNewsletterWelcomeEmail(unsubscribeUrl);
+
+        const { error: emailError } = await resend.emails.send({
+          from: fromEmail,
+          to: email,
+          replyTo: 'info@nmcyber.com.au',
+          subject: welcomeEmail.subject,
+          text: welcomeEmail.text,
+          html: welcomeEmail.html,
+          headers: welcomeEmail.headers,
+        });
+
+        if (emailError) {
+          console.error('Welcome email failed (contact was still saved):', emailError);
+        }
       }
     }
 
