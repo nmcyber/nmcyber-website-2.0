@@ -1,3 +1,4 @@
+import LayoutContainer from '@/components/shared/layout-container';
 import { SERVICE_DIRECTORY } from '@/utils/constants';
 import ServiceCard from './service-card';
 import ServicesContactCTA from './services-contact-cta';
@@ -10,9 +11,9 @@ export default function ServicesDirectory() {
       id={id}
       tabIndex={-1}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 px-0 pb-16 sm:px-0 sm:pb-24 sm:pt-0"
+      className="scroll-mt-20 px-0 pb-16 sm:pb-24 sm:pt-0"
     >
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <LayoutContainer>
         <h2
           id={`${id}-title`}
           className="gradient-heading1 page-hero-heading text-center font-[family-name:var(--font-poppins)] text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
@@ -25,7 +26,7 @@ export default function ServicesDirectory() {
           ))}
         </div>
         <ServicesContactCTA />
-      </div>
+      </LayoutContainer>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
+import LayoutContainer from './layout-container';
 
 interface PageHeroProps {
   subtitle: string;
@@ -19,8 +20,8 @@ export default function PageHero({
   children,
 }: PageHeroProps) {
   return (
-    <section id="hero" className="isolate overflow-hidden">
-      <div className="mx-auto w-full max-w-7xl space-y-6 text-center sm:space-y-8">
+    <section id="hero" className="isolate overflow-hidden px-0">
+      <LayoutContainer className="space-y-6 text-center sm:space-y-8">
         <div className="flex items-center justify-center gap-3">
           <span aria-hidden="true" className="h-px w-16 bg-accent/60" />
           <span className="font-plus-jakarta-sans text-sm font-bold uppercase leading-[14px] text-cyan-200">
@@ -35,7 +36,7 @@ export default function PageHero({
           {description}
         </p>
         {children}
-      </div>
+      </LayoutContainer>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
         <Image
           src={backgroundHero}
