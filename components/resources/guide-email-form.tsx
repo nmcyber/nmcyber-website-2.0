@@ -8,11 +8,19 @@ type GuideEmailFormProps = {
   submitLabel: string;
 };
 
+const validationMessages = {
+  missing: 'Enter your email address.',
+  invalid: 'Enter a valid email address.',
+};
+
+type PreviewStatus = 'idle' | 'submitted' | keyof typeof validationMessages;
+
 export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormProps) {
   const id = useId();
   const emailInput = useRef<HTMLInputElement>(null);
-  const [error, setError] = useState('');
-  const [submitted, setSubmitted] = useState(false);
+  const [status, setStatus] = useState<PreviewStatus>('idle');
+  const error = status === 'missing' || status === 'invalid' ? validationMessages[status] : '';
+  const submitted = status === 'submitted';
 
   function submitPreview(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -21,21 +29,16 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
     if (!email) return;
 
     if (!email.validity.valid) {
-      setError(
-        email.validity.valueMissing ? 'Enter your email address.' : 'Enter a valid email address.'
-      );
-      setSubmitted(false);
+      setStatus(email.validity.valueMissing ? 'missing' : 'invalid');
       email.focus();
       return;
     }
 
-    setError('');
-    setSubmitted(true);
+    setStatus('submitted');
   }
 
   function clearFeedback() {
-    setError('');
-    setSubmitted(false);
+    setStatus('idle');
   }
 
   return (

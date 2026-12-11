@@ -14,41 +14,47 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+function ChecklistHero() {
+  return (
+    <header className="relative isolate flex flex-col items-center border-b border-accent/25 py-9 text-center sm:py-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_65%,rgba(18,167,204,0.12),transparent_64%)]"
+      />
+      <Link
+        href="/resources"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-cyan-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
+      >
+        <ArrowLeft aria-hidden="true" className="size-4" />
+        All resources
+      </Link>
+      <div className="my-6 flex items-center justify-center gap-3">
+        <span
+          aria-hidden="true"
+          className="h-px w-8 shrink-0 bg-gradient-to-r from-transparent to-accent"
+        />
+        <span className="text-xs font-bold tracking-[0.16em] text-cyan-200">FREE CHECKLIST</span>
+        <span
+          aria-hidden="true"
+          className="h-px w-8 shrink-0 bg-gradient-to-l from-transparent to-accent"
+        />
+      </div>
+      <h1 className="gradient-heading1 page-hero-heading max-w-[23ch] text-balance pb-2 text-4xl leading-[1.08] forced-colors:[-webkit-text-fill-color:CanvasText] sm:text-5xl lg:text-6xl">
+        If your business relies on one laptop and one email account, start here.
+      </h1>
+      <p className="mt-6 max-w-prose text-base leading-relaxed text-cyan-50/80 sm:text-lg">
+        Use the Small Business Cybersecurity Checklist to review everyday protection, prepare
+        recovery routes and keep the information you would need during an incident.
+      </p>
+      <p className="mt-4 text-sm font-medium text-cyan-200">PDF · Free · Delivered by email</p>
+    </header>
+  );
+}
+
 export default function SmallBusinessChecklistPage() {
   return (
     <LayoutContainer>
-      <header className="relative isolate flex flex-col items-center border-b border-accent/25 py-9 text-center sm:py-14">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_65%,rgba(18,167,204,0.12),transparent_64%)]"
-        />
-        <Link
-          href="/resources"
-          className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm text-cyan-200 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-100"
-        >
-          <ArrowLeft aria-hidden="true" className="size-4" />
-          All resources
-        </Link>
-        <div className="my-6 flex items-center justify-center gap-3">
-          <span
-            aria-hidden="true"
-            className="h-px w-8 shrink-0 bg-gradient-to-r from-transparent to-accent"
-          />
-          <span className="text-xs font-bold tracking-[0.16em] text-cyan-200">FREE CHECKLIST</span>
-          <span
-            aria-hidden="true"
-            className="h-px w-8 shrink-0 bg-gradient-to-l from-transparent to-accent"
-          />
-        </div>
-        <h1 className="gradient-heading1 page-hero-heading max-w-[23ch] text-balance pb-2 text-4xl leading-[1.08] forced-colors:[-webkit-text-fill-color:CanvasText] sm:text-5xl lg:text-6xl">
-          If your business relies on one laptop and one email account, start here.
-        </h1>
-        <p className="mt-6 max-w-prose text-base leading-relaxed text-cyan-50/80 sm:text-lg">
-          Use the Small Business Cybersecurity Checklist to review everyday protection, prepare
-          recovery routes and keep the information you would need during an incident.
-        </p>
-        <p className="mt-4 text-sm font-medium text-cyan-200">PDF · Free · Delivered by email</p>
-      </header>
+      <ChecklistHero />
       <div className="mx-auto w-full max-w-5xl space-y-10 py-8 sm:space-y-14 sm:py-12">
         <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
           <section aria-labelledby="inside-checklist" className="items-start p-0 lg:pt-5">
