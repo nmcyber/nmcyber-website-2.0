@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import CardIcon from '@/components/shared/card-icon';
 import { ctaHalo } from '@/components/shared/cta-styles';
+import LayoutContainer from '@/components/shared/layout-container';
 
 type Resource = {
   title: string;
@@ -77,16 +78,18 @@ function ResourceCard({
 
 export default function ResourceDirectory() {
   return (
-    <section aria-labelledby="guides-by-email-title" className="mx-auto w-full max-w-7xl">
-      <h2 id="guides-by-email-title" className="gradient-heading2 text-center">
-        Get a guide by email
-      </h2>
-      <p className="mt-3 text-center text-cyan-200/80">Email delivery coming soon.</p>
-      <div className="mt-8 grid gap-5 md:grid-cols-2">
-        {guides.map((resource) => (
-          <ResourceCard key={resource.title} resource={resource} actionIcon={Mail} />
-        ))}
-      </div>
+    <section aria-labelledby="guides-by-email-title" className="px-0">
+      <LayoutContainer>
+        <h2 id="guides-by-email-title" className="gradient-heading2 text-center">
+          Get a guide by email
+        </h2>
+        <p className="mt-3 text-center text-cyan-200/80">Email delivery coming soon.</p>
+        <div className="mt-8 grid gap-5 md:grid-cols-2">
+          {guides.map((resource) => (
+            <ResourceCard key={resource.title} resource={resource} actionIcon={Mail} />
+          ))}
+        </div>
+      </LayoutContainer>
     </section>
   );
 }

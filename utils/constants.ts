@@ -562,6 +562,13 @@ export const TESTIMONIALS = {
 };
 
 // Contact form content
+export const RESOURCE_FOLLOW_UP = {
+  enquiryOption: 'Free resources follow-up',
+  title: 'Need help putting this into practice?',
+  description: 'Tell us what the resource helped you uncover and what your team needs to do next.',
+  action: 'Discuss the next step',
+} as const;
+
 export const CONTACT_FORM = {
   heading: 'Your enquiry',
   title: 'What’s your next security challenge?',
