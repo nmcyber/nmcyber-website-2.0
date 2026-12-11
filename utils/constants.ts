@@ -882,10 +882,10 @@ export const SERVICES_PAGE = {
 // Resources Page content
 export const RESOURCES_PAGE = {
   resourcesHero: {
-    subtitle: 'RESOURCES',
-    title: 'NMCYBER Resources',
+    subtitle: 'Free Resources',
+    title: 'Start with something useful you can use today.',
     description:
-      'Welcome to the NMCYBER Resources Hub, your go-to destination for practical, people-first cybersecurity tools and insights. Our mission is to empower small and medium businesses with the knowledge and resources they need to strengthen their human firewall and build lasting cyber resilience.',
+      'Explore free guides to help you prepare for cybersecurity decisions, review business risks and explain what you have learned.',
     backgroundHero: '/images/hero-bg.svg',
     backgroundBinary: '/images/binary.svg',
   },

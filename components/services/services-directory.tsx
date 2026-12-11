@@ -15,7 +15,7 @@ export default function ServicesDirectory() {
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <h2
           id={`${id}-title`}
-          className="gradient-heading1 services-heading text-center font-[family-name:var(--font-poppins)] text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
+          className="gradient-heading1 page-hero-heading text-center font-[family-name:var(--font-poppins)] text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl"
         >
           {title}
         </h2>

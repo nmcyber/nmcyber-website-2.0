@@ -11,6 +11,7 @@ import {
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import CardIcon from '@/components/shared/card-icon';
 import { SERVICE_DIRECTORY } from '@/utils/constants';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -43,9 +44,7 @@ export default function ServiceCard({ service }: { service: Service }) {
         className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent/60 to-transparent opacity-0 group-[:is(:hover,:focus-within,:target)]:opacity-100 motion-safe:transition-opacity motion-safe:duration-300 motion-safe:ease-in-out"
       />
       <div className="flex items-center gap-4 self-start">
-        <span className="grid size-11 shrink-0 place-items-center rounded-xl border border-accent/30 bg-accent/15 text-accent motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-in-out motion-safe:group-hover:scale-105">
-          <Icon aria-hidden="true" className="size-5" />
-        </span>
+        <CardIcon icon={Icon} />
         <h3
           id={`${service.id}-title`}
           className="font-[family-name:var(--font-poppins)] text-base font-bold tracking-tight text-cyan-100 sm:text-lg"
