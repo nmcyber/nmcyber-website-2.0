@@ -99,7 +99,7 @@ function ResourceCard({
   actionIcon: LucideIcon;
 }) {
   return (
-    <article className="group flex flex-col gap-4 rounded-4xl border border-accent/25 bg-accent/[0.06] p-5 sm:p-6">
+    <article className="group flex flex-col gap-4 rounded-4xl border border-accent/25 bg-accent/[0.06] p-5 hover:border-accent/70 hover:shadow-[0_0_20px_-4px_var(--color-accent)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out sm:p-6">
       <div className="flex items-center gap-4">
         <CardIcon icon={resource.icon} />
         <h3 className="font-[family-name:var(--font-poppins)] text-base font-bold tracking-tight text-cyan-100 sm:text-lg">
