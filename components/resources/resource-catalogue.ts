@@ -1,0 +1,62 @@
+import {
+  type LucideIcon,
+  Mail,
+  NotebookPen,
+  Presentation,
+  ShieldAlert,
+  ShieldCheck,
+} from 'lucide-react';
+
+export type Resource = {
+  id: string;
+  title: string;
+  description: string;
+  icon: LucideIcon;
+  action: string;
+};
+
+const guides: Resource[] = [
+  {
+    id: 'small-business-checklist',
+    title: 'Small Business Cybersecurity Checklist',
+    description:
+      'A practical action plan for protecting accounts, preparing recovery routes and keeping useful incident records.',
+    icon: ShieldCheck,
+    action: guideAction,
+  },
+  {
+    id: 'ai-cyber-executive-briefing',
+    title: 'AI and Cyber Risk Executive Briefing',
+    description:
+      'An introduction to the governance and risk questions leaders should examine when adopting AI.',
+    icon: Presentation,
+    action: guideAction,
+  },
+  {
+    id: 'safer-ai-workbook',
+    title: 'Safer AI Use and Career Evidence Workbook',
+    description:
+      'Five practical tools for verifying requests, setting boundaries for AI use and recording your own judgement.',
+    icon: NotebookPen,
+    action: guideAction,
+  },
+  {
+    id: 'readyscore-guide',
+    title: 'READYScore Phishing Risk Guide',
+    description:
+      'Explore the framework’s five dimensions and the questions to bring to an awareness review.',
+    icon: ShieldAlert,
+    action: guideAction,
+  },
+];
+
+export const resourceSections = [
+  {
+    headingId: 'guides-by-email-title',
+    title: 'Get a guide by email',
+    description: 'Email delivery coming soon.',
+    columns: 'md:grid-cols-2',
+    actionIcon: Mail,
+    resources: guides,
+  },
+];

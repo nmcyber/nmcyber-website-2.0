@@ -1,55 +1,11 @@
-import {
-  type LucideIcon,
-  Mail,
-  NotebookPen,
-  Presentation,
-  ShieldAlert,
-  ShieldCheck,
-} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import CardIcon from '@/components/shared/card-icon';
 import { ctaHalo } from '@/components/shared/cta-styles';
 import LayoutContainer from '@/components/shared/layout-container';
-
-type Resource = {
-  title: string;
-  description: string;
-  icon: LucideIcon;
-  action: string;
-};
-
-const guides: Resource[] = [
-  {
-    title: 'Small Business Cybersecurity Checklist',
-    description:
-      'A practical action plan for protecting accounts, preparing recovery routes and keeping useful incident records.',
-    icon: ShieldCheck,
-    action: 'Email me the guide',
-  },
-  {
-    title: 'AI and Cyber Risk Executive Briefing',
-    description:
-      'An introduction to the governance and risk questions leaders should examine when adopting AI.',
-    icon: Presentation,
-    action: 'Email me the guide',
-  },
-  {
-    title: 'Safer AI Use and Career Evidence Workbook',
-    description:
-      'Five practical tools for verifying requests, setting boundaries for AI use and recording your own judgement.',
-    icon: NotebookPen,
-    action: 'Email me the guide',
-  },
-  {
-    title: 'READYScore Phishing Risk Guide',
-    description:
-      'Explore the framework’s five dimensions and the questions to bring to an awareness review.',
-    icon: ShieldAlert,
-    action: 'Email me the guide',
-  },
-];
+import { type Resource, resourceSections } from './resource-catalogue';
 
 function ResourceCard({
-  resource,
+  resource: { title, description, icon, action },
   actionIcon: ActionIcon,
 }: {
   resource: Resource;
@@ -58,18 +14,18 @@ function ResourceCard({
   return (
     <article className="group flex flex-col gap-4 rounded-4xl border border-accent/25 bg-accent/[0.06] p-5 hover:border-accent/70 hover:shadow-[0_0_20px_-4px_var(--color-accent)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out sm:p-6">
       <div className="flex items-center gap-4">
-        <CardIcon icon={resource.icon} />
+        <CardIcon icon={icon} />
         <h3 className="font-[family-name:var(--font-poppins)] text-base font-bold tracking-tight text-cyan-100 sm:text-lg">
-          {resource.title}
+          {title}
         </h3>
       </div>
-      <p className="text-base leading-relaxed text-cyan-200/80">{resource.description}</p>
+      <p className="text-base leading-relaxed text-cyan-200/80">{description}</p>
       <button
         type="button"
         disabled
         className={`mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent/25 bg-accent/[0.06] px-4 text-left text-sm font-semibold text-cyan-100/70 ${ctaHalo}`}
       >
-        {resource.action}
+        {action}
         <ActionIcon aria-hidden="true" className="size-4 shrink-0" />
       </button>
     </article>
@@ -77,19 +33,21 @@ function ResourceCard({
 }
 
 export default function ResourceDirectory() {
-  return (
-    <section aria-labelledby="guides-by-email-title" className="px-0">
-      <LayoutContainer>
-        <h2 id="guides-by-email-title" className="gradient-heading2 text-center">
-          Get a guide by email
-        </h2>
-        <p className="mt-3 text-center text-cyan-200/80">Email delivery coming soon.</p>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {guides.map((resource) => (
-            <ResourceCard key={resource.title} resource={resource} actionIcon={Mail} />
-          ))}
-        </div>
-      </LayoutContainer>
-    </section>
+  return resourceSections.map(
+    ({ headingId, title, description, columns, actionIcon, resources }) => (
+      <section key={headingId} aria-labelledby={headingId} className="px-0">
+        <LayoutContainer>
+          <h2 id={headingId} className="gradient-heading2 text-center">
+            {title}
+          </h2>
+          <p className="mt-3 text-center text-cyan-200/80">{description}</p>
+          <div className={`mt-8 grid gap-5 ${columns}`}>
+            {resources.map((resource) => (
+              <ResourceCard key={resource.id} resource={resource} actionIcon={actionIcon} />
+            ))}
+          </div>
+        </LayoutContainer>
+      </section>
+    )
   );
 }
