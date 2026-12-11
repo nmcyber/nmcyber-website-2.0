@@ -114,7 +114,8 @@ export function NewsLetterForm() {
 
       <p className="pl-4 font-[poppins] text-xs leading-relaxed text-cyan-200/60">
         By subscribing, you agree to receive cybersecurity updates and training news from NMCYBER.
-        You can unsubscribe at any time. <br></br>See our{' '}
+        You can unsubscribe at any time. <br />
+        See our{' '}
         <Link
           href="/terms-and-policies"
           className="underline decoration-cyan-200/40 underline-offset-2 transition-colors hover:text-cyan-100 text-white"
@@ -131,7 +132,11 @@ export function NewsLetterForm() {
           options={{ theme: 'dark', size: 'flexible', appearance: 'interaction-only' }}
           onSuccess={(newToken) => setToken(newToken)}
           onExpire={() => setToken(null)}
-          onError={() => setToken(null)}
+          onError={() => {
+            setToken(null);
+            setStatus('error');
+            setFeedback('Verification failed to load. Please refresh or disable ad-blockers.');
+          }}
         />
       )}
 

@@ -1,7 +1,7 @@
 import { ArrowUpRight, GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-// import { NewsLetterForm } from '@/components/shared/newsletter-form';
+import { NewsLetterForm } from '@/components/shared/newsletter-form';
 import { cn } from '@/lib/utils';
 import { COMPANY_INFO, DEFENSE_QUOTE, QUICK_LINKS, SOCIAL_LINKS } from '@/utils/constants';
 
@@ -223,14 +223,14 @@ export default function Footer({ className = '' }: { className?: string }) {
             </div>
 
             {/* Mobile: directly under quote | Desktop Row 2 Right: top-aligned with NewsletterForm */}
-            <div className="sm:col-span-2 lg:col-start-1 lg:col-end-13 lg:row-start-2 lg:self-start">
+            <div className="sm:col-span-2 lg:col-start-6 lg:col-end-13 lg:row-start-2 lg:self-start">
               <LaunchpadBanner />
             </div>
 
-            {/* Mobile: under Launchpad | Desktop Row 2 Left: top-aligned with Launchpad
+            {/* Mobile: under Launchpad | Desktop Row 2 Left: top-aligned with Launchpad */}
             <div className="sm:col-span-2 lg:col-start-1 lg:col-end-6 lg:row-start-2 lg:self-start">
               <NewsLetterForm />
-            </div> */}
+            </div>
 
             {/* Row 1 Middle: Quick Links */}
             <div className="lg:col-start-6 lg:col-end-9 lg:row-start-1">
