@@ -24,9 +24,9 @@ export default function ResourcesContactCTA() {
         </div>
         <Link
           href={CONTACT_CTA_LINK.href}
-          className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${ctaHalo}`}
+          className={`inline-flex min-h-11 max-w-full scroll-mt-24 shrink-0 items-center gap-1.5 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${ctaHalo}`}
         >
-          {action}
+          <span>{action}</span>
           <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
         </Link>
       </section>
