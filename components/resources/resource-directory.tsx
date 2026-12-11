@@ -1,11 +1,12 @@
 import type { LucideIcon } from 'lucide-react';
+import Link from 'next/link';
 import CardIcon from '@/components/shared/card-icon';
 import { ctaHalo } from '@/components/shared/cta-styles';
 import LayoutContainer from '@/components/shared/layout-container';
 import { type Resource, resourceSections } from './resource-catalogue';
 
 function ResourceCard({
-  resource: { id, title, description, icon, action },
+  resource: { id, title, description, icon, action, href },
   actionIcon: ActionIcon,
   availabilityId,
 }: {
@@ -15,6 +16,17 @@ function ResourceCard({
 }) {
   const titleId = `resource-${id}-title`;
   const actionId = `resource-${id}-action`;
+  const actionProps = {
+    'aria-labelledby': `${actionId} ${titleId}`,
+    'aria-describedby': availabilityId,
+    className: `mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent/25 bg-accent/[0.06] px-4 text-left text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 disabled:text-cyan-100/70 ${ctaHalo}`,
+  };
+  const actionContent = (
+    <>
+      <span id={actionId}>{action}</span>
+      <ActionIcon aria-hidden="true" className="size-4 shrink-0" />
+    </>
+  );
 
   return (
     <article className="group flex flex-col gap-4 rounded-4xl border border-accent/25 bg-accent/[0.06] p-5 hover:border-accent/70 hover:shadow-[0_0_20px_-4px_var(--color-accent)] motion-safe:transition-[border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out sm:p-6">
@@ -28,16 +40,15 @@ function ResourceCard({
         </h3>
       </div>
       <p className="text-base leading-relaxed text-cyan-200/80">{description}</p>
-      <button
-        type="button"
-        disabled
-        aria-labelledby={`${actionId} ${titleId}`}
-        aria-describedby={availabilityId}
-        className={`mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent/25 bg-accent/[0.06] px-4 text-left text-sm font-semibold text-cyan-100/70 ${ctaHalo}`}
-      >
-        <span id={actionId}>{action}</span>
-        <ActionIcon aria-hidden="true" className="size-4 shrink-0" />
-      </button>
+      {href ? (
+        <Link href={href} {...actionProps}>
+          {actionContent}
+        </Link>
+      ) : (
+        <button type="button" disabled {...actionProps}>
+          {actionContent}
+        </button>
+      )}
     </article>
   );
 }

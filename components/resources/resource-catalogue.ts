@@ -13,6 +13,7 @@ export type Resource = {
   description: string;
   icon: LucideIcon;
   action: string;
+  href?: string;
 };
 
 const guides: Resource[] = [
@@ -23,6 +24,7 @@ const guides: Resource[] = [
       'A practical action plan for protecting accounts, preparing recovery routes and keeping useful incident records.',
     icon: ShieldCheck,
     action: guideAction,
+    href: '/resources/small-business-checklist',
   },
   {
     id: 'ai-cyber-executive-briefing',
