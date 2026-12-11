@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import CardIcon from '@/components/shared/card-icon';
+import { ctaHalo } from '@/components/shared/cta-styles';
 import { SERVICE_DIRECTORY } from '@/utils/constants';
 
 const iconMap: Record<string, LucideIcon> = {
@@ -64,7 +65,7 @@ export default function ServiceCard({ service }: { service: Service }) {
         <Link
           href={`/services/${service.slug}`}
           aria-label={`Explore service: ${service.name}`}
-          className={`${actionStyle} rounded-full border border-accent/40 bg-accent/10 px-4 font-semibold text-cyan-100 hover:border-accent/70 hover:bg-accent/20 hover:shadow-[0_0_14px_-4px_var(--color-accent)] motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out`}
+          className={`${actionStyle} rounded-full border border-accent/40 bg-accent/10 px-4 font-semibold text-cyan-100 ${ctaHalo}`}
         >
           Explore service
           <ArrowRight aria-hidden="true" className="size-4 shrink-0" />

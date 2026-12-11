@@ -13,6 +13,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import CardIcon from '@/components/shared/card-icon';
+import { ctaHalo } from '@/components/shared/cta-styles';
 
 type Resource = {
   title: string;
@@ -109,7 +110,7 @@ function ResourceCard({
       <button
         type="button"
         disabled
-        className="mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent/25 bg-accent/[0.06] px-4 text-left text-sm font-semibold text-cyan-100/70"
+        className={`mt-auto inline-flex min-h-11 items-center gap-2 self-start rounded-full border border-accent/25 bg-accent/[0.06] px-4 text-left text-sm font-semibold text-cyan-100/70 ${ctaHalo}`}
       >
         {resource.action}
         <ActionIcon aria-hidden="true" className="size-4 shrink-0" />
