@@ -127,17 +127,6 @@ export const SERVICE_DIRECTORY = {
 // Navigation structure with submenus
 export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
   {
-    name: 'Products',
-    href: '/products',
-    submenus: [
-      {
-        name: 'LaunchPad Platform',
-        href: 'https://cyberseclaunchpad.com/',
-        external: true,
-      },
-    ],
-  },
-  {
     name: 'Services',
     href: '/services',
     mobileOverviewLabel: 'View all services',
@@ -158,14 +147,13 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
   {
     name: 'About Us',
     href: '/about-us',
-    mobileOverviewLabel: 'About the company',
     submenus: [
-      { name: 'Why Choose NMCYBER', href: '/products#why-choose' },
-      { name: 'Who We Are', href: '/about-us#who-we-are' },
+      { name: 'Why Choose NMCYBER', href: '/#why-nmcyber' },
+      { name: 'Who We Are', href: '/about-us' },
     ],
   },
   {
-    name: 'Academy',
+    name: 'Cybersec LaunchPad',
     href: 'https://cyberseclaunchpad.com/',
     external: true,
     submenus: [],
