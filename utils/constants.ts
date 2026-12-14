@@ -531,24 +531,23 @@ export const FREE_RESOURCES = {
 
 // Testimonials content
 export const TESTIMONIALS = {
-  title: 'What Our Clients Say',
+  title: 'What our clients say about us',
   testimonials: [
     {
-      id: 1,
-      text: 'NMCYBER helped us reduce phishing clicks by 83% in 6 months. Our team loved the training!',
-      author: 'IT Manager, NextGen Technologies',
-      leftcomma: '/images/leftcomma.png',
-      rightcomma: '/images/rightcomma.png',
+      id: 'eric-wanyoike',
+      highlight: 'Security Culture & Training',
+      text: "Dr. Karie's focus on proactive threat prevention and deep understanding of emerging technologies has been instrumental in helping us identify and mitigate vulnerabilities and strengthen our overall security posture. His ability to communicate complex technical concepts clearly empowered our employees to become more cyber-aware and vigilant.",
+      author: 'Eric Wanyoike',
+      role: 'CTO, SpaceAI · Director, Swiss-Belinn Nairobi',
     },
     {
-      id: 2,
-      text: 'NMCYBER helped us go from constant phishing click rates to near-zero in 3 months. The team enjoyed the training, and they benefited.',
-      author: 'Managing Director, AccuTech Co.',
-      leftcomma: '/images/leftcomma.png',
-      rightcomma: '/images/rightcomma.png',
+      id: 'carol-hanlon',
+      highlight: 'Small Business Cyber Awareness',
+      text: "Dr. Karie's passion and commitment to advancing cybersecurity awareness across small businesses, tertiary students, and the wider community is truly impressive. From delivering webinars across WA, nationally, and globally to supporting organisations including national Accountants Associations, his practical guidance equips people to stay cyber safe.",
+      author: 'Carol Hanlon',
+      role: 'CEO, Belmont BEC Inc. & TCFWA Inc.',
     },
   ],
-  backgroud1: '/images/map.svg',
 };
 
 // Contact form content
