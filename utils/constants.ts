@@ -352,7 +352,7 @@ export const HERO_CONTENT = {
     primaryHref: '/contact-us',
     secondaryHref: '/resources',
   },
-  trustedBy: 'Trusted by 3,200+ partners',
+  trustedBy: 'Trusted by industry-proven partners',
   partners: [
     { name: 'SOPHOS', logo: '/images/sophos.svg' },
     { name: 'CA ANZ', logo: '/images/chartere-accountants-australia-logo-2-1024x236_1.svg' },
