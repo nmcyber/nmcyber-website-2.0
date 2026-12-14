@@ -54,7 +54,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       </h2>
       <p id={`${id}-delivery`} className="text-sm leading-relaxed text-slate-300">
         Enter your email address to request the guide.{' '}
-        <span className="text-muted">Cybersecurity updates are optional.</span>
+        <span className="text-slate-500 text-xs">Cybersecurity updates are optional.</span>
       </p>
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-semibold text-white">
