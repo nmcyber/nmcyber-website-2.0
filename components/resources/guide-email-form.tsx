@@ -13,16 +13,16 @@ const validationMessages = {
   invalid: 'Enter a valid email address.',
 };
 
-type PreviewStatus = 'idle' | 'submitted' | keyof typeof validationMessages;
+type FormStatus = 'idle' | 'unavailable' | keyof typeof validationMessages;
 
 export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormProps) {
   const id = useId();
   const emailInput = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<PreviewStatus>('idle');
+  const [status, setStatus] = useState<FormStatus>('idle');
   const error = status === 'missing' || status === 'invalid' ? validationMessages[status] : '';
-  const submitted = status === 'submitted';
+  const unavailable = status === 'unavailable';
 
-  function submitPreview(event: FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
     const email = emailInput.current;
@@ -34,7 +34,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       return;
     }
 
-    setStatus('submitted');
+    setStatus('unavailable');
   }
 
   function clearFeedback() {
@@ -44,16 +44,17 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
   return (
     <form
       noValidate
-      onSubmit={submitPreview}
+      onSubmit={handleSubmit}
       aria-labelledby={`${id}-heading`}
-      aria-describedby={`${id}-preview`}
+      aria-describedby={`${id}-delivery`}
       className="w-full min-w-0 space-y-5 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-5xl sm:p-8"
     >
       <h2 id={`${id}-heading`} className="font-plus-jakarta-sans text-2xl font-semibold text-white">
         {heading}
       </h2>
-      <p id={`${id}-preview`} className="text-sm leading-relaxed text-slate-300">
-        Preview only. This form does not send emails or subscribe you to updates.
+      <p id={`${id}-delivery`} className="text-sm leading-relaxed text-slate-300">
+        Enter your email address to request the guide.{' '}
+        <span className="text-muted">Cybersecurity updates are optional.</span>
       </p>
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-semibold text-white">
@@ -81,8 +82,8 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
           className="size-5 shrink-0 cursor-pointer rounded-sm accent-cyan-300 [color-scheme:dark] group-hover:shadow-[0_0_12px_rgba(70,190,230,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 motion-safe:transition-shadow motion-safe:duration-200 motion-safe:ease-in-out"
         />
         <span>
-          I’d like to receive cybersecurity updates
-          <br /> from NMCYBER.
+          I’d like to receive cybersecurity news
+          <br /> and updates from NMCYBER.
         </span>
       </label>
       <button
@@ -91,9 +92,9 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       >
         {submitLabel}
       </button>
-      {submitted && (
+      {unavailable && (
         <output className="block text-sm text-cyan-100">
-          {submitted && 'Preview complete. No email was sent.'}
+          Email delivery is currently unavailable. Please try again later.
         </output>
       )}
     </form>

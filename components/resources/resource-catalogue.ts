@@ -56,7 +56,7 @@ export const resourceSections = [
   {
     headingId: 'guides-by-email-title',
     title: 'Get a guide by email',
-    description: 'Email delivery coming soon.',
+    description: 'Practical cybersecurity guides for business owners, leaders and learners.',
     columns: 'md:grid-cols-2',
     actionIcon: Mail,
     resources: guides,
