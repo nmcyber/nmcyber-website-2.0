@@ -47,7 +47,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       onSubmit={submitPreview}
       aria-labelledby={`${id}-heading`}
       aria-describedby={`${id}-preview`}
-      className="w-full min-w-0 space-y-5 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8"
+      className="w-full min-w-0 space-y-5 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-5xl sm:p-8"
     >
       <h2 id={`${id}-heading`} className="font-plus-jakarta-sans text-2xl font-semibold text-white">
         {heading}
@@ -88,9 +88,11 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       >
         {submitLabel}
       </button>
-      <output className={submitted ? 'block text-sm text-cyan-100' : 'sr-only'}>
-        {submitted && 'Preview complete. No email was sent.'}
-      </output>
+      {submitted && (
+        <output className="block text-sm text-cyan-100">
+          {submitted && 'Preview complete. No email was sent.'}
+        </output>
+      )}
     </form>
   );
 }

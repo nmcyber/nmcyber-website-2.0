@@ -55,31 +55,31 @@ export default function SmallBusinessChecklistPage() {
   return (
     <LayoutContainer>
       <ChecklistHero />
-      <div className="mx-auto w-full max-w-5xl space-y-10 py-8 sm:space-y-14 sm:py-12">
-        <div className="grid items-start gap-6 lg:grid-cols-2 lg:gap-12">
-          <section aria-labelledby="inside-checklist" className="items-start p-0 lg:pt-5">
-            <h2
-              id="inside-checklist"
-              className="font-plus-jakarta-sans text-2xl font-semibold text-white"
-            >
-              Inside the checklist
-            </h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-200 marker:text-cyan-300">
-              <li>Account, device and payment protection checks.</li>
-              <li>Account recovery and backup preparation.</li>
-              <li>A guide to recording actions during an incident.</li>
-              <li>Recovery follow-up and an emergency contact card.</li>
-            </ul>
-          </section>
+
+      <div className="grid items-start my-12 gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12">
+        <section aria-labelledby="inside-checklist" className="items-start p-0 lg:pt-5">
+          <h2
+            id="inside-checklist"
+            className="font-plus-jakarta-sans text-2xl font-semibold text-white"
+          >
+            Inside the checklist
+          </h2>
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-slate-200 marker:text-cyan-300">
+            <li>Account, device and payment protection checks.</li>
+            <li>Account recovery and backup preparation.</li>
+            <li>A guide to recording actions during an incident.</li>
+            <li>Recovery follow-up and an emergency contact card.</li>
+          </ul>
+        </section>
+        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <GuideEmailForm
             heading="Get the checklist by email"
             submitLabel="Email me the checklist"
           />
         </div>
-
         <section
           aria-labelledby="use-checklist"
-          className="items-start border-t border-accent/25 p-0 pt-8"
+          className="items-start border-t border-accent/25 p-0 pt-8 lg:col-start-1 lg:row-start-2 lg:pt-6"
         >
           <h2
             id="use-checklist"
@@ -97,32 +97,32 @@ export default function SmallBusinessChecklistPage() {
             happened and the advice relevant to your business.
           </p>
         </section>
-
-        <section
-          aria-labelledby="checklist-consultation"
-          className="flex flex-col items-start gap-5 rounded-3xl border border-accent/25 bg-accent/[0.04] p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
-        >
-          <div>
-            <h2
-              id="checklist-consultation"
-              className="font-plus-jakarta-sans text-2xl font-semibold text-cyan-100"
-            >
-              Want help turning the gaps into a plan?
-            </h2>
-            <p className="mt-2 max-w-prose text-base leading-relaxed text-slate-200">
-              We can discuss a risk review or a practical staff session around the issues you
-              identified.
-            </p>
-          </div>
-          <Link
-            href={CONTACT_CTA_LINK.href}
-            className={`inline-flex min-h-11 max-w-full shrink-0 scroll-mt-24 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${ctaHalo}`}
-          >
-            <span>Discuss my next step</span>
-            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
-          </Link>
-        </section>
       </div>
+
+      <section
+        aria-labelledby="checklist-consultation"
+        className="flex flex-col items-start gap-5 rounded-3xl border border-accent/25 bg-accent/[0.04] p-5 sm:p-8 lg:flex-row lg:items-center lg:justify-between"
+      >
+        <div>
+          <h2
+            id="checklist-consultation"
+            className="font-plus-jakarta-sans text-2xl font-semibold text-cyan-100"
+          >
+            Want help turning the gaps into a plan?
+          </h2>
+          <p className="mt-2 max-w-prose text-base leading-relaxed text-slate-200">
+            We can discuss a risk review or a practical staff session around the issues you
+            identified.
+          </p>
+        </div>
+        <Link
+          href={CONTACT_CTA_LINK.href}
+          className={`inline-flex min-h-11 max-w-full shrink-0 scroll-mt-24 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${ctaHalo}`}
+        >
+          <span>Discuss my next step</span>
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+        </Link>
+      </section>
     </LayoutContainer>
   );
 }
