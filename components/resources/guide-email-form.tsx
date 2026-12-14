@@ -80,7 +80,10 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
           onChange={clearFeedback}
           className="size-5 shrink-0 cursor-pointer rounded-sm accent-cyan-300 [color-scheme:dark] group-hover:shadow-[0_0_12px_rgba(70,190,230,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 motion-safe:transition-shadow motion-safe:duration-200 motion-safe:ease-in-out"
         />
-        <span>I’d like to receive cybersecurity updates from NMCYBER.</span>
+        <span>
+          I’d like to receive cybersecurity updates
+          <br /> from NMCYBER.
+        </span>
       </label>
       <button
         type="submit"
