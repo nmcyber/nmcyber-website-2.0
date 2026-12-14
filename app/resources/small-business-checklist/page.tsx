@@ -60,11 +60,11 @@ export default function SmallBusinessChecklistPage() {
         <section aria-labelledby="inside-checklist" className="items-start p-0 lg:p-8">
           <h2
             id="inside-checklist"
-            className="font-plus-jakarta-sans text-2xl font-semibold text-white"
+            className="font-plus-jakarta-sans text-3xl font-bold text-white"
           >
             Inside the checklist
           </h2>
-          <ul className="mt-5 list-disc space-y-3 marker:text-transparent text-base leading-relaxed text-slate-200">
+          <ul className="mt-5 list-disc space-y-3 marker:text-transparent text-base leading-relaxed text-slate-300">
             {[
               'Account, device and payment protection checks.',
               'Account recovery and backup preparation.',
@@ -91,23 +91,25 @@ export default function SmallBusinessChecklistPage() {
           aria-labelledby="use-checklist"
           className="items-start border-t border-accent/25 p-0 pt-8 lg:col-start-1 lg:row-start-2 lg:p-8"
         >
-          <h2
-            id="use-checklist"
-            className="font-plus-jakarta-sans text-xl font-semibold text-white"
-          >
+          <h2 id="use-checklist" className="font-plus-jakarta-sans text-2xl font-bold text-white">
             Make it useful today
           </h2>
-          <p className="mt-4 max-w-prose text-base leading-relaxed text-slate-200">
+          <p className="mt-4 max-w-prose text-base leading-relaxed text-slate-300">
             Start with the first page and verify the arrangements you already have.{' '}
             <strong className="font-semibold text-white">
               Choose one gap, assign it to a person and set a completion date.
             </strong>{' '}
             Keep a protected copy of the contact card available outside your everyday computer.
           </p>
-          <p className="mt-3 max-w-prose text-sm leading-relaxed text-slate-300">
-            The checklist is general guidance. Your response to a real incident depends on what
-            happened and the advice relevant to your business.
-          </p>
+          <aside
+            aria-label="General guidance"
+            className="mt-4 rounded-r-xl border-l-4 border-accent/50 bg-accent/5 px-4 py-3"
+          >
+            <p className="text-sm leading-relaxed text-slate-300">
+              The checklist is general guidance. Your response to a real incident depends on what
+              happened and the advice relevant to your business.
+            </p>
+          </aside>
         </section>
       </div>
 
