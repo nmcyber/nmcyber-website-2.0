@@ -483,25 +483,25 @@ export const HOME_WHY_NMCYBER = {
     },
   ],
 
-  // Temporary example for the design preview, pending an approved client story.
+  // Interim example approved by Dr Nickson, who will send an updated version.
   scenario: {
-    label: 'Illustrative scenario',
-    status: 'AI-generated draft',
-    title: 'When a supplier changes bank details',
+    label: 'A scenario from Dr. Nickson',
+    title: 'The email that looks routine',
     steps: [
       {
         label: 'The challenge',
         detail:
-          'A supplier emails new bank details just before a payment run. The finance team needs a clear way to check the request.',
+          'It’s the afternoon of a payment run. A regular supplier emails to say their bank details have changed. The logo is right, the tone is familiar and they need it done today. I don’t expect busy people to spot every fake. I want them to know what to do when something feels normal but changes where the money goes.',
       },
       {
         label: 'The session',
         detail:
-          'Staff walk through the request together, practise calling the supplier on a known number and agree who can put the payment on hold.',
+          'We work through that email together. Who receives it? Who can change the details? Who can stop the payment? Then the team practises calling the supplier on a number they already hold, not the one in the email.',
       },
       {
         label: 'The takeaway',
-        detail: 'A short verification checklist the team can keep beside its payment approvals.',
+        detail:
+          'One rule everyone can repeat: no bank detail changes without a call to a known number. And nobody gets in trouble for pausing a payment to check.',
       },
     ],
   },

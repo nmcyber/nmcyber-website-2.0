@@ -59,9 +59,7 @@ function IllustrativeScenario({ scenario }: { scenario: typeof HOME_WHY_NMCYBER.
       <div className="border-b border-[rgb(100_205_246/22%)] bg-[linear-gradient(110deg,#18394a,#102936)] before:absolute before:inset-0 before:-z-10 before:bg-[repeating-radial-gradient(circle_at_95%_0%,transparent_0_22px,rgb(100_205_246/18%)_23px,transparent_24px_36px)] before:[mask-image:linear-gradient(to_right,transparent_35%,black)] relative isolate overflow-hidden px-6 pb-6 pt-7 sm:px-9">
         <p className="flex items-center gap-2 text-sm font-semibold text-sky-200">
           <TrophyIcon aria-hidden="true" className="size-4 shrink-0" />
-          <span>
-            {scenario.label} · {scenario.status}
-          </span>
+          <span>{scenario.label}</span>
         </p>
         <h3 className="mt-3 text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
           <span className="sr-only">{scenario.label}: </span>
