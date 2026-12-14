@@ -53,8 +53,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
         {heading}
       </h2>
       <p id={`${id}-delivery`} className="text-sm leading-relaxed text-slate-300">
-        Enter your email address to request the guide.{' '}
-        <span className="text-slate-500 text-xs">Cybersecurity updates are optional.</span>
+        Enter your email address to request the guide. Cybersecurity updates are optional.
       </p>
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-semibold text-white">
@@ -68,7 +67,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
           required
           onChange={clearFeedback}
           aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
+          aria-describedby={error ? `${id}-delivery ${id}-error` : `${id}-delivery`}
           className="min-h-12 w-full rounded-lg border border-slate-400/80 bg-[#101e30] px-3.5 py-3 text-base text-white hover:border-accent/70 hover:shadow-[0_0_12px_rgba(70,190,230,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-invalid:border-red-400 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-in-out"
         />
         <p id={`${id}-error`} role="alert" className={error ? 'text-sm text-red-300' : 'sr-only'}>
@@ -78,25 +77,21 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       <label className="group flex min-h-11 cursor-pointer items-center gap-3 text-sm leading-relaxed text-slate-100">
         <input
           type="checkbox"
-          onChange={clearFeedback}
           className="size-5 shrink-0 cursor-pointer rounded-sm accent-cyan-300 [color-scheme:dark] group-hover:shadow-[0_0_12px_rgba(70,190,230,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 motion-safe:transition-shadow motion-safe:duration-200 motion-safe:ease-in-out"
         />
-        <span>
-          I’d like to receive cybersecurity news
-          <br /> and updates from NMCYBER.
-        </span>
+        <span>I’d like to receive cybersecurity news and updates from NMCYBER.</span>
       </label>
-      <button
-        type="submit"
-        className={`min-h-12 w-full cursor-pointer rounded-full border border-accent/40 bg-accent/10 px-5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 sm:w-auto ${ctaHalo}`}
-      >
-        {submitLabel}
-      </button>
-      {unavailable && (
-        <output className="block text-sm text-cyan-100">
-          Email delivery is currently unavailable. Please try again later.
+      <div>
+        <button
+          type="submit"
+          className={`min-h-12 w-full cursor-pointer rounded-full border border-accent/40 bg-accent/10 px-5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 sm:w-auto ${ctaHalo}`}
+        >
+          {submitLabel}
+        </button>
+        <output className={unavailable ? 'mt-5 block text-sm text-cyan-100' : 'sr-only'}>
+          {unavailable && 'Email delivery is currently unavailable. Please try again later.'}
         </output>
-      )}
+      </div>
     </form>
   );
 }

@@ -59,10 +59,10 @@ function GuideHero({ eyebrow, heading, introduction }: GuideDetailContent['hero'
 export default function GuideDetailPage({ content }: { content: GuideDetailContent }) {
   const { hero, contents, form, guidance, followUp } = content;
   return (
-    <LayoutContainer>
+    <LayoutContainer className="[&_:is(a,button,input)]:scroll-mt-24">
       <GuideHero {...hero} />
 
-      <div className="grid items-start my-12 gap-6 lg:grid-cols-[minmax(0,1fr)_450px] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0">
+      <div className="grid grid-cols-1 items-start my-12 gap-6 lg:grid-cols-[minmax(0,1fr)_450px] lg:grid-rows-[auto_1fr] lg:gap-x-12 lg:gap-y-0">
         <section aria-labelledby="guide-contents" className="items-start p-0 lg:p-8">
           <h2 id="guide-contents" className="font-plus-jakarta-sans text-3xl font-bold text-white">
             {contents.heading}
@@ -79,7 +79,7 @@ export default function GuideDetailPage({ content }: { content: GuideDetailConte
             ))}
           </ul>
         </section>
-        <div className="lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <GuideEmailForm {...form} />
         </div>
         <section
@@ -128,7 +128,7 @@ export default function GuideDetailPage({ content }: { content: GuideDetailConte
         </div>
         <Link
           href={followUp.primaryLink.href}
-          className={`inline-flex min-h-11 max-w-full shrink-0 scroll-mt-24 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${ctaHalo}`}
+          className={`inline-flex min-h-11 max-w-full shrink-0 items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-4 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${ctaHalo}`}
         >
           <span>{followUp.primaryLink.label}</span>
           <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
