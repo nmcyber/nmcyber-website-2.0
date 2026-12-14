@@ -1,5 +1,6 @@
 import { Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import type { Metadata } from 'next';
+import { emailGuides } from '@/components/resources/resource-catalogue';
 import type { NavigationItem } from '@/types/navigation';
 
 // Company information
@@ -136,17 +137,6 @@ export const SERVICE_DIRECTORY = {
 // Navigation structure with submenus
 export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
   {
-    name: 'Products',
-    href: '/products',
-    submenus: [
-      {
-        name: 'LaunchPad Platform',
-        href: 'https://cyberseclaunchpad.com/',
-        external: true,
-      },
-    ],
-  },
-  {
     name: 'Services',
     href: '/services',
     mobileOverviewLabel: 'View all services',
@@ -159,22 +149,18 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
     name: 'Resources',
     href: '/resources',
     mobileOverviewLabel: 'View all resources',
-    submenus: [
-      { name: 'Available Resources', href: '/resources#available' },
-      { name: 'How to Use Resources', href: '/resources#how-to-use' },
-    ],
+    submenus: emailGuides.map(({ title, href }) => ({ name: title, href })),
   },
   {
     name: 'About Us',
     href: '/about-us',
-    mobileOverviewLabel: 'About the company',
     submenus: [
-      { name: 'Why Choose NMCYBER', href: '/products#why-choose' },
-      { name: 'Who We Are', href: '/about-us#who-we-are' },
+      { name: 'Why Choose NMCYBER', href: '/#why-nmcyber' },
+      { name: 'Who We Are', href: '/about-us' },
     ],
   },
   {
-    name: 'Academy',
+    name: 'Cybersec LaunchPad',
     href: 'https://cyberseclaunchpad.com/',
     external: true,
     submenus: [],
@@ -373,7 +359,7 @@ export const HERO_CONTENT = {
     primaryHref: '/contact-us',
     secondaryHref: '/resources',
   },
-  trustedBy: 'Trusted by 3,200+ partners',
+  trustedBy: 'Trusted by industry-proven partners',
   partners: [
     { name: 'SOPHOS', logo: '/images/sophos.svg' },
     { name: 'CA ANZ', logo: '/images/chartere-accountants-australia-logo-2-1024x236_1.svg' },
@@ -554,27 +540,33 @@ export const FREE_RESOURCES = {
 
 // Testimonials content
 export const TESTIMONIALS = {
-  title: 'What Our Clients Say',
+  title: 'What our clients say about us',
   testimonials: [
     {
-      id: 1,
-      text: 'NMCYBER helped us reduce phishing clicks by 83% in 6 months. Our team loved the training!',
-      author: 'IT Manager, NextGen Technologies',
-      leftcomma: '/images/leftcomma.png',
-      rightcomma: '/images/rightcomma.png',
+      id: 'eric-wanyoike',
+      highlight: 'Security Culture & Training',
+      text: "Dr. Karie's focus on proactive threat prevention and deep understanding of emerging technologies has been instrumental in helping us identify and mitigate vulnerabilities and strengthen our overall security posture. His ability to communicate complex technical concepts clearly empowered our employees to become more cyber-aware and vigilant.",
+      author: 'Eric Wanyoike',
+      role: 'CTO, SpaceAI · Director, Swiss-Belinn Nairobi',
     },
     {
-      id: 2,
-      text: 'NMCYBER helped us go from constant phishing click rates to near-zero in 3 months. The team enjoyed the training, and they benefited.',
-      author: 'Managing Director, AccuTech Co.',
-      leftcomma: '/images/leftcomma.png',
-      rightcomma: '/images/rightcomma.png',
+      id: 'carol-hanlon',
+      highlight: 'Small Business Cyber Awareness',
+      text: "Dr. Karie's passion and commitment to advancing cybersecurity awareness across small businesses, tertiary students, and the wider community is truly impressive. From delivering webinars across WA, nationally, and globally to supporting organisations including national Accountants Associations, his practical guidance equips people to stay cyber safe.",
+      author: 'Carol Hanlon',
+      role: 'CEO, Belmont BEC Inc. & TCFWA Inc.',
     },
   ],
-  backgroud1: '/images/map.svg',
 };
 
 // Contact form content
+export const RESOURCE_FOLLOW_UP = {
+  enquiryOption: 'Free resources follow-up',
+  title: 'Need help putting this into practice?',
+  description: 'Tell us what the resource helped you uncover and what your team needs to do next.',
+  action: 'Discuss the next step',
+} as const;
+
 export const CONTACT_FORM = {
   heading: 'Your enquiry',
   title: 'What’s your next security challenge?',
@@ -895,82 +887,12 @@ export const SERVICES_PAGE = {
 // Resources Page content
 export const RESOURCES_PAGE = {
   resourcesHero: {
-    subtitle: 'RESOURCES',
-    title: 'NMCYBER Resources',
+    subtitle: 'Free Resources',
+    title: 'Start with something useful you can use today.',
     description:
-      'Welcome to the NMCYBER Resources Hub, your go-to destination for practical, people-first cybersecurity tools and insights. Our mission is to empower small and medium businesses with the knowledge and resources they need to strengthen their human firewall and build lasting cyber resilience.',
+      'Explore free guides to help you prepare for cybersecurity decisions, review business risks and explain what you have learned.',
     backgroundHero: '/images/hero-bg.svg',
     backgroundBinary: '/images/binary.svg',
-  },
-  availableResources: {
-    title: 'Available Resources',
-    resources: [
-      {
-        id: 1,
-        title: 'Cyber Risk Checklists',
-        description:
-          'Easy-to-use checklists that help you assess and address key cybersecurity risks in your organisation. Perfect for quick audits or internal reviews.',
-        icon: '/images/checklist.svg',
-        items: [
-          'Human Risk Assessment Checklist',
-          'Remote Work Cyber Hygiene Checklist',
-          'Phishing Readiness Scorecard',
-        ],
-      },
-      {
-        id: 2,
-        title: 'Awareness Quizzes & Challenges',
-        description:
-          'Engage your team with interactive cybersecurity quizzes and knowledge checks. Designed to reinforce key concepts in a fun and practical way.',
-        icon: '/images/dart.svg',
-        items: [
-          '5-Minute Phishing Awareness Quiz',
-          'Monthly Cyber Behaviour Challenge',
-          'Password Strength Self-Test',
-        ],
-      },
-      {
-        id: 3,
-        title: 'Free Microlearning Series',
-        description:
-          'Bite-sized training delivered over email or intranet to keep awareness sharp and continuous. Each series focuses on real-world behaviours and common threats.',
-        icon: '/images/chapter.svg',
-        items: [
-          '5-Day Human Firewall Mini-Course',
-          'Security Culture Starter Series',
-          'Executive Cyber Habits Toolkit',
-        ],
-      },
-      {
-        id: 4,
-        title: 'Templates & Toolkits',
-        description:
-          'Plug-and-play tools to help you implement strong cybersecurity practices without needing a technical background.',
-        icon: '/images/template.svg',
-        items: [
-          'Cybersecurity Policy Templates (SMB-friendly)',
-          'Incident Response Communication Template',
-          'Monthly Security Awareness Campaign Toolkit',
-        ],
-      },
-    ],
-  },
-  howToUseResources: {
-    title: 'How to Use These Resources?',
-    description:
-      'All ABC-CYBER resources are built to be practical, easy to understand, and ready to deploy. Use them to complement our training programs, kickstart internal conversations, or build new initiatives around human-centric security.',
-    shieldIcon: '/images/shield-check.png',
-    looperIcon: '/images/looper.svg',
-  },
-  contactUs: {
-    subtitle: 'CONTACT US',
-    title: 'Get More from NMCYBER',
-    description:
-      'Looking for custom resources for your industry, team, or security goals? We offer personalised toolkits, awareness campaigns, and learning paths tailored to your business.',
-    email: 'info@nmcyber.com.au',
-    ctaText:
-      'Contact us at info@nmcyber.com.au to learn more or request access to premium resources.',
-    icon: '/images/chatbot.svg',
   },
 };
 

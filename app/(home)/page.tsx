@@ -1,6 +1,5 @@
 import Awards from '@/components/awards/awards';
 import ContactForm from '@/components/landing/contact-form';
-import FreeResources from '@/components/landing/free-resources';
 import Hero from '@/components/landing/hero';
 import Products from '@/components/landing/products-alt';
 import Testimonials from '@/components/landing/testimonials';
@@ -20,7 +19,6 @@ export default function Home() {
       <Products />
       <WhyNMCyber />
       <Awards />
-      <FreeResources />
       <Testimonials />
       <ContactForm />
     </>
