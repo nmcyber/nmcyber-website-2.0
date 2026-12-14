@@ -33,6 +33,7 @@ const guides: Resource[] = [
       'An introduction to the governance and risk questions leaders should examine when adopting AI.',
     icon: Presentation,
     action: guideAction,
+    href: '/resources/ai-cyber-executive-briefing',
   },
   {
     id: 'safer-ai-workbook',
