@@ -15,8 +15,17 @@ export const COMPANY_INFO = {
     'We turn SMB employees into cyber-aware defenders, replacing check-the-box courses with interactive, role-based training that reduces risk at its human source.',
   website: 'https://nmcyber.com.au',
   phone: '+61 421 212 628',
+  address: {
+    street: 'Level 28/140 St Georges Terrace',
+    city: 'Perth, WA 6000, Australia',
+  },
 };
 
+export const DEFENSE_QUOTE = {
+  quote: "The human factor is truly security's weakest link.",
+  author: 'Kevin Mitnick',
+  source: 'The Art of Deception (2002), Ch. 1',
+} as const;
 export const LAUNCHPAD_URL = 'https://cyberseclaunchpad.com/';
 
 export const CONTACT_LINKS = [

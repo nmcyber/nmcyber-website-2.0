@@ -1,10 +1,9 @@
-import { ArrowRight, ArrowUpRight, GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, GraduationCap, Mail, MapPin, Phone } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { NewsLetterForm } from '@/components/shared/newsletter-form';
 import { cn } from '@/lib/utils';
-import { QUICK_LINKS, SOCIAL_LINKS } from '@/utils/constants';
+import { COMPANY_INFO, DEFENSE_QUOTE, QUICK_LINKS, SOCIAL_LINKS } from '@/utils/constants';
 
 interface NavigationLinksProps {
   title: string;
@@ -26,9 +25,9 @@ function NavigationLinks({ title, links }: NavigationLinksProps) {
           <li key={link.label}>
             <Link
               href={link.href}
-              className="group inline-flex items-center gap-1.5 font-[poppins] text-sm font-medium text-cyan-200/75 transition-colors duration-200 hover:text-cyan-100"
+              className="group inline-flex items-center gap-0 font-[poppins] text-sm font-medium text-cyan-200/75 transition-all duration-200 hover:gap-1.5 hover:text-cyan-100"
             >
-              <span className="h-1 w-1 rounded-full bg-accent/0 transition-colors duration-200 group-hover:bg-accent" />
+              <span className="h-1 w-0 rounded-full bg-accent opacity-0 transition-all duration-200 group-hover:w-1 group-hover:opacity-100" />
               {link.label}
             </Link>
           </li>
@@ -61,13 +60,13 @@ function FooterLogo() {
 
 function DefenseQuote() {
   return (
-    <figure className="max-w-md border-l-2 border-accent/60 pl-3.5">
-      <blockquote className="font-[poppins] text-sm italic leading-relaxed text-cyan-100/90">
-        &ldquo;It takes 20 years to build a reputation and a few minutes of cyber-incident to ruin
-        it.&rdquo;
+    <figure className="w-full min-w-0 max-w-md border-l-2 border-accent/60 pl-3.5">
+      <blockquote className="font-[poppins] text-sm italic leading-relaxed text-cyan-100/90 text-pretty">
+        “{DEFENSE_QUOTE.quote}”
       </blockquote>
-      <figcaption className="mt-1 font-[poppins] text-xs font-medium text-cyan-200/60">
-        &mdash; Stephane Nappo
+      <figcaption className="mt-1.5 flex flex-col gap-0.5 font-[poppins] text-xs">
+        <span className="font-medium text-cyan-100/80">— {DEFENSE_QUOTE.author}</span>
+        <cite className="text-[11px] italic text-cyan-200/55">{DEFENSE_QUOTE.source}</cite>
       </figcaption>
     </figure>
   );
@@ -93,7 +92,7 @@ function LaunchpadBanner() {
 
           <div className="flex min-w-0 flex-col text-left lg:flex-row lg:items-center lg:gap-2">
             <p className="shrink-0 font-[poppins] text-sm font-bold leading-tight text-cyan-100 sm:text-base lg:text-sm">
-              CyberSec Launchpad
+              Cybersec LaunchPad
             </p>
             <span className="hidden text-accent/60 lg:inline" aria-hidden="true">
               &bull;
@@ -113,48 +112,6 @@ function LaunchpadBanner() {
   );
 }
 
-function NewsletterForm() {
-  return (
-    <div className="w-full space-y-2.5">
-      <label
-        htmlFor="newsletter-email"
-        className="block pl-4 font-[poppins] text-xs font-semibold uppercase tracking-wider text-cyan-200/80"
-      >
-        Subscribe to our newsletter
-      </label>
-
-      <form
-        aria-label="Newsletter subscription"
-        className="flex flex-col gap-2.5 sm:flex-row sm:items-center"
-      >
-        <div className="group flex h-11 flex-1 items-center rounded-xl border border-accent/25 bg-slate-950/70 px-3.5 backdrop-blur-md transition-all duration-200 focus-within:border-accent/60 focus-within:shadow-[0_0_24px_-6px_rgba(34,211,238,0.4)] hover:border-accent/40">
-          <Mail className="h-4 w-4 shrink-0 text-accent/70 transition-colors group-focus-within:text-accent" />
-
-          <Input
-            id="newsletter-email"
-            type="email"
-            required
-            placeholder="Enter your email"
-            className="h-full flex-1 border-0 bg-transparent px-2.5 font-[poppins] text-sm text-cyan-100 shadow-none placeholder:text-cyan-200/45 focus-visible:ring-0 focus-visible:ring-offset-0"
-          />
-        </div>
-
-        <Button
-          type="submit"
-          aria-label="Subscribe to newsletter"
-          className="group !h-11 w-full shrink-0 gap-1.5 rounded-xl bg-gradient-to-r from-[var(--button-gradient-start)] to-[var(--button-gradient-end)] px-5 font-[poppins] text-sm font-semibold text-white shadow-[0_0_20px_-6px_rgba(34,211,238,0.45)] transition-all duration-200 hover:opacity-95 hover:shadow-[0_0_24px_-4px_rgba(34,211,238,0.6)] sm:w-auto"
-        >
-          <span>Subscribe</span>
-          <ArrowRight
-            className="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5"
-            aria-hidden="true"
-          />
-        </Button>
-      </form>
-    </div>
-  );
-}
-
 function ContactInfo() {
   return (
     <div className="space-y-4">
@@ -167,23 +124,23 @@ function ContactInfo() {
 
       <div className="space-y-3 font-[poppins] text-sm font-medium text-cyan-200/75">
         <a
-          href="tel:+8060008899"
+          href={`tel:${COMPANY_INFO.phone.replace(/\s/g, '')}`}
           className="flex items-center gap-3 transition-colors hover:text-cyan-100"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
             <Phone className="h-3.5 w-3.5" />
           </span>
-          <span>(+806) 000 88 99</span>
+          <span>{COMPANY_INFO.phone}</span>
         </a>
 
         <a
-          href="mailto:info@nmcyber.com.au"
+          href={`mailto:${COMPANY_INFO.email}`}
           className="flex items-center gap-3 transition-colors hover:text-cyan-100"
         >
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-accent/25 bg-accent/10 text-accent">
             <Mail className="h-3.5 w-3.5" />
           </span>
-          <span className="break-all">info@nmcyber.com.au</span>
+          <span className="break-all">{COMPANY_INFO.email}</span>
         </a>
 
         <div className="flex items-start gap-3">
@@ -191,9 +148,8 @@ function ContactInfo() {
             <MapPin className="h-3.5 w-3.5" />
           </span>
           <span className="leading-relaxed">
-            1811 Silverside Rd,
-            <br />
-            Wilmington, DE 19810, USA
+            {COMPANY_INFO.address.street},<br />
+            {COMPANY_INFO.address.city}
           </span>
         </div>
       </div>
@@ -203,23 +159,24 @@ function ContactInfo() {
 
 function SocialLinks() {
   return (
-    <div className="flex flex-wrap gap-2.5 pt-1">
+    <ul className="flex flex-wrap items-center gap-2.5 pt-1">
       {SOCIAL_LINKS.map((social) => {
         const Icon = social.icon;
         return (
-          <a
-            key={social.href}
-            href={social.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={social.label}
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/[0.06] text-cyan-200/80 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/15 hover:text-accent hover:shadow-[0_0_15px_-4px_rgba(34,211,238,0.45)]"
-          >
-            <Icon className="h-4 w-4" />
-          </a>
+          <li key={social.href}>
+            <a
+              href={social.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.label}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/25 bg-accent/[0.06] text-cyan-200/80 backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-accent/60 hover:bg-accent/15 hover:text-accent hover:shadow-[0_0_15px_-4px_rgba(34,211,238,0.45)]"
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+            </a>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
 
@@ -265,14 +222,14 @@ export default function Footer({ className = '' }: { className?: string }) {
               </div>
             </div>
 
-            {/* Mobile: directly under quote | Desktop Row 2 Right: aligned flush with NewsletterForm */}
-            <div className="sm:col-span-2 lg:col-start-6 lg:col-end-13 lg:row-start-2 lg:self-end">
+            {/* Mobile: directly under quote | Desktop Row 2 Right: top-aligned with NewsletterForm */}
+            <div className="sm:col-span-2 lg:col-start-6 lg:col-end-13 lg:row-start-2 lg:self-start">
               <LaunchpadBanner />
             </div>
 
-            {/* Mobile: under Launchpad | Desktop Row 2 Left: flush alongside Launchpad */}
-            <div className="sm:col-span-2 lg:col-start-1 lg:col-end-6 lg:row-start-2 lg:self-end">
-              <NewsletterForm />
+            {/* Mobile: under Launchpad | Desktop Row 2 Left: top-aligned with Launchpad */}
+            <div className="sm:col-span-2 lg:col-start-1 lg:col-end-6 lg:row-start-2 lg:self-start">
+              <NewsLetterForm />
             </div>
 
             {/* Row 1 Middle: Quick Links */}
