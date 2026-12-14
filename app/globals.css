@@ -82,7 +82,7 @@
 
   /* Text Gradient Colors */
   --heading-gradient1: linear-gradient(121deg, #fff 31.34%, rgba(255, 255, 255, 0) 99.04%);
-  --heading-gradient2: linear-gradient(140.49deg, #FFFFFF 22.6%, rgba(255, 255, 255, 0) 85.3%);
+  --heading-gradient2: linear-gradient(140.49deg, #fff 22.6%, #a5e5fa 100%);
   --heading-gradient3: linear-gradient(147.42deg, #FFFFFF 19.49%, rgba(255, 255, 255, 0) 113.95%); /* product title gradient */
   --color-secondary-pink-60: hsla(332, 92%, 29%, 1);
   --color-secondary-pink-50: hsla(331, 85%, 46%, 1);
@@ -187,12 +187,12 @@
     letter-spacing: -1px;
   }
 
-  .services-heading {
+  .page-hero-heading {
     --heading-gradient1: linear-gradient(121deg, #fff 31.34%, #a5e5fa);
   }
 
   @media (forced-colors: active) {
-    .services-heading {
+    .page-hero-heading {
       background: none;
       -webkit-text-fill-color: CanvasText;
     }

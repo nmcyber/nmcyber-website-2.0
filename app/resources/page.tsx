@@ -1,15 +1,42 @@
-import AvailableResources from '@/components/resources/available-resources';
-import ContactUs from '@/components/resources/contact-us';
-import HowToUseResources from '@/components/resources/how-to-use-resources';
-import ResourcesHero from '@/components/resources/resources-hero';
+import type { Metadata } from 'next';
+import ResourceDirectory from '@/components/resources/resource-directory';
+import ResourcesContactCTA from '@/components/resources/resources-contact-cta';
+import PageHero from '@/components/shared/page-hero';
+import { RESOURCES_PAGE } from '@/utils/constants';
 
-export default function ResourcePage() {
+const title = 'Free Cybersecurity Resources and Guides';
+const description =
+  'Explore free cybersecurity guides by email for businesses, leaders and cybersecurity learners.';
+const canonical = '/resources';
+const image = '/images/cybersecurity_desktop.png';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    type: 'website',
+    locale: 'en_AU',
+    siteName: 'NMCYBER',
+    url: canonical,
+    title,
+    description,
+    images: [{ url: image, width: 409, height: 312 }],
+  },
+  twitter: {
+    card: 'summary',
+    title,
+    description,
+    images: [image],
+  },
+};
+
+export default function ResourcesPage() {
   return (
     <>
-      <ResourcesHero />
-      <AvailableResources />
-      <HowToUseResources />
-      <ContactUs />
+      <PageHero {...RESOURCES_PAGE.resourcesHero} />
+      <ResourceDirectory />
+      <ResourcesContactCTA />
     </>
   );
 }

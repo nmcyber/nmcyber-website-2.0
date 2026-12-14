@@ -35,7 +35,7 @@ export default function ServiceHeader({
           className="h-px w-8 shrink-0 bg-gradient-to-l from-transparent to-accent"
         />
       </div>
-      <h1 className="gradient-heading1 services-heading pb-2 max-w-[23ch] text-balance text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
+      <h1 className="gradient-heading1 page-hero-heading pb-2 max-w-[23ch] text-balance text-4xl leading-[1.08] sm:text-5xl lg:text-6xl">
         {detail.title}
       </h1>
       <p className={`my-6 ${paragraphStyle}`}>{detail.intro}</p>
