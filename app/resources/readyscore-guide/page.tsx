@@ -1,14 +1,13 @@
-import type { Metadata } from 'next';
 import GuideDetailPage, { type GuideDetailContent } from '@/components/resources/guide-detail-page';
+import { createGuideMetadata } from '@/components/resources/guide-metadata';
 import { CONTACT_CTA_LINK } from '@/utils/constants';
 
-export const metadata: Metadata = {
+export const metadata = createGuideMetadata({
   title: 'Free READYScore Phishing Risk Guide',
   description:
     'Request the free READYScore guide to explore phishing exposure, behaviour, awareness, reporting and business impact. Prepare a more useful risk discussion.',
-  alternates: { canonical: '/resources/readyscore-guide' },
-  robots: { index: false, follow: true },
-};
+  canonical: '/resources/readyscore-guide',
+});
 
 const content: GuideDetailContent = {
   hero: {

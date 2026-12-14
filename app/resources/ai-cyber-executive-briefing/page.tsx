@@ -1,14 +1,13 @@
-import type { Metadata } from 'next';
 import GuideDetailPage, { type GuideDetailContent } from '@/components/resources/guide-detail-page';
+import { createGuideMetadata } from '@/components/resources/guide-metadata';
 import { CONTACT_CTA_LINK } from '@/utils/constants';
 
-export const metadata: Metadata = {
+export const metadata = createGuideMetadata({
   title: 'Free AI and Cyber Risk Executive Briefing',
   description:
     'Request the free AI and Cyber Risk Ready Reckoner executive briefing. Prepare a leadership discussion about AI tools, accountability and cyber risk.',
-  alternates: { canonical: '/resources/ai-cyber-executive-briefing' },
-  robots: { index: false, follow: true },
-};
+  canonical: '/resources/ai-cyber-executive-briefing',
+});
 
 const content: GuideDetailContent = {
   hero: {

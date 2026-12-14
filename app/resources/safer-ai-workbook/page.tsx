@@ -1,14 +1,14 @@
-import type { Metadata } from 'next';
 import GuideDetailPage, { type GuideDetailContent } from '@/components/resources/guide-detail-page';
+import { createGuideMetadata } from '@/components/resources/guide-metadata';
 import { CONTACT_CTA_LINK } from '@/utils/constants';
 
-export const metadata: Metadata = {
-  title: { absolute: 'Free Safer AI Use and Career Evidence Workbook | LaunchPad' },
+export const metadata = createGuideMetadata({
+  title: 'Free Safer AI Use and Career Evidence Workbook',
+  brand: 'LaunchPad',
   description:
     'Request five free worksheets for checking requests, deciding how to use AI, planning a pilot and recording evidence of your own judgement.',
-  alternates: { canonical: '/resources/safer-ai-workbook' },
-  robots: { index: false, follow: true },
-};
+  canonical: '/resources/safer-ai-workbook',
+});
 
 const content: GuideDetailContent = {
   hero: {
