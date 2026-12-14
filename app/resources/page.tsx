@@ -6,7 +6,7 @@ import { RESOURCES_PAGE } from '@/utils/constants';
 
 const title = 'Free Cybersecurity Resources and Guides';
 const description =
-  'Explore free cybersecurity checklists, decision cards, lab templates and guides for businesses, leaders and cybersecurity learners.';
+  'Explore free cybersecurity guides by email for businesses, leaders and cybersecurity learners.';
 const canonical = '/resources';
 const image = '/images/cybersecurity_desktop.png';
 

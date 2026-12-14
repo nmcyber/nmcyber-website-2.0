@@ -17,6 +17,8 @@ export type Resource = {
   href?: string;
 };
 
+const guideAction = 'Email me the guide';
+
 const guides: Resource[] = [
   {
     id: 'small-business-checklist',
