@@ -2,7 +2,7 @@ import { SERVICE_DIRECTORY } from '@/utils/constants';
 
 type SitemapEntry = {
   url: string;
-  lastModified: string;
+  lastModified?: string;
   changeFrequency: 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
   priority?: number;
 };
@@ -40,7 +40,6 @@ export default async function sitemap(): Promise<SitemapEntry[]> {
     },
     {
       url: `${baseUrl}/resources`,
-      lastModified: currentDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -82,26 +81,6 @@ export default async function sitemap(): Promise<SitemapEntry[]> {
       lastModified: currentDate,
       changeFrequency: 'monthly',
       priority: 0.8,
-    },
-
-    // Resource pages
-    {
-      url: `${baseUrl}/resources/checklists`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/resources/quizzes`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/resources/templates`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
     },
 
     // Package pages
