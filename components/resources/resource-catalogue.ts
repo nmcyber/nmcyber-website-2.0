@@ -51,6 +51,7 @@ const guides: Resource[] = [
       'Explore the framework’s five dimensions and the questions to bring to an awareness review.',
     icon: ShieldAlert,
     action: guideAction,
+    href: '/resources/readyscore-guide',
   },
 ];
 
