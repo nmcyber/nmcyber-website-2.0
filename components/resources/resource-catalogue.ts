@@ -6,6 +6,7 @@ import {
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
+import { guideRoutes } from './guide-routes';
 
 export type Resource = {
   id: string;
@@ -24,7 +25,7 @@ const guides: Resource[] = [
       'A practical action plan for protecting accounts, preparing recovery routes and keeping useful incident records.',
     icon: ShieldCheck,
     action: guideAction,
-    href: '/resources/small-business-checklist',
+    href: guideRoutes.smallBusinessChecklist,
   },
   {
     id: 'ai-cyber-executive-briefing',
@@ -33,7 +34,7 @@ const guides: Resource[] = [
       'An introduction to the governance and risk questions leaders should examine when adopting AI.',
     icon: Presentation,
     action: guideAction,
-    href: '/resources/ai-cyber-executive-briefing',
+    href: guideRoutes.aiCyberExecutiveBriefing,
   },
   {
     id: 'safer-ai-workbook',
@@ -42,7 +43,7 @@ const guides: Resource[] = [
       'Five practical tools for verifying requests, setting boundaries for AI use and recording your own judgement.',
     icon: NotebookPen,
     action: guideAction,
-    href: '/resources/safer-ai-workbook',
+    href: guideRoutes.saferAiWorkbook,
   },
   {
     id: 'readyscore-guide',
@@ -51,7 +52,7 @@ const guides: Resource[] = [
       'Explore the framework’s five dimensions and the questions to bring to an awareness review.',
     icon: ShieldAlert,
     action: guideAction,
-    href: '/resources/readyscore-guide',
+    href: guideRoutes.readyScoreGuide,
   },
 ];
 

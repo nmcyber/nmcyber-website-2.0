@@ -1,12 +1,13 @@
 import GuideDetailPage, { type GuideDetailContent } from '@/components/resources/guide-detail-page';
 import { createGuideMetadata } from '@/components/resources/guide-metadata';
+import { guideRoutes } from '@/components/resources/guide-routes';
 import { CONTACT_CTA_LINK } from '@/utils/constants';
 
 export const metadata = createGuideMetadata({
   title: 'Free Small Business Cybersecurity Checklist',
   description:
     'Request a free cybersecurity checklist for small businesses and sole traders. Review account protection, recovery preparation and useful incident records.',
-  canonical: '/resources/small-business-checklist',
+  canonical: guideRoutes.smallBusinessChecklist,
 });
 
 const content: GuideDetailContent = {

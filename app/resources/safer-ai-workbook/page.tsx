@@ -1,5 +1,6 @@
 import GuideDetailPage, { type GuideDetailContent } from '@/components/resources/guide-detail-page';
 import { createGuideMetadata } from '@/components/resources/guide-metadata';
+import { guideRoutes } from '@/components/resources/guide-routes';
 import { CONTACT_CTA_LINK } from '@/utils/constants';
 
 export const metadata = createGuideMetadata({
@@ -7,7 +8,7 @@ export const metadata = createGuideMetadata({
   brand: 'LaunchPad',
   description:
     'Request five free worksheets for checking requests, deciding how to use AI, planning a pilot and recording evidence of your own judgement.',
-  canonical: '/resources/safer-ai-workbook',
+  canonical: guideRoutes.saferAiWorkbook,
 });
 
 const content: GuideDetailContent = {
