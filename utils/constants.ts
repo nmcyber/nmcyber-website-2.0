@@ -1,5 +1,6 @@
 import { Linkedin, Mail, Phone, Youtube } from 'lucide-react';
 import type { Metadata } from 'next';
+import { emailGuides } from '@/components/resources/resource-catalogue';
 import type { NavigationItem } from '@/types/navigation';
 
 // Company information
@@ -149,7 +150,8 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
   {
     name: 'Resources',
     href: '/resources',
-    submenus: [],
+    mobileOverviewLabel: 'View all resources',
+    submenus: emailGuides.map(({ title, href }) => ({ name: title, href })),
   },
   {
     name: 'About Us',

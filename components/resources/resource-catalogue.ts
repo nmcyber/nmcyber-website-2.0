@@ -19,7 +19,7 @@ export type Resource = {
 
 const guideAction = 'Email me the guide';
 
-const guides: Resource[] = [
+export const emailGuides = [
   {
     id: 'small-business-checklist',
     title: 'Small Business Cybersecurity Checklist',
@@ -56,7 +56,7 @@ const guides: Resource[] = [
     action: guideAction,
     href: guideRoutes.readyScoreGuide,
   },
-];
+] satisfies (Resource & { href: string })[];
 
 export const resourceSections = [
   {
@@ -65,6 +65,6 @@ export const resourceSections = [
     description: 'Practical cybersecurity guides for business owners, leaders and learners.',
     columns: 'md:grid-cols-2',
     actionIcon: Mail,
-    resources: guides,
+    resources: emailGuides,
   },
 ];
