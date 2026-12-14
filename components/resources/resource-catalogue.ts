@@ -42,6 +42,7 @@ const guides: Resource[] = [
       'Five practical tools for verifying requests, setting boundaries for AI use and recording your own judgement.',
     icon: NotebookPen,
     action: guideAction,
+    href: '/resources/safer-ai-workbook',
   },
   {
     id: 'readyscore-guide',
