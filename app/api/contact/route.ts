@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { getContactEnquiryEmail } from '@/app/emails/contact-enquiry';
 import { COMPANY_INFO, CONTACT_FORM } from '@/utils/constants';
 import { type Enquiry, validateEnquiryField } from '@/utils/contact-enquiry';
 
@@ -105,18 +106,8 @@ async function sendEnquiryEmail(enquiry: EnquiryValues, apiKey: string, from: st
     to: COMPANY_INFO.email,
     // Let the team reply directly to the visitor from their inbox.
     replyTo: enquiry.get('email'),
-    subject: `Website enquiry: ${enquiry.get('service')}`,
-    text: formatEnquiryEmailBody(enquiry),
+    ...getContactEnquiryEmail(enquiry),
   });
 
   return !error && Boolean(data?.id);
-}
-
-function formatEnquiryEmailBody(enquiry: EnquiryValues) {
-  return CONTACT_FORM.fields
-    .flatMap(({ name, label }) => {
-      const value = enquiry.get(name);
-      return value ? [`${label}: ${value}`] : [];
-    })
-    .join('\n\n');
 }
