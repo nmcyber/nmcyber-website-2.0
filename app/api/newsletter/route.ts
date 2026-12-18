@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { buildUnsubscribeUrl } from '@/app/emails/newsletter-unsubscribe';
 import { getNewsletterWelcomeEmail } from '@/app/emails/newsletter-welcome';
+import { verifyTurnstile } from '@/lib/turnstile';
 
 /**
  * POST /api/newsletter
@@ -47,21 +48,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const verifyRes = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        secret: turnstileSecret,
-        response: token,
-      }),
-    });
-
-    const verifyData = (await verifyRes.json()) as {
-      success: boolean;
-      'error-codes'?: string[];
-    };
-
-    if (!verifyRes.ok || !verifyData.success) {
+    if (!(await verifyTurnstile(token, turnstileSecret))) {
       return NextResponse.json(
         { error: 'Verification failed. Please try again.' },
         { status: 403 }

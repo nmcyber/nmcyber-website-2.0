@@ -49,5 +49,5 @@ const content: GuideDetailContent = {
 };
 
 export default function ReadyScoreGuidePage() {
-  return <GuideDetailPage content={content} />;
+  return <GuideDetailPage content={content} guideId="readyscore-guide" />;
 }

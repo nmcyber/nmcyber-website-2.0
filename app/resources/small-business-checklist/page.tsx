@@ -50,5 +50,5 @@ const content: GuideDetailContent = {
 };
 
 export default function SmallBusinessChecklistPage() {
-  return <GuideDetailPage content={content} />;
+  return <GuideDetailPage content={content} guideId="small-business-checklist" />;
 }

@@ -1,9 +1,11 @@
 'use client';
 
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { type FormEvent, useId, useRef, useState } from 'react';
 import { ctaHalo } from '@/components/shared/cta-styles';
 
 type GuideEmailFormProps = {
+  guideId: string;
   heading: string;
   submitLabel: string;
 };
@@ -13,17 +15,22 @@ const validationMessages = {
   invalid: 'Enter a valid email address.',
 };
 
-type FormStatus = 'idle' | 'unavailable' | keyof typeof validationMessages;
+type FormStatus = 'idle' | 'sending' | 'success' | 'failed' | keyof typeof validationMessages;
 
-export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormProps) {
+export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideEmailFormProps) {
   const id = useId();
   const emailInput = useRef<HTMLInputElement>(null);
   const [status, setStatus] = useState<FormStatus>('idle');
   const error = status === 'missing' || status === 'invalid' ? validationMessages[status] : '';
-  const unavailable = status === 'unavailable';
+  const turnstile = useRef<TurnstileInstance>(null);
+  const [token, setToken] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState('');
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const sending = status === 'sending';
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (sending) return;
 
     const email = emailInput.current;
     if (!email) return;
@@ -34,7 +41,35 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
       return;
     }
 
-    setStatus('unavailable');
+    if (!token) {
+      setStatus('failed');
+      setFeedback('Complete the human verification check.');
+      return;
+    }
+
+    setStatus('sending');
+    try {
+      const response = await fetch('/api/resources', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: email.value, guideId, token }),
+      });
+      if (!response.ok) {
+        const result = (await response.json()) as { error?: string };
+        setStatus('failed');
+        setFeedback(result.error ?? 'Could not email the guide. Please try again.');
+        return;
+      }
+
+      setStatus('success');
+      setFeedback('Your guide has been sent. Check your inbox for the PDF.');
+    } catch {
+      setStatus('failed');
+      setFeedback('Could not email the guide. Please try again.');
+    } finally {
+      setToken(null);
+      turnstile.current?.reset();
+    }
   }
 
   function clearFeedback() {
@@ -53,7 +88,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
         {heading}
       </h2>
       <p id={`${id}-delivery`} className="text-sm leading-relaxed text-slate-300">
-        Enter your email address to request the guide. Cybersecurity updates are optional.
+        Enter your email address to receive the guide as a PDF attachment.
       </p>
       <div className="space-y-2">
         <label htmlFor={`${id}-email`} className="block text-sm font-semibold text-white">
@@ -65,6 +100,7 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
           type="email"
           autoComplete="email"
           required
+          readOnly={sending}
           onChange={clearFeedback}
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-delivery ${id}-error` : `${id}-delivery`}
@@ -74,22 +110,37 @@ export default function GuideEmailForm({ heading, submitLabel }: GuideEmailFormP
           {error}
         </p>
       </div>
-      <label className="group flex min-h-11 cursor-pointer items-center gap-3 text-sm leading-relaxed text-slate-100">
-        <input
-          type="checkbox"
-          className="size-5 shrink-0 cursor-pointer rounded-sm accent-cyan-300 [color-scheme:dark] group-hover:shadow-[0_0_12px_rgba(70,190,230,0.35)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 motion-safe:transition-shadow motion-safe:duration-200 motion-safe:ease-in-out"
+      {siteKey ? (
+        <Turnstile
+          ref={turnstile}
+          siteKey={siteKey}
+          options={{ theme: 'dark', size: 'flexible', appearance: 'interaction-only' }}
+          onSuccess={setToken}
+          onExpire={() => setToken(null)}
+          onError={() => {
+            setToken(null);
+            if (!sending) {
+              setStatus('failed');
+              setFeedback('Verification failed to load. Please refresh and try again.');
+            }
+          }}
         />
-        <span>I’d like to receive cybersecurity news and updates from NMCYBER.</span>
-      </label>
+      ) : (
+        <output className="text-sm text-slate-300">
+          Email delivery is currently unavailable. Please try again later.
+        </output>
+      )}
       <div>
         <button
           type="submit"
+          disabled={!siteKey || sending}
           className={`min-h-12 w-full cursor-pointer rounded-full border border-accent/40 bg-accent/10 px-5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 sm:w-auto ${ctaHalo}`}
         >
-          {submitLabel}
+          {sending ? 'Sending…' : submitLabel}
         </button>
-        <output className={unavailable ? 'mt-5 block text-sm text-cyan-100' : 'sr-only'}>
-          {unavailable && 'Email delivery is currently unavailable. Please try again later.'}
+        <output className="mt-2 block text-sm text-cyan-100 empty:hidden">
+          {sending ? 'Sending your guide…' : null}
+          {status === 'success' || status === 'failed' ? feedback : null}
         </output>
       </div>
     </form>

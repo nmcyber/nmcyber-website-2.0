@@ -43,5 +43,5 @@ const content: GuideDetailContent = {
 };
 
 export default function AiCyberExecutiveBriefingPage() {
-  return <GuideDetailPage content={content} />;
+  return <GuideDetailPage content={content} guideId="ai-cyber-executive-briefing" />;
 }

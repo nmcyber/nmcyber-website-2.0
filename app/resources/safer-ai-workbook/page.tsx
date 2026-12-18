@@ -52,5 +52,5 @@ const content: GuideDetailContent = {
 };
 
 export default function SaferAiWorkbookPage() {
-  return <GuideDetailPage content={content} />;
+  return <GuideDetailPage content={content} guideId="safer-ai-workbook" />;
 }

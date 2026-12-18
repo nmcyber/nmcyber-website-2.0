@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingIncludes: {
+    '/api/resources': ['./output/pdf/*.pdf'],
+  },
   images: {
     qualities: [25, 50, 75, 90],
     remotePatterns: [

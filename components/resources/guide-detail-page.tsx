@@ -23,7 +23,13 @@ export type GuideDetailContent = {
   };
 };
 
-export default function GuideDetailPage({ content }: { content: GuideDetailContent }) {
+export default function GuideDetailPage({
+  content,
+  guideId,
+}: {
+  content: GuideDetailContent;
+  guideId: string;
+}) {
   const { hero, contents, form, guidance, followUp } = content;
   return (
     <LayoutContainer className="[&_:is(a,button,input)]:scroll-mt-24">
@@ -47,7 +53,7 @@ export default function GuideDetailPage({ content }: { content: GuideDetailConte
           </ul>
         </section>
         <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <GuideEmailForm {...form} />
+          <GuideEmailForm {...form} guideId={guideId} />
         </div>
         <section
           aria-labelledby="guide-guidance"
