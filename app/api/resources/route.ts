@@ -4,6 +4,7 @@ import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getResourceGuideEmail } from '@/app/emails/resource-guide';
 import { emailGuides } from '@/components/resources/resource-catalogue';
+import { subscribeToNewsletter } from '@/lib/newsletter-subscription';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { COMPANY_INFO } from '@/utils/constants';
 
@@ -12,7 +13,7 @@ export const runtime = 'nodejs';
 const DELIVERY_ERROR = 'Could not email the guide right now. Please try again.';
 
 type Guide = (typeof emailGuides)[number];
-type GuideRequest = { email: string; guide: Guide; token: string };
+type GuideRequest = { email: string; guide: Guide; token: string; optIn: boolean };
 type ParsedGuideRequest = GuideRequest | { error: string };
 
 export async function POST(request: Request) {
@@ -38,14 +39,33 @@ export async function POST(request: Request) {
       );
     }
 
-    const { error } = await sendGuideEmail(submission, config.resendApiKey, config.sender);
+    const resend = new Resend(config.resendApiKey);
+    const sender = `NMCYBER <${extractSenderEmailAddress(config.sender)}>`;
 
-    if (error) {
-      console.error('Resend guide delivery failed:', error.name);
-      return NextResponse.json({ error: DELIVERY_ERROR }, { status: 502 });
+    const [delivery, signup] = await Promise.allSettled([
+      sendGuideEmail(submission, resend, sender),
+      submission.optIn
+        ? subscribeToNewsletter(resend, submission.email, COMPANY_INFO.website, sender)
+        : undefined,
+    ]);
+
+    const subscription = signup.status === 'fulfilled' ? signup.value : 'failed';
+
+    if (signup.status === 'rejected') {
+      console.error('Unexpected error during newsletter signup from a guide request.');
     }
 
-    return NextResponse.json({ success: true });
+    if (delivery.status === 'rejected') {
+      console.error('Unexpected error during guide email delivery.');
+      return NextResponse.json({ error: DELIVERY_ERROR, subscription }, { status: 500 });
+    }
+
+    if (delivery.value.error) {
+      console.error('Resend guide delivery failed:', delivery.value.error.name);
+      return NextResponse.json({ error: DELIVERY_ERROR, subscription }, { status: 502 });
+    }
+
+    return NextResponse.json({ success: true, subscription });
   } catch {
     console.error('Unexpected error during guide email delivery.');
     return NextResponse.json({ error: DELIVERY_ERROR }, { status: 500 });
@@ -57,7 +77,7 @@ function parseGuideRequest(body: unknown): ParsedGuideRequest {
     return { error: 'Enter a valid email address.' };
   }
 
-  const { email: rawEmail, guideId, token } = body;
+  const { email: rawEmail, guideId, token, optIn } = body;
   const email = typeof rawEmail === 'string' ? rawEmail.trim() : '';
 
   if (!isValidRecipientEmail(email)) {
@@ -73,7 +93,7 @@ function parseGuideRequest(body: unknown): ParsedGuideRequest {
     return { error: 'Complete the human verification check.' };
   }
 
-  return { email, guide, token };
+  return { email, guide, token, optIn: optIn === true };
 }
 
 function isGuideRequestObject(body: unknown): body is Record<string, unknown> {
@@ -97,13 +117,12 @@ function getGuideDeliveryConfig() {
   return { turnstileSecret, resendApiKey, sender };
 }
 
-async function sendGuideEmail({ email, guide }: GuideRequest, apiKey: string, sender: string) {
+async function sendGuideEmail({ email, guide }: GuideRequest, resend: Resend, sender: string) {
   const { filename, title } = guide;
   const content = await readFile(join(process.cwd(), 'output', 'pdf', filename));
-  const senderAddress = extractSenderEmailAddress(sender);
 
-  return new Resend(apiKey).emails.send({
-    from: `NMCYBER <${senderAddress}>`,
+  return resend.emails.send({
+    from: sender,
     to: email,
     replyTo: COMPANY_INFO.email,
     ...getResourceGuideEmail(guide.id, title),

@@ -62,9 +62,10 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
       return;
     }
 
+    const optIn = new FormData(event.currentTarget).get('updates') === 'on';
     setFormState({ status: 'sending' });
     try {
-      const message = await requestGuide(guideId, emailField.value, token);
+      const message = await requestGuide(guideId, emailField.value, token, optIn);
       setFormState({ status: 'feedback', message });
     } catch {
       setFormState({ status: 'feedback', message: deliveryError });
@@ -112,6 +113,15 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
           {emailError}
         </p>
       </div>
+      <label className="flex min-h-11 items-center gap-3 text-sm leading-relaxed text-slate-100">
+        <input
+          type="checkbox"
+          name="updates"
+          disabled={isSending}
+          className="size-5 shrink-0 accent-cyan-300 [color-scheme:dark] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300"
+        />
+        <span>I’d like to receive cybersecurity news and updates from NMCYBER.</span>
+      </label>
       {turnstileSiteKey ? (
         <Turnstile
           ref={turnstile}
@@ -142,15 +152,24 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
   );
 }
 
-async function requestGuide(guideId: string, email: string, token: string) {
+async function requestGuide(guideId: string, email: string, token: string, optIn: boolean) {
   const response = await fetch('/api/resources', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ guideId, email, token }),
+    body: JSON.stringify({ guideId, email, token, optIn }),
   });
 
-  if (response.ok) return deliverySuccess;
-
-  const { error } = (await response.json()) as { error?: string };
-  return error ?? deliveryError;
+  const { error, subscription } = (await response.json()) as {
+    error?: string;
+    subscription?: 'subscribed' | 'failed' | 'welcome-failed';
+  };
+  const deliveryMessage = response.ok ? deliverySuccess : (error ?? deliveryError);
+  const subscriptionMessage = subscription ? subscriptionMessages[subscription] : '';
+  return [deliveryMessage, subscriptionMessage].filter(Boolean).join(' ');
 }
+
+const subscriptionMessages = {
+  failed: 'We couldn’t subscribe you to updates. You can try again through the newsletter form.',
+  'welcome-failed': 'You’re subscribed to updates, but we couldn’t send the welcome email.',
+  subscribed: 'You’re subscribed to NMCYBER updates.',
+};

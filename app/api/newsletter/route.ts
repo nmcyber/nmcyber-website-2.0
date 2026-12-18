@@ -1,7 +1,6 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
-import { buildUnsubscribeUrl } from '@/app/emails/newsletter-unsubscribe';
-import { getNewsletterWelcomeEmail } from '@/app/emails/newsletter-welcome';
+import { subscribeToNewsletter } from '@/lib/newsletter-subscription';
 import { verifyTurnstile } from '@/lib/turnstile';
 
 /**
@@ -61,53 +60,18 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Newsletter service is not configured.' }, { status: 500 });
     }
 
-    const resend = new Resend(apiKey);
+    const subscription = await subscribeToNewsletter(
+      new Resend(apiKey),
+      email,
+      new URL(request.url).origin,
+      process.env.RESEND_FROM_EMAIL?.trim()
+    );
 
-    // 1. Check if already subscribed to avoid sending duplicate welcome emails
-    const { data: existing } = await resend.contacts.get({ email });
-    const alreadySubscribed = Boolean(existing && !existing.unsubscribed);
-
-    if (!alreadySubscribed) {
-      // 2. Save or re-subscribe contact in Resend
-      const { error: contactError } = await resend.contacts.create({
-        email,
-        unsubscribed: false,
-      });
-
-      if (contactError) {
-        console.error('Resend contact creation failed:', contactError);
-        return NextResponse.json(
-          { error: 'Could not subscribe right now. Please try again.' },
-          { status: 502 }
-        );
-      }
-
-      // 3. Send welcome email (logged on failure without failing the signup)
-      const fromEmail = process.env.RESEND_FROM_EMAIL?.trim();
-
-      if (!fromEmail) {
-        console.warn(
-          'Missing RESEND_FROM_EMAIL (a verified domain sender is required for public recipients). Skipping welcome email.'
-        );
-      } else {
-        const origin = new URL(request.url).origin;
-        const unsubscribeUrl = buildUnsubscribeUrl(email, origin);
-        const welcomeEmail = getNewsletterWelcomeEmail(unsubscribeUrl);
-
-        const { error: emailError } = await resend.emails.send({
-          from: fromEmail,
-          to: email,
-          replyTo: 'info@nmcyber.com.au',
-          subject: welcomeEmail.subject,
-          text: welcomeEmail.text,
-          html: welcomeEmail.html,
-          headers: welcomeEmail.headers,
-        });
-
-        if (emailError) {
-          console.error('Welcome email failed (contact was still saved):', emailError);
-        }
-      }
+    if (subscription === 'failed') {
+      return NextResponse.json(
+        { error: 'Could not subscribe right now. Please try again.' },
+        { status: 502 }
+      );
     }
 
     return NextResponse.json({ success: true, message: 'You are subscribed!' }, { status: 200 });
