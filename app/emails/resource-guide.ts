@@ -46,31 +46,54 @@ export function getResourceGuideEmail(guideId: keyof typeof guideEmailContent, t
 
   const html = `<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${escapeHtml(subject)}</title>
-</head>
-<body style="margin:0;background:#020617;color:#e2e8f0;font-family:Arial,sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
-    <tr>
-      <td align="center" style="padding:24px 12px;">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background:#0b1224;border-top:3px solid #22d3ee;border-radius:12px;">
-          <tr>
-            <td style="padding:24px;font-size:16px;line-height:1.6;">
-              <p style="margin:0 0 16px;font-size:20px;font-weight:bold;color:#fff;">NM<span style="color:#22d3ee;">CYBER</span></p>
-              <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3;color:#fff;">${escapeHtml(title)}</h1>
-              <p style="margin:0 0 16px;">${escapeHtml(opening)}</p>
-              <p style="margin:0 0 16px;">${escapeHtml(content.hook)}</p>
-              <p style="margin:0 0 20px;">${escapeHtml(content.invitation)}</p>
-              <a href="${escapeHtml(contactUrl.href)}" style="display:inline-block;padding:12px 18px;border-radius:8px;background:#22d3ee;color:#082f49;font-weight:bold;text-decoration:underline;">${escapeHtml(content.cta)}</a>
-            </td>
-          </tr>
-        </table>
-      </td>
-    </tr>
-  </table>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(subject)}</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#020617;font-family:'Poppins',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#e2e8f0;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#020617;">
+      <tr>
+        <td align="center" style="padding:40px 16px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#0b1224;border:1px solid #234653;border-radius:16px;overflow:hidden;">
+            <tr>
+              <td style="height:3px;background-color:#22d3ee;background-image:linear-gradient(90deg,#0b1224,#22d3ee,#0b1224);font-size:0;line-height:0;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td style="padding:32px 32px 20px;">
+                <span style="font-size:24px;font-weight:800;letter-spacing:-0.02em;color:#ffffff;">NM<span style="color:#22d3ee;">CYBER</span></span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0 32px 28px;font-size:14px;line-height:1.65;color:#cbd5e1;">
+                <h1 style="margin:0 0 12px;font-size:20px;font-weight:700;line-height:1.35;color:#ecfeff;">${escapeHtml(title)}</h1>
+                <p style="margin:0 0 20px;">Your requested PDF is attached.</p>
+                <p style="margin:0 0 16px;">${escapeHtml(content.hook)}</p>
+                <p style="margin:0 0 24px;">${escapeHtml(content.invitation)}</p>
+                <table role="presentation" cellspacing="0" cellpadding="0">
+                  <tr>
+                    <td style="border-radius:10px;background-color:#0e7490;">
+                      <a href="${escapeHtml(contactUrl.href)}" style="display:inline-block;padding:12px 22px;font-size:14px;font-weight:600;line-height:20px;color:#ffffff;text-decoration:none;border-radius:10px;">${escapeHtml(content.cta)} &rarr;</a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:0 32px;">
+                <div style="height:1px;background-color:#234653;"></div>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 32px 28px;font-size:12px;line-height:1.6;color:#94a3b8;">
+                <p style="margin:0;">© ${new Date().getFullYear()} NMCYBER (nmcyber.com.au). All Rights Reserved.</p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
 </html>`;
 
   return { subject, text, html };
