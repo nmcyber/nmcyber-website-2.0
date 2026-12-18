@@ -17,28 +17,28 @@ type ParsedGuideRequest = GuideRequest | { error: string };
 export async function POST(request: Request) {
   const body: unknown = await request.json().catch(() => null);
   const submission = parseGuideRequest(body);
+
   if ('error' in submission) {
     return NextResponse.json({ error: submission.error }, { status: 400 });
   }
 
-  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
-  const resendApiKey = process.env.RESEND_API_KEY;
-  const sender = process.env.RESEND_FROM_EMAIL?.trim();
+  const config = getGuideDeliveryConfig();
 
-  if (!turnstileSecret || !resendApiKey || !sender) {
+  if (!config) {
     console.error('Missing configuration for guide email delivery.');
     return NextResponse.json({ error: DELIVERY_ERROR }, { status: 503 });
   }
 
   try {
-    if (!(await verifyTurnstile(submission.token, turnstileSecret))) {
+    if (!(await verifyTurnstile(submission.token, config.turnstileSecret))) {
       return NextResponse.json(
         { error: 'Verification failed. Please try again.' },
         { status: 403 }
       );
     }
 
-    const { error } = await sendGuideEmail(submission, resendApiKey, sender);
+    const { error } = await sendGuideEmail(submission, config.resendApiKey, config.sender);
+
     if (error) {
       console.error('Resend guide delivery failed:', error.name);
       return NextResponse.json({ error: DELIVERY_ERROR }, { status: 502 });
@@ -52,14 +52,14 @@ export async function POST(request: Request) {
 }
 
 function parseGuideRequest(body: unknown): ParsedGuideRequest {
-  if (!body || typeof body !== 'object' || Array.isArray(body)) {
+  if (!isGuideRequestObject(body)) {
     return { error: 'Enter a valid email address.' };
   }
 
-  const { email: rawEmail, guideId, token } = body as Record<string, unknown>;
+  const { email: rawEmail, guideId, token } = body;
   const email = typeof rawEmail === 'string' ? rawEmail.trim() : '';
 
-  if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  if (!isValidRecipientEmail(email)) {
     return { error: 'Enter a valid email address.' };
   }
 
@@ -68,17 +68,38 @@ function parseGuideRequest(body: unknown): ParsedGuideRequest {
     return { error: 'Select a valid guide.' };
   }
 
-  if (typeof token !== 'string' || !token || token.length > 2048) {
+  if (!isAcceptableTurnstileToken(token)) {
     return { error: 'Complete the human verification check.' };
   }
 
   return { email, guide, token };
 }
 
+function isGuideRequestObject(body: unknown): body is Record<string, unknown> {
+  return body !== null && typeof body === 'object' && !Array.isArray(body);
+}
+
+function isAcceptableTurnstileToken(token: unknown): token is string {
+  return typeof token === 'string' && token.length > 0 && token.length <= 2048;
+}
+
+function isValidRecipientEmail(email: string) {
+  return email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function getGuideDeliveryConfig() {
+  const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
+  const resendApiKey = process.env.RESEND_API_KEY;
+  const sender = process.env.RESEND_FROM_EMAIL?.trim();
+  if (!turnstileSecret || !resendApiKey || !sender) return null;
+
+  return { turnstileSecret, resendApiKey, sender };
+}
+
 async function sendGuideEmail({ email, guide }: GuideRequest, apiKey: string, sender: string) {
   const { filename, title } = guide;
   const content = await readFile(join(process.cwd(), 'output', 'pdf', filename));
-  const senderAddress = sender.match(/<([^<>]+)>$/)?.[1] ?? sender;
+  const senderAddress = extractSenderEmailAddress(sender);
 
   return new Resend(apiKey).emails.send({
     from: `NMCYBER <${senderAddress}>`,
@@ -88,4 +109,8 @@ async function sendGuideEmail({ email, guide }: GuideRequest, apiKey: string, se
     text: `Your requested guide, ${title}, is attached.\n\nNMCYBER`,
     attachments: [{ filename, content }],
   });
+}
+
+function extractSenderEmailAddress(sender: string) {
+  return sender.match(/<([^<>]+)>$/)?.[1] ?? sender;
 }
