@@ -3,9 +3,18 @@ import { afterEach, beforeEach, test } from 'node:test';
 import { COMPANY_INFO, CONTACT_FORM } from '@/utils/constants';
 import { POST } from './route';
 
-const turnstileUrl = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
-const resendUrl = 'https://api.resend.com/emails';
-const submission = {
+const HTTP_STATUS = {
+  OK: 200,
+  BAD_REQUEST: 400,
+  FORBIDDEN: 403,
+  UNPROCESSABLE_ENTITY: 422,
+  BAD_GATEWAY: 502,
+  SERVICE_UNAVAILABLE: 503,
+} as const;
+
+const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+const RESEND_URL = 'https://api.resend.com/emails';
+const validSubmission = {
   name: 'Sarah Chen',
   email: 'sarah+contact@example.com',
   service: 'Incident readiness exercise',
@@ -13,19 +22,18 @@ const submission = {
   token: 'test-token',
 };
 
-const testEnv = {
+const TEST_ENV = {
   TURNSTILE_SECRET_KEY: 'test-turnstile-secret',
   RESEND_API_KEY: 're_test',
   RESEND_FROM_EMAIL: 'sender@example.com',
 };
 
+const verifiedContactToken = { success: true, action: 'contact' };
 const originalFetch = globalThis.fetch;
-const originalEnv = Object.keys(testEnv).map((key) => [key, process.env[key]] as const);
-let requests: Request[];
+const originalEnv = Object.keys(TEST_ENV).map((key) => [key, process.env[key]] as const);
 
 beforeEach(() => {
-  requests = [];
-  Object.assign(process.env, testEnv);
+  Object.assign(process.env, TEST_ENV);
 });
 
 afterEach(() => {
@@ -36,109 +44,165 @@ afterEach(() => {
   }
 });
 
-test('sends the internal enquiry after Turnstile verifies the submission', async () => {
-  mockExternalApis({
-    turnstile: { success: true, action: 'contact' },
-    resend: { id: 'test-email-id' },
+test('sends the internal enquiry after Turnstile verifies the enquiry', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    [TURNSTILE_URL]: Response.json(verifiedContactToken),
+    [RESEND_URL]: Response.json({ id: 'test-email-id' }),
   });
 
+  // Act
   const response = await submitEnquiry();
 
-  assert.equal(response.status, 200);
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.OK);
   assert.deepEqual(await response.json(), { success: true });
   assert.deepEqual(
     requests.map(({ url }) => url),
-    [turnstileUrl, resendUrl]
+    [TURNSTILE_URL, RESEND_URL]
   );
 
-  const verification = new URLSearchParams(await requests[0].text());
-  assert.equal(verification.get('response'), submission.token);
-  assert.equal(verification.get('secret'), testEnv.TURNSTILE_SECRET_KEY);
+  const [turnstileRequest, resendRequest] = requests;
+  const verification = new URLSearchParams(await turnstileRequest.text());
+  assert.equal(verification.get('response'), validSubmission.token);
+  assert.equal(verification.get('secret'), TEST_ENV.TURNSTILE_SECRET_KEY);
 
-  const email = await requests[1].json();
-  assert.equal(email.from, testEnv.RESEND_FROM_EMAIL);
+  const email = await resendRequest.json();
+  assert.equal(email.from, TEST_ENV.RESEND_FROM_EMAIL);
   assert.equal(email.to, COMPANY_INFO.email);
-  assert.equal(email.reply_to, submission.email);
-  assert.equal(email.subject, `Website enquiry: ${submission.service}`);
-  assert.ok(email.text.includes(submission.message));
-  assert.ok(email.html.includes(submission.message.replace('\n', '<br>')));
+  assert.equal(email.reply_to, validSubmission.email);
+  assert.equal(email.subject, `Website enquiry: ${validSubmission.service}`);
+  assert.ok(email.text.includes(validSubmission.message));
+  assert.ok(email.html.includes(validSubmission.message.replace('\n', '<br>')));
 });
 
-test('rejects a malformed email before calling either service', async () => {
-  mockExternalApis({});
+test('rejects a malformed email (400) before calling either service', async () => {
+  // Arrange
+  const requests = mockExternalApis({});
 
+  // Act
   const response = await submitEnquiry({ email: 'victor,dev@example.com' });
 
-  assert.equal(response.status, 400);
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.BAD_REQUEST);
   assert.deepEqual(await response.json(), { error: 'Please enter a valid email address.' });
-  assert.deepEqual(requests, []);
+  assert.equal(requests.length, 0);
 });
 
-for (const [description, turnstile] of [
-  ['Turnstile rejects the token', { success: false }],
-  ['the token is for another form', { success: true, action: 'newsletter' }],
-] as const) {
-  test(`returns 403 when ${description}`, async () => {
-    mockExternalApis({ turnstile });
+test('rejects a missing token (400) before calling either service', async () => {
+  // Arrange
+  const requests = mockExternalApis({});
+  const submissionWithoutToken = { token: undefined };
 
-    const response = await submitEnquiry();
+  // Act
+  const response = await submitEnquiry(submissionWithoutToken);
 
-    assert.equal(response.status, 403);
-    assert.deepEqual(
-      requests.map(({ url }) => url),
-      [turnstileUrl]
-    );
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.BAD_REQUEST);
+  assert.deepEqual(await response.json(), {
+    error: 'Please complete the human verification check.',
   });
-}
+  assert.equal(requests.length, 0);
+});
 
-test('returns 502 when Resend rejects delivery', async () => {
-  mockExternalApis({
-    turnstile: { success: true, action: 'contact' },
-    resend: { name: 'validation_error', message: 'Test delivery rejection' },
-    resendStatus: 422,
+test('returns Forbidden (403) when Turnstile rejects the token', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    [TURNSTILE_URL]: Response.json({ success: false }),
   });
 
+  // Act
   const response = await submitEnquiry();
 
-  assert.equal(response.status, 502);
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.FORBIDDEN);
+  assert.deepEqual(
+    requests.map(({ url }) => url),
+    [TURNSTILE_URL]
+  );
+});
+
+test('returns Forbidden (403) when the token belongs to another form', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    [TURNSTILE_URL]: Response.json({ success: true, action: 'newsletter' }),
+  });
+
+  // Act
+  const response = await submitEnquiry();
+
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.FORBIDDEN);
+  assert.deepEqual(
+    requests.map(({ url }) => url),
+    [TURNSTILE_URL]
+  );
+});
+
+test('returns Bad Gateway (502) when Turnstile is unavailable', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    [TURNSTILE_URL]: new Response(null, { status: HTTP_STATUS.SERVICE_UNAVAILABLE }),
+  });
+
+  // Act
+  const response = await submitEnquiry();
+
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.BAD_GATEWAY);
   assert.deepEqual(await response.json(), { error: CONTACT_FORM.sendError });
   assert.deepEqual(
     requests.map(({ url }) => url),
-    [turnstileUrl, resendUrl]
+    [TURNSTILE_URL]
   );
 });
 
-function submitEnquiry(overrides: Partial<typeof submission> = {}) {
+test('returns Bad Gateway (502) when Resend rejects delivery with 422', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    [TURNSTILE_URL]: Response.json(verifiedContactToken),
+    [RESEND_URL]: Response.json(
+      { name: 'validation_error', message: 'Test delivery rejection' },
+      { status: HTTP_STATUS.UNPROCESSABLE_ENTITY }
+    ),
+  });
+
+  // Act
+  const response = await submitEnquiry();
+
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.BAD_GATEWAY);
+  assert.deepEqual(await response.json(), { error: CONTACT_FORM.sendError });
+  assert.deepEqual(
+    requests.map(({ url }) => url),
+    [TURNSTILE_URL, RESEND_URL]
+  );
+});
+
+function submitEnquiry(overrides: Partial<typeof validSubmission> = {}) {
   return POST(
     new Request('http://localhost/api/contact', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ...submission, ...overrides }),
+      body: JSON.stringify({ ...validSubmission, ...overrides }),
     })
   );
 }
 
-function mockExternalApis({
-  turnstile,
-  resend,
-  resendStatus = 200,
-}: {
-  turnstile?: { success: boolean; action?: string };
-  resend?: Record<string, string>;
-  resendStatus?: number;
-}) {
-  const mockFetch: typeof fetch = Object.assign(
+function mockExternalApis(responsesByUrl: Partial<Record<string, Response>>) {
+  const requests: Request[] = [];
+
+  globalThis.fetch = Object.assign(
     async (input: Parameters<typeof fetch>[0], init?: RequestInit) => {
       const request = new Request(input, init);
       requests.push(request);
 
-      if (request.url === turnstileUrl && turnstile) return Response.json(turnstile);
-      if (request.url === resendUrl && resend) {
-        return Response.json(resend, { status: resendStatus });
-      }
-      throw new Error(`Unexpected request in contact test: ${request.url}`);
+      const response = responsesByUrl[request.url];
+      if (!response) throw new Error(`Unexpected request in contact test: ${request.url}`);
+      return response.clone();
     },
     originalFetch
   );
-  globalThis.fetch = mockFetch;
+
+  return requests;
 }
