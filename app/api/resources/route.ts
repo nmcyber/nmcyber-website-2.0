@@ -42,11 +42,14 @@ export async function POST(request: Request) {
     const resend = new Resend(config.resendApiKey);
     const sender = `NMCYBER <${extractSenderEmailAddress(config.sender)}>`;
 
+    const newsletterSignup = submission.optIn
+      ? subscribeToNewsletter(resend, submission.email, COMPANY_INFO.website, sender)
+      : undefined;
+
+    // Keep delivery and signup independent so either can succeed if the other fails.
     const [delivery, signup] = await Promise.allSettled([
       sendGuideEmail(submission, resend, sender),
-      submission.optIn
-        ? subscribeToNewsletter(resend, submission.email, COMPANY_INFO.website, sender)
-        : undefined,
+      newsletterSignup,
     ]);
 
     const subscription = signup.status === 'fulfilled' ? signup.value : 'failed';
