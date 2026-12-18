@@ -60,7 +60,7 @@ export const emailGuides = [
     action: guideAction,
     href: guideRoutes.readyScoreGuide,
   },
-] satisfies (Resource & { href: string; filename: string })[];
+] as const satisfies readonly (Resource & { href: string; filename: string })[];
 
 export const resourceSections = [
   {

@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
+import { getResourceGuideEmail } from '@/app/emails/resource-guide';
 import { emailGuides } from '@/components/resources/resource-catalogue';
 import { verifyTurnstile } from '@/lib/turnstile';
 import { COMPANY_INFO } from '@/utils/constants';
@@ -105,8 +106,7 @@ async function sendGuideEmail({ email, guide }: GuideRequest, apiKey: string, se
     from: `NMCYBER <${senderAddress}>`,
     to: email,
     replyTo: COMPANY_INFO.email,
-    subject: `Your ${title}`,
-    text: `Your requested guide, ${title}, is attached.\n\nNMCYBER`,
+    ...getResourceGuideEmail(guide.id, title),
     attachments: [{ filename, content }],
   });
 }
