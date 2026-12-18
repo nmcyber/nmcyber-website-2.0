@@ -35,7 +35,7 @@ export function getContactEnquiryEmail(enquiry: ReadonlyMap<keyof Enquiry, strin
   const contactHtml = contactDetails
     .map(({ label, value, render = escapeHtml }) =>
       value
-        ? `<div style="margin:0 0 12px;"><p style="${FIELD_LABEL_STYLE}">${label}</p><p style="margin:0;font-size:16px;color:#0f172a;">${render(value)}</p></div>`
+        ? `<p style="margin:0 0 12px;color:#334155;font-weight:400;"><strong style="color:#0f172a;">${label}:</strong> ${render(value)}</p>`
         : ''
     )
     .join('');
@@ -64,7 +64,7 @@ export function getContactEnquiryEmail(enquiry: ReadonlyMap<keyof Enquiry, strin
               <p style="margin:0 0 20px;font-size:22px;font-weight:800;line-height:1.3;">${escapeHtml(service)}</p>
               <h2 style="${SECTION_TITLE_STYLE}">Message</h2>
               <p style="margin:0;padding:12px 16px;border-left:3px solid #0891b2;background-color:#f8fafc;">${escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>')}</p>
-              ${timing ? `<div style="margin:16px 0 0;"><p style="${FIELD_LABEL_STYLE}">Preferred timing</p><p style="margin:0;">${escapeHtml(timing)}</p></div>` : ''}
+              ${timing ? `<p style="margin:16px 0 0;color:#334155;font-weight:400;"><strong style="color:#0f172a;">Preferred timing:</strong> ${escapeHtml(timing)}</p>` : ''}
             </td>
           </tr>
           <tr>
