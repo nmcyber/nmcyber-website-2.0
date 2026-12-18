@@ -24,6 +24,7 @@ export async function POST(request: Request) {
   const turnstileSecret = process.env.TURNSTILE_SECRET_KEY;
   const resendApiKey = process.env.RESEND_API_KEY;
   const sender = process.env.RESEND_FROM_EMAIL?.trim();
+
   if (!turnstileSecret || !resendApiKey || !sender) {
     console.error('Missing configuration for guide email delivery.');
     return NextResponse.json({ error: DELIVERY_ERROR }, { status: 503 });
@@ -57,6 +58,7 @@ function parseGuideRequest(body: unknown): ParsedGuideRequest {
 
   const { email: rawEmail, guideId, token } = body as Record<string, unknown>;
   const email = typeof rawEmail === 'string' ? rawEmail.trim() : '';
+
   if (email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: 'Enter a valid email address.' };
   }

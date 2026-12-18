@@ -10,70 +10,68 @@ type GuideEmailFormProps = {
   submitLabel: string;
 };
 
-const validationMessages = {
-  missing: 'Enter your email address.',
-  invalid: 'Enter a valid email address.',
-};
+const deliveryError = 'Could not email the guide. Please try again.';
+const deliverySuccess = 'Your guide has been sent. Check your inbox for the PDF.';
+const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
-type FormStatus = 'idle' | 'sending' | 'success' | 'failed' | keyof typeof validationMessages;
+type FormState =
+  | { status: 'idle' | 'sending' }
+  | { status: 'email-error' | 'feedback'; message: string };
 
 export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideEmailFormProps) {
   const id = useId();
   const emailInput = useRef<HTMLInputElement>(null);
-  const [status, setStatus] = useState<FormStatus>('idle');
-  const error = status === 'missing' || status === 'invalid' ? validationMessages[status] : '';
   const turnstile = useRef<TurnstileInstance>(null);
   const [token, setToken] = useState<string | null>(null);
-  const [feedback, setFeedback] = useState('');
-  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
-  const sending = status === 'sending';
+  const [formState, setFormState] = useState<FormState>({ status: 'idle' });
+
+  const isSending = formState.status === 'sending';
+  const emailError = formState.status === 'email-error' ? formState.message : '';
+  const feedback = formState.status === 'feedback' ? formState.message : '';
+
+  function handleVerificationError() {
+    setToken(null);
+    setFormState((current) =>
+      current.status === 'sending'
+        ? current
+        : {
+            status: 'feedback',
+            message: 'Verification failed to load. Please refresh and try again.',
+          }
+    );
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (sending) return;
+    const emailField = emailInput.current;
+    if (!emailField || isSending) return;
 
-    const email = emailInput.current;
-    if (!email) return;
-
-    if (!email.validity.valid) {
-      setStatus(email.validity.valueMissing ? 'missing' : 'invalid');
-      email.focus();
+    if (!emailField.validity.valid) {
+      setFormState({
+        status: 'email-error',
+        message: emailField.validity.valueMissing
+          ? 'Enter your email address.'
+          : 'Enter a valid email address.',
+      });
+      emailField.focus();
       return;
     }
 
     if (!token) {
-      setStatus('failed');
-      setFeedback('Complete the human verification check.');
+      setFormState({ status: 'feedback', message: 'Complete the human verification check.' });
       return;
     }
 
-    setStatus('sending');
+    setFormState({ status: 'sending' });
     try {
-      const response = await fetch('/api/resources', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.value, guideId, token }),
-      });
-      if (!response.ok) {
-        const result = (await response.json()) as { error?: string };
-        setStatus('failed');
-        setFeedback(result.error ?? 'Could not email the guide. Please try again.');
-        return;
-      }
-
-      setStatus('success');
-      setFeedback('Your guide has been sent. Check your inbox for the PDF.');
+      const message = await requestGuide(guideId, emailField.value, token);
+      setFormState({ status: 'feedback', message });
     } catch {
-      setStatus('failed');
-      setFeedback('Could not email the guide. Please try again.');
+      setFormState({ status: 'feedback', message: deliveryError });
     } finally {
       setToken(null);
       turnstile.current?.reset();
     }
-  }
-
-  function clearFeedback() {
-    setStatus('idle');
   }
 
   return (
@@ -100,30 +98,28 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
           type="email"
           autoComplete="email"
           required
-          readOnly={sending}
-          onChange={clearFeedback}
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-delivery ${id}-error` : `${id}-delivery`}
+          readOnly={isSending}
+          onChange={() => setFormState({ status: 'idle' })}
+          aria-invalid={Boolean(emailError)}
+          aria-describedby={emailError ? `${id}-delivery ${id}-error` : `${id}-delivery`}
           className="min-h-12 w-full rounded-lg border border-slate-400/80 bg-[#101e30] px-3.5 py-3 text-base text-white hover:border-accent/70 hover:shadow-[0_0_12px_rgba(70,190,230,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-invalid:border-red-400 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-in-out"
         />
-        <p id={`${id}-error`} role="alert" className={error ? 'text-sm text-red-300' : 'sr-only'}>
-          {error}
+        <p
+          id={`${id}-error`}
+          role="alert"
+          className={emailError ? 'text-sm text-red-300' : 'sr-only'}
+        >
+          {emailError}
         </p>
       </div>
-      {siteKey ? (
+      {turnstileSiteKey ? (
         <Turnstile
           ref={turnstile}
-          siteKey={siteKey}
+          siteKey={turnstileSiteKey}
           options={{ theme: 'dark', size: 'flexible', appearance: 'interaction-only' }}
           onSuccess={setToken}
           onExpire={() => setToken(null)}
-          onError={() => {
-            setToken(null);
-            if (!sending) {
-              setStatus('failed');
-              setFeedback('Verification failed to load. Please refresh and try again.');
-            }
-          }}
+          onError={handleVerificationError}
         />
       ) : (
         <output className="text-sm text-slate-300">
@@ -133,16 +129,28 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
       <div>
         <button
           type="submit"
-          disabled={!siteKey || sending}
+          disabled={!turnstileSiteKey || isSending}
           className={`min-h-12 w-full cursor-pointer rounded-full border border-accent/40 bg-accent/10 px-5 text-sm font-semibold text-cyan-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 sm:w-auto ${ctaHalo}`}
         >
-          {sending ? 'Sending…' : submitLabel}
+          {isSending ? 'Sending…' : submitLabel}
         </button>
         <output className="mt-2 block text-sm text-cyan-100 empty:hidden">
-          {sending ? 'Sending your guide…' : null}
-          {status === 'success' || status === 'failed' ? feedback : null}
+          {isSending ? 'Sending your guide…' : feedback}
         </output>
       </div>
     </form>
   );
+}
+
+async function requestGuide(guideId: string, email: string, token: string) {
+  const response = await fetch('/api/resources', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ guideId, email, token }),
+  });
+
+  if (response.ok) return deliverySuccess;
+
+  const { error } = (await response.json()) as { error?: string };
+  return error ?? deliveryError;
 }
