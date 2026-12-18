@@ -2,6 +2,10 @@ import type { Enquiry } from '@/utils/contact-enquiry';
 
 const TITLE = 'New website enquiry';
 const REPLY_HINT = 'Use Reply to respond directly to the visitor.';
+const FIELD_LABEL_STYLE =
+  'margin:0 0 4px;color:#334155;font-size:13px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;';
+const SECTION_TITLE_STYLE =
+  'margin:0 0 12px;color:#0f172a;font-size:19px;font-weight:800;line-height:1.3;';
 const LINK_STYLE = 'color:#075985;text-decoration:underline;';
 
 export function getContactEnquiryEmail(enquiry: ReadonlyMap<keyof Enquiry, string>) {
@@ -30,7 +34,9 @@ export function getContactEnquiryEmail(enquiry: ReadonlyMap<keyof Enquiry, strin
 
   const contactHtml = contactDetails
     .map(({ label, value, render = escapeHtml }) =>
-      value ? `<p style="margin:0 0 8px;"><strong>${label}:</strong> ${render(value)}</p>` : ''
+      value
+        ? `<div style="margin:0 0 12px;"><p style="${FIELD_LABEL_STYLE}">${label}</p><p style="margin:0;font-size:16px;color:#0f172a;">${render(value)}</p></div>`
+        : ''
     )
     .join('');
 
@@ -49,21 +55,21 @@ export function getContactEnquiryEmail(enquiry: ReadonlyMap<keyof Enquiry, strin
           <tr>
             <td style="padding:24px;background-color:#0b1224;color:#ffffff;border-top:4px solid #22d3ee;">
               <p style="margin:0 0 8px;font-size:14px;font-weight:bold;letter-spacing:1px;">NM<span style="color:#67e8f9;">CYBER</span></p>
-              <h1 style="margin:0;font-size:24px;line-height:1.25;">${TITLE}</h1>
+              <h1 style="margin:0;font-size:28px;font-weight:800;line-height:1.2;">${TITLE}</h1>
             </td>
           </tr>
           <tr>
             <td style="padding:24px;overflow-wrap:anywhere;word-break:break-word;">
-              <h2 style="margin:0 0 6px;font-size:16px;">Service</h2>
-              <p style="margin:0 0 20px;font-size:18px;font-weight:bold;">${escapeHtml(service)}</p>
-              <h2 style="margin:0 0 6px;font-size:16px;">Message</h2>
-              <p style="margin:0;">${escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>')}</p>
-              ${timing ? `<p style="margin:16px 0 0;"><strong>Preferred timing:</strong> ${escapeHtml(timing)}</p>` : ''}
+              <h2 style="${FIELD_LABEL_STYLE}">Service</h2>
+              <p style="margin:0 0 20px;font-size:22px;font-weight:800;line-height:1.3;">${escapeHtml(service)}</p>
+              <h2 style="${SECTION_TITLE_STYLE}">Message</h2>
+              <p style="margin:0;padding:12px 16px;border-left:3px solid #0891b2;background-color:#f8fafc;">${escapeHtml(message).replace(/\r\n|\r|\n/g, '<br>')}</p>
+              ${timing ? `<div style="margin:16px 0 0;"><p style="${FIELD_LABEL_STYLE}">Preferred timing</p><p style="margin:0;">${escapeHtml(timing)}</p></div>` : ''}
             </td>
           </tr>
           <tr>
             <td style="padding:24px;border-top:1px solid #cbd5e1;overflow-wrap:anywhere;word-break:break-word;">
-              <h2 style="margin:0 0 12px;font-size:16px;">Contact details</h2>
+              <h2 style="${SECTION_TITLE_STYLE}">Contact details</h2>
               ${contactHtml}
             </td>
           </tr>
