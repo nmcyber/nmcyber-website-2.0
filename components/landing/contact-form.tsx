@@ -153,20 +153,25 @@ function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
   }, []);
 
   return (
-    <div className="space-y-5 text-base leading-relaxed text-slate-300">
-      <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
-      <Heading
-        ref={successHeading}
-        tabIndex={-1}
-        className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white"
-      >
-        {CONTACT_FORM.success.heading}
-      </Heading>
-      <NextHeading className="text-lg font-semibold text-white">
-        {CONTACT_FORM.success.nextHeading}
-      </NextHeading>
-      <p>{CONTACT_FORM.success.review}</p>
-      <p>{CONTACT_FORM.success.proposal}</p>
+    <div className="space-y-5">
+      <div className="space-y-3 border-b border-white/10 pb-5">
+        <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
+        <Heading
+          ref={successHeading}
+          tabIndex={-1}
+          className="text-balance font-plus-jakarta-sans text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        >
+          {CONTACT_FORM.success.heading}
+        </Heading>
+        <p className="text-base leading-relaxed text-slate-300">{CONTACT_FORM.success.thanks}</p>
+      </div>
+      <div className="space-y-3 text-base leading-relaxed text-slate-300">
+        <NextHeading className="text-lg font-semibold text-white">
+          {CONTACT_FORM.success.nextHeading}
+        </NextHeading>
+        <p>{CONTACT_FORM.success.review}</p>
+        <p className="mt-6">{CONTACT_FORM.success.proposal}</p>
+      </div>
     </div>
   );
 }
