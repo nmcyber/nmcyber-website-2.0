@@ -572,9 +572,6 @@ export const CONTACT_FORM = {
   title: 'What’s your next security challenge?',
   description: 'Tell us what you need help with, or contact our team directly.',
   optional: 'Optional',
-  formCta: 'Continue via email',
-  draftHint:
-    'Send your enquiry from your email app. If it didn’t open, use the email address on this page.',
   sendCta: 'Send enquiry',
   sending: 'Sending…',
   sendError: 'We couldn’t send your enquiry. Please try again or email us directly.',
