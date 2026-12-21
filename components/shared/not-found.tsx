@@ -42,9 +42,7 @@ export default function NotFound() {
             Page not found
           </h1>
           <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-cyan-100/75 sm:text-base">
-            <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-cyan-100/75 sm:text-base">
-              {"Sorry, the page you're looking for doesn't exist or may have been moved."}
-            </p>
+            {"Sorry, the page you're looking for doesn't exist or may have been moved."}
           </p>
 
           {/* Action Buttons */}
