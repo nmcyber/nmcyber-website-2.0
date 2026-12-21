@@ -13,6 +13,15 @@ import {
   SOCIAL_LINKS,
 } from '@/utils/constants';
 
+const navItemInteraction =
+  'focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-100 motion-safe:transition-colors motion-safe:duration-400 motion-safe:ease-in-out';
+const navItemWithFlatHover = `${navItemInteraction} hover:bg-white/5`;
+const inactiveNavItem = 'text-muted-foreground hover:text-white';
+const desktopNavGradient =
+  'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-linear-to-t before:from-accent/25 before:to-transparent before:opacity-0 group-hover:before:opacity-100 group-has-[:focus-visible]:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-350 motion-safe:before:ease-in-out';
+const desktopNavUnderline =
+  'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-accent/70 after:opacity-0 group-hover:after:opacity-100 group-has-[:focus-visible]:after:opacity-100 motion-safe:after:transition-opacity motion-safe:after:duration-350 motion-safe:after:ease-in-out';
+
 function LaunchpadNavLink({
   placement,
   onClick,
@@ -22,7 +31,7 @@ function LaunchpadNavLink({
 }) {
   const isMobile = placement === 'mobile';
   const placementClasses = isMobile
-    ? 'w-full justify-between px-3 h-13 mt-2 text-sm'
+    ? 'w-full justify-between px-3 h-13 text-sm'
     : 'nav-link gap-2.5 pl-1.5 pr-2.5 py-1.5 text-[13px] lg:text-sm';
 
   return (
@@ -118,17 +127,16 @@ export default function NavBar() {
           </Link>
 
           {/* Desktop Navigation (from md and up) */}
-          <div className="hidden md:flex items-center space-x-3 lg:space-x-5 xl:space-x-8">
+          <div className="hidden md:flex h-full">
             {NAVIGATION_WITH_SUBMENUS.map((item) => {
               const hasSubmenus = item.submenus && item.submenus.length > 0;
               return (
                 <div key={item.name} className="relative group">
                   <Link
                     href={item.href}
-                    className={`nav-link font-[Poppins] text-[13px] transition-[color,background-color,border-color,box-shadow] flex items-center ${
-                      pathname === item.href
-                        ? 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-base xl:text-lg font-semibold text-white shadow-[0px_2px_0px_0px_var(--color-accent)] bg-gradient-to-b from-transparent to-white/14 w-fit h-9 justify-center'
-                        : 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-sm xl:text-base font-normal text-muted-foreground hover:text-white hover:shadow-[0px_2px_0px_0px_var(--color-accent)]'
+                    aria-current={pathname === item.href ? 'page' : undefined}
+                    className={`nav-link relative isolate flex h-full items-center px-3 font-medium text-[13px] lg:px-4 lg:text-sm xl:px-6 xl:text-base ${navItemInteraction} ${desktopNavGradient} ${desktopNavUnderline} ${
+                      pathname === item.href ? 'text-accent' : inactiveNavItem
                     }`}
                   >
                     <span>{item.name}</span>
@@ -136,18 +144,18 @@ export default function NavBar() {
 
                   {/* Desktop Dropdown */}
                   {hasSubmenus && (
-                    <div className="absolute top-full left-0 mt-2 min-w-48 bg-background/95 backdrop-blur-md border border-gray-200/30 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 transition-[opacity,visibility] duration-200 z-50">
-                      <div className="py-2">
+                    <div className="absolute top-full left-0 min-w-48 bg-background/95 backdrop-blur-md border border-gray-200/30 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-200 motion-safe:ease-in-out z-50">
+                      <div>
                         {item.submenus.map((submenu) => (
                           <Link
                             key={submenu.name}
                             href={submenu.href}
                             target={submenu.external ? '_blank' : undefined}
                             rel={submenu.external ? 'noopener noreferrer' : undefined}
-                            className={`block px-4 py-2 text-sm text-white font-[Poppins] transition-colors ${
+                            className={`block px-4 py-2 text-sm font-[Poppins] font-medium ${navItemWithFlatHover} ${
                               submenu.href !== item.href && pathname === submenu.href
-                                ? 'bg-accent/20 border-l-2 border-accent font-semibold'
-                                : 'hover:bg-white/10 font-medium'
+                                ? 'text-accent'
+                                : inactiveNavItem
                             }`}
                           >
                             <span className="flex items-center gap-2">
@@ -168,7 +176,7 @@ export default function NavBar() {
                 </div>
               );
             })}
-            <div className="relative group">
+            <div className="ml-3 self-center lg:ml-4">
               <LaunchpadNavLink placement="desktop" />
             </div>
           </div>
@@ -258,10 +266,8 @@ export default function NavBar() {
                   ? [{ name: item.mobileOverviewLabel, href: item.href }, ...item.submenus]
                   : item.submenus;
 
-                const itemClassName = `font-[Poppins] font-semibold text-sm transition-[color,background-color,border-color,border-width] w-full flex items-center justify-between ${
-                  pathname === item.href
-                    ? 'px-5 h-12 rounded text-white bg-accent/20 border-l-4 border-accent'
-                    : 'px-5 h-12 rounded text-muted-foreground hover:text-white hover:bg-white/10'
+                const itemClassName = `flex min-h-12 w-full items-center justify-between rounded px-5 py-2 font-[Poppins] text-sm font-semibold ${navItemWithFlatHover} ${
+                  pathname === item.href ? 'text-accent' : inactiveNavItem
                 }`;
 
                 return (
@@ -288,21 +294,21 @@ export default function NavBar() {
                     {hasSubmenus && (
                       <div
                         inert={!isExpanded}
-                        className={`overflow-hidden transition-[max-height,opacity] duration-300 ease-in-out ${
+                        className={`overflow-hidden motion-safe:transition-[max-height,opacity] motion-safe:duration-300 motion-safe:ease-in-out ${
                           isExpanded ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'
                         }`}
                       >
-                        <div className="py-2">
+                        <div>
                           {mobileSubmenus.map((submenu) => (
                             <Link
                               key={submenu.name}
                               href={submenu.href}
                               target={submenu.external ? '_blank' : undefined}
                               rel={submenu.external ? 'noopener noreferrer' : undefined}
-                              className={`flex items-center gap-2 px-4 py-2 text-sm leading-relaxed before:size-1.5 before:shrink-0 before:rounded-full before:bg-accent before:opacity-80 transition-colors ${
+                              className={`flex min-h-12 items-center gap-2 px-4 py-2 font-[Poppins] text-sm leading-relaxed before:size-1.5 before:shrink-0 before:rounded-full before:bg-accent before:opacity-80 ${navItemWithFlatHover} ${
                                 submenu.href !== item.href && pathname === submenu.href
-                                  ? 'text-white bg-accent/20 border-l-2 border-accent font-[Poppins] font-semibold'
-                                  : 'text-muted-foreground hover:text-white hover:bg-white/10 font-[Poppins] font-normal'
+                                  ? 'text-accent'
+                                  : inactiveNavItem
                               }`}
                               onClick={closeMobileMenu}
                             >
@@ -321,7 +327,7 @@ export default function NavBar() {
                   </div>
                 );
               })}
-              <div className="flex items-center">
+              <div className="mt-3 flex items-center">
                 <LaunchpadNavLink placement="mobile" onClick={closeMobileMenu} />
               </div>
             </div>
