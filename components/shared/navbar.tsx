@@ -4,12 +4,45 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useRef, useState } from 'react';
+import { ctaHalo } from '@/components/shared/cta-styles';
 import {
   COMPANY_INFO,
   CONTACT_CTA_LINK,
+  LAUNCHPAD_URL,
   NAVIGATION_WITH_SUBMENUS,
   SOCIAL_LINKS,
 } from '@/utils/constants';
+
+function LaunchpadNavLink({
+  placement,
+  onClick,
+}: {
+  placement: 'desktop' | 'mobile';
+  onClick?: () => void;
+}) {
+  const isMobile = placement === 'mobile';
+  const placementClasses = isMobile
+    ? 'w-full justify-between px-3 h-13 mt-2 text-sm'
+    : 'nav-link gap-2.5 pl-1.5 pr-2.5 py-1.5 text-[13px] lg:text-sm';
+
+  return (
+    <Link
+      href={LAUNCHPAD_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className={`flex items-center rounded-xl border border-white/2 bg-accent/[0.06] font-[Poppins] font-semibold text-white ${placementClasses} ${ctaHalo}`}
+    >
+      <span className={isMobile ? 'flex items-center gap-2.5' : 'contents'}>
+        <span className="size-7 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center shrink-0">
+          <GraduationCap aria-hidden="true" className="size-4 text-accent" />
+        </span>
+        <span>Cybersec LaunchPad</span>
+      </span>
+      <ArrowUpRight aria-hidden="true" className="size-4 text-accent shrink-0" />
+    </Link>
+  );
+}
 
 export default function NavBar() {
   const pathname = usePathname();
@@ -92,25 +125,13 @@ export default function NavBar() {
                 <div key={item.name} className="relative group">
                   <Link
                     href={item.href}
-                    target={item.external ? '_blank' : undefined}
-                    rel={item.external ? 'noopener noreferrer' : undefined}
                     className={`nav-link font-[Poppins] text-[13px] transition-[color,background-color,border-color,box-shadow] flex items-center ${
-                      item.external
-                        ? 'gap-2.5 px-2.5 py-1.5 rounded-xl bg-accent/[0.06] border border-accent/30 text-white font-semibold lg:text-sm hover:bg-accent/15 hover:border-accent/60'
-                        : pathname === item.href
-                          ? 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-base xl:text-lg font-semibold text-white shadow-[0px_2px_0px_0px_var(--color-accent)] bg-gradient-to-b from-transparent to-white/14 w-fit h-9 justify-center'
-                          : 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-sm xl:text-base font-normal text-muted-foreground hover:text-white hover:shadow-[0px_2px_0px_0px_var(--color-accent)]'
+                      pathname === item.href
+                        ? 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-base xl:text-lg font-semibold text-white shadow-[0px_2px_0px_0px_var(--color-accent)] bg-gradient-to-b from-transparent to-white/14 w-fit h-9 justify-center'
+                        : 'px-2 lg:px-3 py-2 gap-1 rounded lg:text-sm xl:text-base font-normal text-muted-foreground hover:text-white hover:shadow-[0px_2px_0px_0px_var(--color-accent)]'
                     }`}
                   >
-                    {item.external && (
-                      <span className="size-7 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center shrink-0">
-                        <GraduationCap aria-hidden="true" className="size-4 text-accent" />
-                      </span>
-                    )}
                     <span>{item.name}</span>
-                    {item.external && (
-                      <ArrowUpRight aria-hidden="true" className="size-4 text-accent shrink-0" />
-                    )}
                   </Link>
 
                   {/* Desktop Dropdown */}
@@ -147,6 +168,9 @@ export default function NavBar() {
                 </div>
               );
             })}
+            <div className="relative group">
+              <LaunchpadNavLink placement="desktop" />
+            </div>
           </div>
 
           {/* Right side - Contact & Mobile Menu */}
@@ -235,11 +259,9 @@ export default function NavBar() {
                   : item.submenus;
 
                 const itemClassName = `font-[Poppins] font-semibold text-sm transition-[color,background-color,border-color,border-width] w-full flex items-center justify-between ${
-                  item.external
-                    ? 'px-3 h-13 mt-2 rounded-xl bg-accent/[0.06] border border-accent/30 text-white hover:bg-accent/15 hover:border-accent/60'
-                    : pathname === item.href
-                      ? 'px-5 h-12 rounded text-white bg-accent/20 border-l-4 border-accent'
-                      : 'px-5 h-12 rounded text-muted-foreground hover:text-white hover:bg-white/10'
+                  pathname === item.href
+                    ? 'px-5 h-12 rounded text-white bg-accent/20 border-l-4 border-accent'
+                    : 'px-5 h-12 rounded text-muted-foreground hover:text-white hover:bg-white/10'
                 }`;
 
                 return (
@@ -256,27 +278,8 @@ export default function NavBar() {
                           {item.name}
                         </button>
                       ) : (
-                        <Link
-                          href={item.href}
-                          target={item.external ? '_blank' : undefined}
-                          rel={item.external ? 'noopener noreferrer' : undefined}
-                          className={itemClassName}
-                          onClick={closeMobileMenu}
-                        >
-                          <span className="flex items-center gap-2.5">
-                            {item.external && (
-                              <span className="size-7 rounded-lg bg-accent/10 border border-accent/30 grid place-items-center shrink-0">
-                                <GraduationCap aria-hidden="true" className="size-4 text-accent" />
-                              </span>
-                            )}
-                            <span>{item.name}</span>
-                          </span>
-                          {item.external && (
-                            <ArrowUpRight
-                              aria-hidden="true"
-                              className="size-4 text-accent shrink-0"
-                            />
-                          )}
+                        <Link href={item.href} className={itemClassName} onClick={closeMobileMenu}>
+                          {item.name}
                         </Link>
                       )}
                     </div>
@@ -318,6 +321,9 @@ export default function NavBar() {
                   </div>
                 );
               })}
+              <div className="flex items-center">
+                <LaunchpadNavLink placement="mobile" onClick={closeMobileMenu} />
+              </div>
             </div>
 
             <hr className="border-t border-zinc-200/20 mx-5" />

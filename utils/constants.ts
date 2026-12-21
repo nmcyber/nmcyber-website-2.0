@@ -159,12 +159,6 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
       { name: 'Who We Are', href: '/about-us' },
     ],
   },
-  {
-    name: 'Cybersec LaunchPad',
-    href: 'https://cyberseclaunchpad.com/',
-    external: true,
-    submenus: [],
-  },
 ];
 
 // Footer Sitemap
