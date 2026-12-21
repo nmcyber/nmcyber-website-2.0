@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@utility cta-halo {
+  @apply hover:border-accent/70 hover:bg-accent/20 hover:shadow-cta-halo;
+  @apply motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-300 motion-safe:ease-in-out;
+}
+
 @utility award-reveal {
   animation: award-rise ease-out both;
   animation-timeline: view();
@@ -65,6 +70,8 @@
   --color-border: hsl(240 3.7% 15.9%);
   --color-input: hsl(240 3.7% 15.9%);
   --color-ring: hsl(240 4.9% 83.9%);
+
+  --shadow-cta-halo: 0 0 14px -4px var(--color-accent);
   
 
   /* Custom NMCyber Figma Design Color Palette */

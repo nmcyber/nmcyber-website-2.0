@@ -155,26 +155,14 @@ export default function NavBar() {
               href={CONTACT_CTA_LINK.href}
               aria-label={CONTACT_CTA_LINK.text}
               className="
-                flex items-center justify-center gap-2
-                rounded-lg p-2 text-white
-                transition-[background-color,filter,box-shadow] duration-300 ease-out
-                hover:bg-white/10
-                size-12
-
-                sm:rounded-full sm:px-6
-                sm:w-auto
-                sm:bg-gradient-to-r
-                sm:from-[var(--button-gradient-start)]
-                sm:to-[var(--button-gradient-end)]
-
-                md:px-10 md:text-lg
-                md:hover:brightness-110
-                md:hover:shadow-lg
+                inline-flex size-12 shrink-0 items-center justify-center rounded-lg text-white
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100
+                sm:h-12 sm:w-auto sm:gap-2.5 sm:rounded-full sm:border sm:border-accent/40 sm:bg-accent/10
+                sm:pr-6 sm:pl-5 sm:font-[Poppins] sm:text-sm sm:font-semibold sm:text-cyan-100
+                sm:cta-halo
               "
             >
-              <i className="sm:hidden size-6 grid place-items-center">
-                <Phone color="white" className="size-5 text-accent shrink-0" />
-              </i>
+              <Phone aria-hidden="true" className="size-5 shrink-0 sm:size-4 translate-y-[.5px]" />
               <span className="hidden sm:block">{CONTACT_CTA_LINK.text}</span>
             </Link>
 
