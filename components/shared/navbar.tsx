@@ -3,8 +3,9 @@ import { ArrowUpRight, ExternalLink, GraduationCap, Mail, Menu, Phone, X } from 
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ctaHalo } from '@/components/shared/cta-styles';
+import LayoutContainer from '@/components/shared/layout-container';
 import {
   COMPANY_INFO,
   CONTACT_CTA_LINK,
@@ -22,7 +23,7 @@ const desktopNavGradient =
 const desktopNavUnderline =
   'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-accent after:opacity-0 group-hover:after:opacity-100 group-has-[:focus-visible]:after:opacity-100 motion-safe:after:transition-opacity motion-safe:after:duration-350 motion-safe:after:ease-in-out';
 const desktopDropdownPanel =
-  'invisible absolute top-full left-0 z-50 w-max min-w-60 space-y-0.5 rounded-b-2xl bg-[#122134]/90 p-2 whitespace-normal opacity-0 shadow-xl backdrop-blur-sm group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-350 motion-safe:ease-in-out';
+  'invisible absolute top-full left-0 z-50 w-max min-w-60 space-y-0.5 rounded-b-2xl bg-[#122134]/92 p-2 whitespace-normal opacity-0 shadow-lg backdrop-blur-sm group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-350 motion-safe:ease-in-out';
 const desktopDropdownLink =
   'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 font-[Poppins] text-sm leading-snug font-medium hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-100 motion-safe:transition-colors motion-safe:duration-350 motion-safe:ease-in-out';
 
@@ -59,12 +60,21 @@ function LaunchpadNavLink({
 
 export default function NavBar() {
   const pathname = usePathname();
+  const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [expandedMenus, setExpandedMenus] = useState<Set<string>>(new Set());
 
   const backdropRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const closingAnimation = useRef<Animation | null>(null);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 8);
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
 
   const closeMobileMenu = () => {
     if (closingAnimation.current) return;
@@ -115,23 +125,33 @@ export default function NavBar() {
 
   return (
     <>
-      <nav className="h-18 w-full fixed px-4 z-30 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:backdrop-blur-sm sm:text-nowrap">
+      <nav
+        data-scrolled={isScrolled || undefined}
+        className="fixed top-0 z-30 h-18 w-full before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-transparent before:backdrop-blur-sm data-scrolled:before:bg-[#122134]/85 motion-safe:before:transition-colors motion-safe:before:duration-400 motion-safe:before:ease-in-out sm:text-nowrap"
+      >
         {/* Logo */}
-        <div className="flex h-full justify-between mx-auto w-full max-w-7xl">
-          <Link href="/" className="px-4 md:px-0 flex items-center justify-center h-full font-bold">
+        <LayoutContainer className="flex h-full justify-between md:max-lg:grid md:max-lg:grid-cols-[1fr_auto_1fr]">
+          <Link
+            href="/"
+            className="group/brand flex min-h-12 shrink-0 items-center gap-2 self-center justify-self-start rounded-md px-2 font-bold leading-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 md:px-0"
+          >
             <Image
               src="/images/NMCyber.svg"
-              alt="NMCyber logo"
-              width={110}
-              height={110}
-              quality={90}
-              className="size-7 md:size-12 mr-2"
+              alt=""
+              width={40}
+              height={40}
+              className="size-7 shrink-0 md:size-10"
             />
-            NM<span className="text-accent">Cyber</span>
+            <span>
+              NM
+              <span className="text-accent group-hover/brand:text-[color-mix(in_oklab,var(--color-accent)_80%,white)] motion-safe:transition-colors motion-safe:duration-200 motion-safe:ease-in-out">
+                Cyber
+              </span>
+            </span>
           </Link>
 
-          {/* Desktop Navigation (from md and up) */}
-          <div className="hidden md:flex h-full">
+          {/* Desktop Navigation */}
+          <div className="hidden h-full lg:flex">
             {NAVIGATION_WITH_SUBMENUS.map((item) => {
               const hasSubmenus = item.submenus && item.submenus.length > 0;
               return (
@@ -180,8 +200,12 @@ export default function NavBar() {
             </div>
           </div>
 
+          <div className="hidden self-center md:max-lg:block">
+            <LaunchpadNavLink placement="desktop" />
+          </div>
+
           {/* Right side - Contact & Mobile Menu */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 justify-self-end">
             <Link
               href={CONTACT_CTA_LINK.href}
               aria-label={CONTACT_CTA_LINK.text}
@@ -200,7 +224,7 @@ export default function NavBar() {
             {/* Mobile Hamburger Button moved next to phone toggle */}
             <button
               type="button"
-              className="grid place-items-center md:hidden size-12 text-white hover:bg-white/10 rounded-lg transition-colors"
+              className="grid place-items-center lg:hidden size-12 text-white hover:bg-white/10 rounded-lg transition-colors"
               onClick={() => setIsMobileMenuOpen(true)}
               aria-expanded={isMobileMenuOpen}
               aria-label="Toggle mobile menu"
@@ -208,14 +232,14 @@ export default function NavBar() {
               <Menu className="size-6" aria-hidden="true" />
             </button>
           </div>
-        </div>
+        </LayoutContainer>
       </nav>
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
         <div
           data-mobile-menu-overlay=""
-          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain md:hidden"
+          className="fixed inset-0 z-50 overflow-y-auto overscroll-contain lg:hidden"
         >
           <button
             ref={backdropRef}
@@ -226,7 +250,7 @@ export default function NavBar() {
           />
           <div
             ref={panelRef}
-            className="bg-background/95 w-[calc(100%_-_58px)] min-h-full flex flex-col relative z-10 motion-safe:animate-mobile-menu-in"
+            className="bg-background/95 w-[calc(100%_-_58px)] max-w-[400px] min-h-full flex flex-col relative z-10 motion-safe:animate-mobile-menu-in"
           >
             {/* Menu Header */}
             <div className="flex items-center justify-between px-5 py-3">
@@ -326,7 +350,7 @@ export default function NavBar() {
                   </div>
                 );
               })}
-              <div className="mt-3 flex items-center">
+              <div className="mt-3 flex items-center md:hidden">
                 <LaunchpadNavLink placement="mobile" onClick={closeMobileMenu} />
               </div>
             </div>
@@ -358,31 +382,7 @@ export default function NavBar() {
               </ul>
             </div>
 
-            {/* Chatbot Section */}
-            {/* <div className="border-t border-gray-200/20 px-4 py-2">
-              <h3 className="px-2 text-white font-[Poppins] font-semibold text-sm mb-2">Need Help?</h3>
-              <div className="flex items-center gap-2">
-                <Image
-                  src="/images/chatbot.svg"
-                  alt="chatbot"
-                  width={16}
-                  height={16}
-                  className="w-4 h-4"
-                />
-                <button
-                  type="button"
-                  className="text-muted-foreground hover:text-white transition-colors font-[poppins] text-xs hover:underline"
-                  onClick={() => {
-                    closeMobileMenu();
-                  }}
-                >
-                  <span>Start a conversation</span>
-                </button>
-              </div>
-            </div> */}
-
             {/* Social Links */}
-
             <hr className="border-t border-zinc-200/20 mx-5" />
 
             <div className="px-5 py-4">
