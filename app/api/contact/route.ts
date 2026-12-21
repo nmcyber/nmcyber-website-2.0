@@ -1,11 +1,11 @@
 import { NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { getContactEnquiryEmail } from '@/app/emails/contact-enquiry';
+import { isTurnstileToken, verifyTurnstile } from '@/lib/turnstile';
 import { COMPANY_INFO, CONTACT_FORM } from '@/utils/constants';
 import { type Enquiry, validateEnquiryField } from '@/utils/contact-enquiry';
 
 const INVALID_ENQUIRY = 'Please check your enquiry details.';
-const TURNSTILE_VERIFY_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 
 type EnquiryValues = ReadonlyMap<keyof Enquiry, string>;
 
@@ -30,7 +30,7 @@ export async function POST(request: Request) {
   }
 
   try {
-    const verification = await verifyContactToken(submission.token, turnstileSecret);
+    const verification = await verifyTurnstile(submission.token, turnstileSecret, 'contact');
 
     if (verification === 'unavailable') {
       return NextResponse.json({ error: CONTACT_FORM.sendError }, { status: 502 });
@@ -45,13 +45,12 @@ export async function POST(request: Request) {
     const accepted = await sendEnquiryEmail(submission.enquiry, resendApiKey, sender);
 
     if (!accepted) {
-      console.error('Resend did not accept the contact enquiry.');
       return NextResponse.json({ error: CONTACT_FORM.sendError }, { status: 502 });
     }
 
     return NextResponse.json({ success: true });
   } catch {
-    console.error('Contact enquiry delivery or verification failed.');
+    console.error('Contact enquiry delivery failed.');
 
     return NextResponse.json({ error: CONTACT_FORM.sendError }, { status: 502 });
   }
@@ -76,27 +75,11 @@ function parseContactSubmission(body: unknown): ContactSubmission {
   }
 
   const { token } = input;
-  if (typeof token !== 'string' || !token.trim() || token.length > 2048) {
+  if (!isTurnstileToken(token)) {
     return { error: 'Please complete the human verification check.' };
   }
 
   return { enquiry, token };
-}
-
-async function verifyContactToken(token: string, secret: string) {
-  const response = await fetch(TURNSTILE_VERIFY_URL, {
-    method: 'POST',
-    body: new URLSearchParams({ secret, response: token }),
-    signal: AbortSignal.timeout(8000),
-  });
-
-  if (!response.ok) {
-    console.error('Contact verification service returned an error.', response.status);
-    return 'unavailable';
-  }
-
-  const result = (await response.json()) as { success?: boolean; action?: string };
-  return result.success === true && result.action === 'contact' ? 'verified' : 'rejected';
 }
 
 async function sendEnquiryEmail(enquiry: EnquiryValues, apiKey: string, from: string) {
@@ -109,5 +92,10 @@ async function sendEnquiryEmail(enquiry: EnquiryValues, apiKey: string, from: st
     ...getContactEnquiryEmail(enquiry),
   });
 
-  return !error && Boolean(data?.id);
+  if (error) {
+    console.error('Resend did not accept the contact enquiry:', error.name, error.message);
+    return false;
+  }
+
+  return Boolean(data?.id);
 }

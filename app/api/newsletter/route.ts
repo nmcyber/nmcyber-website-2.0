@@ -47,7 +47,16 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!(await verifyTurnstile(token, turnstileSecret))) {
+    // The footer widget doesn't send an action yet, so there is none to check here.
+    const verification = await verifyTurnstile(token, turnstileSecret);
+
+    if (verification === 'unavailable') {
+      return NextResponse.json(
+        { error: 'Could not subscribe right now. Please try again.' },
+        { status: 502 }
+      );
+    }
+    if (verification === 'rejected') {
       return NextResponse.json(
         { error: 'Verification failed. Please try again.' },
         { status: 403 }

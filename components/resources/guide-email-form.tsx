@@ -126,7 +126,12 @@ export default function GuideEmailForm({ guideId, heading, submitLabel }: GuideE
         <Turnstile
           ref={turnstile}
           siteKey={turnstileSiteKey}
-          options={{ theme: 'dark', size: 'flexible', appearance: 'interaction-only' }}
+          options={{
+            action: 'resources',
+            theme: 'dark',
+            size: 'flexible',
+            appearance: 'interaction-only',
+          }}
           onSuccess={setToken}
           onExpire={() => setToken(null)}
           onError={handleVerificationError}

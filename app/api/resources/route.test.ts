@@ -12,6 +12,7 @@ const HTTP_STATUS = {
   NOT_FOUND: 404,
   UNPROCESSABLE_ENTITY: 422,
   BAD_GATEWAY: 502,
+  SERVICE_UNAVAILABLE: 503,
 } as const;
 
 const TURNSTILE_URL = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
@@ -118,6 +119,77 @@ test('rejects a failed verification before sending the guide or subscribing', as
     requests.map(({ kind }) => kind),
     ['verification']
   );
+});
+
+test('rejects a token issued to another form before sending the guide or subscribing', async () => {
+  // Arrange
+  const requests = mockExternalApis({
+    verification: () => Response.json({ success: true, action: 'contact' }),
+  });
+
+  // Act
+  const response = await submitGuide({ optIn: true });
+
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.FORBIDDEN);
+  assert.deepEqual(
+    requests.map(({ kind }) => kind),
+    ['verification']
+  );
+});
+
+const verificationOutages = [
+  {
+    reason: 'returns an error',
+    verification: () => new Response(null, { status: HTTP_STATUS.SERVICE_UNAVAILABLE }),
+  },
+  {
+    reason: 'cannot be reached',
+    verification: () => Promise.reject(new TypeError('fetch failed')),
+  },
+];
+
+for (const { reason, verification } of verificationOutages) {
+  test(`returns Bad Gateway (502) without sending anything when Turnstile ${reason}`, async () => {
+    // Arrange
+    const requests = mockExternalApis({ verification });
+
+    // Act
+    const response = await submitGuide({ optIn: true });
+
+    // Assert
+    assert.equal(response.status, HTTP_STATUS.BAD_GATEWAY);
+    assert.deepEqual(
+      requests.map(({ kind }) => kind),
+      ['verification']
+    );
+  });
+}
+
+test('stops waiting for Turnstile when the verification timeout expires', async () => {
+  // Arrange
+  const originalTimeout = AbortSignal.timeout;
+  AbortSignal.timeout = () => AbortSignal.abort(new DOMException('Timed out', 'TimeoutError'));
+  const requests = mockExternalApis({
+    verification: async ({ signal }) => {
+      signal.throwIfAborted();
+      return Response.json({ success: true, action: 'resources' });
+    },
+  });
+
+  try {
+    // Act
+    const response = await submitGuide({ optIn: true });
+
+    // Assert
+    assert.equal(response.status, HTTP_STATUS.BAD_GATEWAY);
+    assert.deepEqual(
+      requests.map(({ kind }) => kind),
+      ['verification']
+    );
+  } finally {
+    AbortSignal.timeout = originalTimeout;
+  }
 });
 
 test('requires boolean consent to subscribe', async () => {
@@ -272,7 +344,7 @@ type RequestKind = 'verification' | 'guide' | 'welcome' | 'lookup' | 'create' | 
 type RecordedRequest = { kind: RequestKind; request: Request };
 
 const defaultResponses: Record<RequestKind, () => Response> = {
-  verification: () => Response.json({ success: true }),
+  verification: () => Response.json({ success: true, action: 'resources' }),
   guide: () => Response.json({ id: 'guide-email' }),
   welcome: () => Response.json({ id: 'welcome-email' }),
   lookup: () => resendError('not_found', HTTP_STATUS.NOT_FOUND),
@@ -281,7 +353,7 @@ const defaultResponses: Record<RequestKind, () => Response> = {
 };
 
 function mockExternalApis(
-  overrides: Partial<Record<RequestKind, () => Response | Promise<Response>>> = {}
+  overrides: Partial<Record<RequestKind, (request: Request) => Response | Promise<Response>>> = {}
 ) {
   const requests: RecordedRequest[] = [];
   globalThis.fetch = Object.assign(
@@ -289,7 +361,7 @@ function mockExternalApis(
       const request = new Request(input, init);
       const kind = await getRequestKind(request);
       requests.push({ kind, request });
-      return (overrides[kind] ?? defaultResponses[kind])();
+      return (overrides[kind] ?? defaultResponses[kind])(request);
     },
     originalFetch
   );
