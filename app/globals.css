@@ -272,7 +272,7 @@
   }
 }
 
-@media (width < theme(--breakpoint-md)) {
+@media (width < theme(--breakpoint-lg)) {
   html:has([data-mobile-menu-overlay]),
   body:has([data-mobile-menu-overlay]) {
     overflow: hidden;
