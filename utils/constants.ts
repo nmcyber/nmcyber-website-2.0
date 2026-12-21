@@ -1008,6 +1008,7 @@ export const SITE_METADATA: Metadata = {
     google: 'google-site-verification-code', // Replace with actual code from Google Search Console after production
   },
   other: {
+    'mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-status-bar-style': 'black-translucent',
     'theme-color': '#086082',
