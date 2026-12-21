@@ -18,9 +18,13 @@ const navItemInteraction =
 const navItemWithFlatHover = `${navItemInteraction} hover:bg-white/5`;
 const inactiveNavItem = 'text-muted-foreground hover:text-white';
 const desktopNavGradient =
-  'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-linear-to-t before:from-accent/25 before:to-transparent before:opacity-0 group-hover:before:opacity-100 group-has-[:focus-visible]:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-350 motion-safe:before:ease-in-out';
+  'before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:bg-linear-to-t before:from-accent/20 before:to-transparent before:opacity-0 group-hover:before:opacity-100 group-has-[:focus-visible]:before:opacity-100 motion-safe:before:transition-opacity motion-safe:before:duration-350 motion-safe:before:ease-in-out';
 const desktopNavUnderline =
-  'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-accent/70 after:opacity-0 group-hover:after:opacity-100 group-has-[:focus-visible]:after:opacity-100 motion-safe:after:transition-opacity motion-safe:after:duration-350 motion-safe:after:ease-in-out';
+  'after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-1 after:bg-accent after:opacity-0 group-hover:after:opacity-100 group-has-[:focus-visible]:after:opacity-100 motion-safe:after:transition-opacity motion-safe:after:duration-350 motion-safe:after:ease-in-out';
+const desktopDropdownPanel =
+  'invisible absolute top-full left-0 z-50 w-max min-w-60 space-y-0.5 rounded-b-2xl bg-[#122134]/90 p-2 whitespace-normal opacity-0 shadow-xl backdrop-blur-sm group-hover:visible group-hover:opacity-100 group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-350 motion-safe:ease-in-out';
+const desktopDropdownLink =
+  'flex min-h-11 items-center gap-3 rounded-lg px-3 py-2.5 font-[Poppins] text-sm leading-snug font-medium hover:bg-white/6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-cyan-100 motion-safe:transition-colors motion-safe:duration-350 motion-safe:ease-in-out';
 
 function LaunchpadNavLink({
   placement,
@@ -111,7 +115,7 @@ export default function NavBar() {
 
   return (
     <>
-      <nav className="h-18 w-full fixed px-4 z-30 backdrop-blur-sm sm:text-nowrap">
+      <nav className="h-18 w-full fixed px-4 z-30 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:backdrop-blur-sm sm:text-nowrap">
         {/* Logo */}
         <div className="flex h-full justify-between mx-auto w-full max-w-7xl">
           <Link href="/" className="px-4 md:px-0 flex items-center justify-center h-full font-bold">
@@ -144,33 +148,28 @@ export default function NavBar() {
 
                   {/* Desktop Dropdown */}
                   {hasSubmenus && (
-                    <div className="absolute top-full left-0 min-w-48 bg-background/95 backdrop-blur-md border border-gray-200/30 rounded-lg shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible group-has-[:focus-visible]:visible group-has-[:focus-visible]:opacity-100 motion-safe:transition-[opacity,visibility] motion-safe:duration-200 motion-safe:ease-in-out z-50">
-                      <div>
-                        {item.submenus.map((submenu) => (
-                          <Link
-                            key={submenu.name}
-                            href={submenu.href}
-                            target={submenu.external ? '_blank' : undefined}
-                            rel={submenu.external ? 'noopener noreferrer' : undefined}
-                            className={`block px-4 py-2 text-sm font-[Poppins] font-medium ${navItemWithFlatHover} ${
-                              submenu.href !== item.href && pathname === submenu.href
-                                ? 'text-accent'
-                                : inactiveNavItem
-                            }`}
-                          >
-                            <span className="flex items-center gap-2">
-                              <span className="size-1.5 bg-accent rounded-full opacity-80 shrink-0"></span>
-                              <span className="leading-relaxed">{submenu.name}</span>
-                              {submenu.external && (
-                                <ExternalLink
-                                  aria-hidden="true"
-                                  className="size-3.5 shrink-0 self-center"
-                                />
-                              )}
-                            </span>
-                          </Link>
-                        ))}
-                      </div>
+                    <div className={desktopDropdownPanel}>
+                      {item.submenus.map((submenu) => (
+                        <Link
+                          key={submenu.name}
+                          href={submenu.href}
+                          target={submenu.external ? '_blank' : undefined}
+                          rel={submenu.external ? 'noopener noreferrer' : undefined}
+                          className={`${desktopDropdownLink} ${
+                            pathname === submenu.href
+                              ? 'text-accent'
+                              : 'text-white/70 hover:text-white'
+                          }`}
+                        >
+                          <span>{submenu.name}</span>
+                          {submenu.external && (
+                            <ExternalLink
+                              aria-hidden="true"
+                              className="ml-auto size-3.5 shrink-0"
+                            />
+                          )}
+                        </Link>
+                      ))}
                     </div>
                   )}
                 </div>
