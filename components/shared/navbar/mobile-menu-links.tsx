@@ -41,22 +41,20 @@ export default function MobileMenuLinks({
 
         return (
           <div key={item.name}>
-            <div className="flex items-center">
-              {hasSubmenus ? (
-                <button
-                  type="button"
-                  aria-expanded={isExpanded}
-                  onClick={() => toggleSubmenu(item.name)}
-                  className={itemClassName}
-                >
-                  {item.name}
-                </button>
-              ) : (
-                <Link href={item.href} className={itemClassName} onClick={onNavigate}>
-                  {item.name}
-                </Link>
-              )}
-            </div>
+            {hasSubmenus ? (
+              <button
+                type="button"
+                aria-expanded={isExpanded}
+                onClick={() => toggleSubmenu(item.name)}
+                className={itemClassName}
+              >
+                {item.name}
+              </button>
+            ) : (
+              <Link href={item.href} className={itemClassName} onClick={onNavigate}>
+                {item.name}
+              </Link>
+            )}
 
             {hasSubmenus && (
               <div
@@ -65,31 +63,26 @@ export default function MobileMenuLinks({
                   isExpanded ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0'
                 }`}
               >
-                <div>
-                  {mobileSubmenus.map((submenu) => (
-                    <Link
-                      key={submenu.name}
-                      href={submenu.href}
-                      target={submenu.external ? '_blank' : undefined}
-                      rel={submenu.external ? 'noopener noreferrer' : undefined}
-                      aria-current={pathname === submenu.href ? 'page' : undefined}
-                      className={`${mobileNavStyles.submenuLink} ${
-                        submenu.href !== item.href && pathname === submenu.href
-                          ? 'text-accent'
-                          : inactiveNavItem
-                      }`}
-                      onClick={onNavigate}
-                    >
-                      {submenu.name}
-                      {submenu.external && (
-                        <ExternalLink
-                          aria-hidden="true"
-                          className="size-3.5 shrink-0 self-center"
-                        />
-                      )}
-                    </Link>
-                  ))}
-                </div>
+                {mobileSubmenus.map((submenu) => (
+                  <Link
+                    key={submenu.name}
+                    href={submenu.href}
+                    target={submenu.external ? '_blank' : undefined}
+                    rel={submenu.external ? 'noopener noreferrer' : undefined}
+                    aria-current={pathname === submenu.href ? 'page' : undefined}
+                    className={`${mobileNavStyles.submenuLink} ${
+                      submenu.href !== item.href && pathname === submenu.href
+                        ? 'text-accent'
+                        : inactiveNavItem
+                    }`}
+                    onClick={onNavigate}
+                  >
+                    {submenu.name}
+                    {submenu.external && (
+                      <ExternalLink aria-hidden="true" className="size-3.5 shrink-0 self-center" />
+                    )}
+                  </Link>
+                ))}
               </div>
             )}
           </div>

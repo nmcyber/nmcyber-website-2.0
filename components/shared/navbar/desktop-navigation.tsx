@@ -36,7 +36,7 @@ export default function DesktopNavigation({ pathname }: { pathname: string }) {
               }}
               className={`${desktopNavStyles.link} ${isActive ? 'text-accent' : inactiveNavItem}`}
             >
-              <span>{item.name}</span>
+              {item.name}
             </Link>
 
             {item.submenus.length > 0 && (
