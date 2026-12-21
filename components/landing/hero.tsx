@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { COMPANY_INFO, HERO_CONTENT } from '@/utils/constants';
 import BlurElement from '../shared/blur-element';
+import PartnerLogos from '../shared/partner-logos';
 
 // Star rating component for cleaner code
 const STAR_COUNT = 5;
@@ -15,19 +16,6 @@ const StarRating = () => (
     ))}
   </div>
 );
-
-// Partner logos data for easier maintenance
-const partnerLogos = [
-  { src: '/images/sophos.svg', alt: 'SOPHOS', width: 154, height: 27.181 },
-  {
-    src: '/images/chartere-accountants-australia-logo-2-1024x236_1.svg',
-    alt: 'CA ANZ',
-    width: 192,
-    height: 44,
-  },
-  { src: '/images/huntress_security.svg', alt: 'Huntress', width: 142, height: 35 },
-  { src: '/images/Proofpoint_R_Logo-2048x417.svg', alt: 'Proofpoint', width: 190, height: 38.687 },
-];
 
 export default function Hero() {
   return (
@@ -100,27 +88,8 @@ export default function Hero() {
         </div>
 
         {/* Trusted Partners Section */}
-        <div className=" space-y-6 pt-4 sm:pt-0 sm:space-y-8">
-          {/* Partner Logos Grid */}
-          <div className="mx-auto flex max-w-full flex-wrap items-center justify-center gap-8 sm:gap-12 lg:gap-16">
-            {partnerLogos.map((logo, index) => (
-              <div key={logo.src} className="flex-shrink-0">
-                <Image
-                  src={logo.src}
-                  alt={logo.alt}
-                  width={logo.width}
-                  height={logo.height}
-                  // Solution for LCP - prioritize first logo, lazy load others
-                  priority={index === 0}
-                  loading={index === 0 ? undefined : 'lazy'}
-                  className="h-auto w-auto max-w-[120px] object-contain sm:max-w-none"
-                  style={{
-                    maxHeight: `${Math.min(logo.height, 44)}px`,
-                  }}
-                />
-              </div>
-            ))}
-          </div>
+        <div className="space-y-6 pt-4 sm:pt-0 sm:space-y-8">
+          <PartnerLogos prioritizeFirst />
           {/* Trust Indicator */}
           <div className="flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-4">
             <span className="text-sm font-medium text-white/60">{HERO_CONTENT.trustedBy}</span>

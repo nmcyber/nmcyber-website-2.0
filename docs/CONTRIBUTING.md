@@ -60,6 +60,49 @@ bun run type-check   # tsc --noEmit - must pass with 0 errors
 
 Both run automatically on commit through husky, but run them yourself before pushing so you're not surprised by a failing hook mid-commit.
 
+## Testing
+
+The project uses Bun's built-in test runner. Test cases and lifecycle hooks come from `node:test`, and assertions come from `node:assert/strict`. Bun provides the runner, so there is no separate Jest dependency.
+
+From the repository root, install dependencies with `bun install`, then run:
+
+```bash
+bun run test                       # Run the full suite (equivalent to bun test)
+bun test app/api/contact/route.test.ts  # Run only the contact API tests
+```
+
+Run the suite locally before opening a PR that changes tested behaviour. The current Code Quality workflow runs Biome and TypeScript checks. It does not run the test suite.
+
+### Writing API tests
+
+Place the test beside the route using the `route.test.ts` filename. The [contact API tests](../app/api/contact/route.test.ts) call the exported `POST` handler with a standard `Request` and inspect its response. This covers input validation, service calls and response handling without starting a Next.js server.
+
+- **Arrange.** Use fake request data and API credentials. Mock external HTTP calls with `mockExternalApis` in the contact tests. Map each expected URL to a `Response`. The mock records calls, rejects unexpected requests and is restored after each test along with the environment variables.
+- **Act.** Call the handler once. In the contact tests, `submitEnquiry` builds a request from valid defaults and lets you override the fields relevant to the scenario.
+- **Assert.** Check the named HTTP status, the response body where relevant and which services were called. For validation failures, verify that the route stopped before making any external requests.
+
+For example, this case belongs in the contact test file and uses its existing helpers and constants:
+
+```ts
+test('rejects a missing token (400) before calling either service', async () => {
+  // Arrange
+  const requests = mockExternalApis({});
+  const submissionWithoutToken = { token: undefined };
+
+  // Act
+  const response = await submitEnquiry(submissionWithoutToken);
+
+  // Assert
+  assert.equal(response.status, HTTP_STATUS.BAD_REQUEST);
+  assert.deepEqual(await response.json(), {
+    error: 'Please complete the human verification check.',
+  });
+  assert.equal(requests.length, 0);
+});
+```
+
+The contact suite covers successful delivery, a malformed email, a missing token, two rejected verification cases, an unavailable Turnstile service and a rejected Resend request. Both providers are mocked. Running the suite requires no live credentials and sends no email.
+
 ## Adding or changing content
 
 Almost everything on the site is driven by `utils/constants.ts`. If you're changing copy, update it there first rather than hardcoding text inside a component - see [ARCHITECTURE.md](./ARCHITECTURE.md#content-model) for how that file is organized.

@@ -159,12 +159,6 @@ export const NAVIGATION_WITH_SUBMENUS: NavigationItem[] = [
       { name: 'Who We Are', href: '/about-us' },
     ],
   },
-  {
-    name: 'Cybersec LaunchPad',
-    href: 'https://cyberseclaunchpad.com/',
-    external: true,
-    submenus: [],
-  },
 ];
 
 // Footer Sitemap
@@ -204,6 +198,27 @@ export const SOCIAL_LINKS = [
     className: 'hover:bg-blue-700',
     label: 'Visit our LinkedIn page',
   },
+];
+
+export interface PartnerLogo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export const MAX_PARTNER_LOGO_HEIGHT = 44;
+
+export const PARTNER_LOGOS: PartnerLogo[] = [
+  { src: '/images/sophos.svg', alt: 'SOPHOS', width: 154, height: 27.181 },
+  {
+    src: '/images/chartere-accountants-australia-logo-2-1024x236_1.svg',
+    alt: 'CA ANZ',
+    width: 192,
+    height: 44,
+  },
+  { src: '/images/huntress_security.svg', alt: 'Huntress', width: 142, height: 35 },
+  { src: '/images/Proofpoint_R_Logo-2048x417.svg', alt: 'Proofpoint', width: 190, height: 38.687 },
 ];
 
 export const WEBSITE_TERMS = {
@@ -572,14 +587,12 @@ export const CONTACT_FORM = {
   title: 'What’s your next security challenge?',
   description: 'Tell us what you need help with, or contact our team directly.',
   optional: 'Optional',
-  formCta: 'Continue via email',
-  draftHint:
-    'Send your enquiry from your email app. If it didn’t open, use the email address on this page.',
   sendCta: 'Send enquiry',
   sending: 'Sending…',
   sendError: 'We couldn’t send your enquiry. Please try again or email us directly.',
   success: {
-    heading: 'Thanks for getting in touch. Your enquiry has been sent.',
+    heading: 'Your enquiry has been sent',
+    thanks: 'Thanks for getting in touch.',
     nextHeading: 'What happens next',
     review:
       'We’ll review your enquiry and get back to you to discuss how we can help. If we need more details, we’ll ask when we reply.',
@@ -1008,6 +1021,7 @@ export const SITE_METADATA: Metadata = {
     google: 'google-site-verification-code', // Replace with actual code from Google Search Console after production
   },
   other: {
+    'mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-capable': 'yes',
     'apple-mobile-web-app-status-bar-style': 'black-translucent',
     'theme-color': '#086082',

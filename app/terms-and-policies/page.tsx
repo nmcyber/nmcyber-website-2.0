@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function TermsAndPoliciesPage() {
   return (
-    <main className="relative py-16 sm:py-24">
+    <div className="relative py-16 sm:py-24">
       <div className="mx-auto w-full max-w-4xl px-4 sm:px-6 lg:px-8">
         <article className="rounded-2xl border border-accent/25 bg-accent/[0.06] p-6 backdrop-blur-md sm:p-10">
           <header className="border-b border-accent/20 pb-6 sm:pb-8">
@@ -63,6 +63,6 @@ export default function TermsAndPoliciesPage() {
           </footer>
         </article>
       </div>
-    </main>
+    </div>
   );
 }

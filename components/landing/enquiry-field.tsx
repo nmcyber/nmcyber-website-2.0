@@ -3,23 +3,18 @@ import type { UseFormRegister } from 'react-hook-form';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { CONTACT_FORM } from '@/utils/constants';
-
-type Field = (typeof CONTACT_FORM.fields)[number];
-export type Enquiry = Record<Field['name'], string>;
+import {
+  ENQUIRY_FIELD_LIMITS,
+  type Enquiry,
+  type EnquiryFieldDefinition,
+  validateEnquiryField,
+} from '@/utils/contact-enquiry';
 
 const controlStyle =
   'min-h-12 w-full rounded-lg border border-slate-400/80 bg-[#101e30] px-3.5 py-3 text-base text-white placeholder:text-slate-400 hover:border-accent/70 hover:shadow-[0_0_12px_rgba(70,190,230,0.12)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-invalid:border-red-400 motion-safe:transition-[border-color,box-shadow] motion-safe:duration-200 motion-safe:ease-in-out';
 
-function validateField(field: Field, value: string) {
-  if (!('error' in field)) return true;
-  const trimmed = value.trim();
-  if (!trimmed) return field.error;
-  if (field.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) return field.error;
-  return true;
-}
-
 type EnquiryFieldProps = {
-  field: Field;
+  field: EnquiryFieldDefinition;
   initialService?: string;
   register: UseFormRegister<Enquiry>;
   disabled: boolean;
@@ -44,11 +39,12 @@ export function EnquiryField({
     id,
     placeholder: hasHint ? undefined : placeholder,
     required,
+    maxLength: ENQUIRY_FIELD_LIMITS[name],
     disabled,
     'aria-invalid': Boolean(error),
     'aria-describedby': describedBy || undefined,
     className: controlStyle,
-    ...register(name, { validate: (value) => validateField(field, value) }),
+    ...register(name, { validate: (value) => validateEnquiryField(field, value) }),
   };
   return (
     <div className={`min-w-0 space-y-2 ${name === 'message' ? 'sm:col-span-2' : ''}`}>
