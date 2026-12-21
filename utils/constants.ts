@@ -206,6 +206,27 @@ export const SOCIAL_LINKS = [
   },
 ];
 
+export interface PartnerLogo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
+export const MAX_PARTNER_LOGO_HEIGHT = 44;
+
+export const PARTNER_LOGOS: PartnerLogo[] = [
+  { src: '/images/sophos.svg', alt: 'SOPHOS', width: 154, height: 27.181 },
+  {
+    src: '/images/chartere-accountants-australia-logo-2-1024x236_1.svg',
+    alt: 'CA ANZ',
+    width: 192,
+    height: 44,
+  },
+  { src: '/images/huntress_security.svg', alt: 'Huntress', width: 142, height: 35 },
+  { src: '/images/Proofpoint_R_Logo-2048x417.svg', alt: 'Proofpoint', width: 190, height: 38.687 },
+];
+
 export const WEBSITE_TERMS = {
   title: 'Website Terms',
   lastUpdated: '26 November 2026',
