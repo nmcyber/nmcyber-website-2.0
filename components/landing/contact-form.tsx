@@ -1,38 +1,29 @@
 'use client';
 
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile';
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { COMPANY_INFO, CONTACT_FORM, CONTACT_LINKS } from '@/utils/constants';
+import { CONTACT_FORM, CONTACT_LINKS } from '@/utils/constants';
+import type { Enquiry } from '@/utils/contact-enquiry';
 
-import { type Enquiry, EnquiryField } from './enquiry-field';
+import { EnquiryField } from './enquiry-field';
 
-export type { Enquiry } from './enquiry-field';
-
-function openEmailDraft(values: Enquiry) {
-  const body = CONTACT_FORM.fields
-    .filter(({ name }) => values[name].trim())
-    .map(({ name, label }) => `${label}: ${values[name].trim()}`)
-    .join('\r\n\r\n');
-  window.location.href = `mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(values.service)}&body=${encodeURIComponent(body)}`;
-}
-
-type ContactFormProps = {
-  initialService?: string;
-  // Resolve only after the provider accepts the enquiry. Reject on failure.
-  sendEnquiryAction?: (values: Enquiry) => Promise<void>;
-};
+type ContactFormProps = { initialService?: string };
 
 type EnquiryHeadingProps = { heading: 'h2' | 'h3' };
 
 function EnquiryForm({
   initialService = '',
-  sendEnquiryAction,
   heading: Heading,
 }: ContactFormProps & EnquiryHeadingProps) {
-  const [feedback, setFeedback] = useState<'idle' | 'draft' | 'sending' | 'sent' | 'error'>('idle');
+  const [feedback, setFeedback] = useState<'idle' | 'sending' | 'sent'>('idle');
+  const [errorMessage, setErrorMessage] = useState('');
+  const [token, setToken] = useState<string | null>(null);
+  const turnstile = useRef<TurnstileInstance>(null);
+  const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const pending = useRef(false);
   const submitButton = useRef<HTMLButtonElement>(null);
   const {
@@ -48,9 +39,10 @@ function EnquiryForm({
 
   async function submitEnquiry(values: Enquiry) {
     if (pending.current) return;
-    if (!sendEnquiryAction) {
-      openEmailDraft(values);
-      setFeedback('draft');
+    if (!token) {
+      setErrorMessage(
+        siteKey ? 'Please complete the human verification check.' : CONTACT_FORM.sendError
+      );
       return;
     }
 
@@ -59,24 +51,32 @@ function EnquiryForm({
     if (submitButton.current?.form?.contains(document.activeElement)) {
       submitButton.current.focus();
     }
+    setErrorMessage('');
     setFeedback('sending');
     try {
-      await sendEnquiryAction(values);
-      setFeedback('sent');
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...values, token }),
+      });
+      const result = (await response.json()) as { success?: boolean; error?: string };
+      if (response.ok && result.success) {
+        setFeedback('sent');
+        return;
+      }
+      setErrorMessage(result.error ?? CONTACT_FORM.sendError);
     } catch {
-      setFeedback('error');
+      setErrorMessage(CONTACT_FORM.sendError);
     } finally {
       pending.current = false;
+      setToken(null);
+      turnstile.current?.reset();
+      setFeedback((current) => (current === 'sending' ? 'idle' : current));
     }
   }
 
   if (feedback === 'sent') return <EnquiryConfirmation heading={Heading} />;
   const isSending = feedback === 'sending';
-  const submitLabel = sendEnquiryAction
-    ? isSending
-      ? CONTACT_FORM.sending
-      : CONTACT_FORM.sendCta
-    : CONTACT_FORM.formCta;
 
   return (
     <form
@@ -107,23 +107,37 @@ function EnquiryForm({
           error={errors[field.name]?.message}
         />
       ))}
-      <p
-        role="alert"
-        className={feedback === 'error' ? 'text-sm text-red-300 sm:col-span-2' : 'sr-only'}
-      >
-        {feedback === 'error' && CONTACT_FORM.sendError}
+      {siteKey && (
+        <div className="min-w-0 sm:col-span-2">
+          <Turnstile
+            ref={turnstile}
+            siteKey={siteKey}
+            options={{
+              action: 'contact',
+              theme: 'dark',
+              size: 'flexible',
+              appearance: 'interaction-only',
+            }}
+            onSuccess={setToken}
+            onExpire={() => setToken(null)}
+            onError={() => {
+              setToken(null);
+              setErrorMessage('Verification could not load. Please refresh or email us directly.');
+            }}
+          />
+        </div>
+      )}
+      <p role="alert" className={errorMessage ? 'text-sm text-red-300 sm:col-span-2' : 'sr-only'}>
+        {errorMessage}
       </p>
-      <output className={feedback === 'draft' ? 'text-sm text-slate-300 sm:col-span-2' : 'sr-only'}>
-        {isSending && CONTACT_FORM.sending}
-        {feedback === 'draft' && CONTACT_FORM.draftHint}
-      </output>
+      <output className="sr-only">{isSending && CONTACT_FORM.sending}</output>
       <Button
         ref={submitButton}
         aria-disabled={isSending}
         type="submit"
         className="mt-1 min-h-12 rounded-full bg-accent hover:bg-accent hover:opacity-90 transition-opacity duration-200 ease-in-out motion-reduce:transition-none font-semibold text-[#101e30] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 aria-disabled:cursor-wait has-[>svg]:px-6 sm:col-span-2 sm:justify-self-end"
       >
-        {submitLabel}
+        {isSending ? CONTACT_FORM.sending : CONTACT_FORM.sendCta}
         <ArrowUpRight aria-hidden="true" size={16} />
       </Button>
     </form>
@@ -139,20 +153,25 @@ function EnquiryConfirmation({ heading: Heading }: EnquiryHeadingProps) {
   }, []);
 
   return (
-    <div className="space-y-5 text-base leading-relaxed text-slate-300">
-      <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
-      <Heading
-        ref={successHeading}
-        tabIndex={-1}
-        className="border-b border-white/10 pb-5 font-plus-jakarta-sans text-2xl font-semibold tracking-tight text-white"
-      >
-        {CONTACT_FORM.success.heading}
-      </Heading>
-      <NextHeading className="text-lg font-semibold text-white">
-        {CONTACT_FORM.success.nextHeading}
-      </NextHeading>
-      <p>{CONTACT_FORM.success.review}</p>
-      <p>{CONTACT_FORM.success.proposal}</p>
+    <div className="space-y-5">
+      <div className="space-y-3 border-b border-white/10 pb-5">
+        <CheckCircle2 aria-hidden="true" className="size-8 text-sky-300" />
+        <Heading
+          ref={successHeading}
+          tabIndex={-1}
+          className="text-balance font-plus-jakarta-sans text-2xl font-bold tracking-tight text-white sm:text-3xl"
+        >
+          {CONTACT_FORM.success.heading}
+        </Heading>
+        <p className="text-base leading-relaxed text-slate-300">{CONTACT_FORM.success.thanks}</p>
+      </div>
+      <div className="space-y-3 text-base leading-relaxed text-slate-300">
+        <NextHeading className="text-lg font-semibold text-white">
+          {CONTACT_FORM.success.nextHeading}
+        </NextHeading>
+        <p>{CONTACT_FORM.success.review}</p>
+        <p className="mt-6">{CONTACT_FORM.success.proposal}</p>
+      </div>
     </div>
   );
 }
@@ -196,7 +215,7 @@ function ContactDetails({ heading: Heading }: { heading: 'h1' | 'h2' }) {
   );
 }
 
-export default function ContactForm({ initialService, sendEnquiryAction }: ContactFormProps) {
+export default function ContactForm({ initialService }: ContactFormProps) {
   const isContactPage = usePathname() === '/contact-us';
   return (
     <section
@@ -207,11 +226,7 @@ export default function ContactForm({ initialService, sendEnquiryAction }: Conta
       <div className="mx-auto grid w-full max-w-6xl gap-7 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.25fr)] lg:items-start lg:gap-14 xl:gap-20">
         <ContactDetails heading={isContactPage ? 'h1' : 'h2'} />
         <div className="min-w-0 rounded-2xl border border-slate-600/70 bg-linear-to-br from-[#192b40] via-[#122134] to-[#101c2c] p-5 hover:border-accent/40 hover:shadow-[0_0_30px_rgba(70,190,230,0.12)] motion-safe:transition-[border-color,box-shadow] sm:rounded-3xl sm:p-8 lg:p-9">
-          <EnquiryForm
-            initialService={initialService}
-            heading={isContactPage ? 'h2' : 'h3'}
-            sendEnquiryAction={sendEnquiryAction}
-          />
+          <EnquiryForm initialService={initialService} heading={isContactPage ? 'h2' : 'h3'} />
         </div>
       </div>
     </section>

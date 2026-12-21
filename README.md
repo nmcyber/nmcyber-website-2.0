@@ -59,6 +59,7 @@ A closed issue means the change is in `dev`. It isn't in production until `dev` 
 | `bun run dev` | Start the dev server |
 | `bun run build` | Production build |
 | `bun run start` | Run the production build |
+| `bun run test` | Run the automated tests with Bun |
 | `bun run check` | Biome check |
 | `bun run fix` | Biome check with auto-fix |
 | `bun run format` | Biome format, write |
@@ -66,6 +67,8 @@ A closed issue means the change is in `dev`. It isn't in production until `dev` 
 | `bun run type-check` | TypeScript check, no emit |
 
 Both `check` and `type-check` run automatically on commit via husky. Run them yourself before pushing so a failing hook isn't a surprise.
+
+See the [testing guide](./docs/CONTRIBUTING.md#testing) for running and writing tests.
 
 ## First time setup
 
